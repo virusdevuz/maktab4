@@ -11,10 +11,7 @@ tasdiqlangan natijalarini taqdim etadi.
 - **Hujjatlar:** `python-docx`, `openpyxl`, Pillow
 - **Frontend:** Django templates, Tailwind CSS, Alpine.js, HTMX, GSAP, Lucide, Swiper
 - **Shriftlar va vendor:** Fontsource + lokal `static/vendor/` (CDN talab qilinmaydi)
-- **Server:** WhiteNoise, Gunicorn, Nginx (production)
-
-Sayt: <http://127.0.0.1:8000/> · Django admin: <http://127.0.0.1:8000/admin/> ·
-Maktab admin paneli: <http://127.0.0.1:8000/dashboard/>
+- **Server:** WhiteNoise, Gunicorn, Nginx (production
 
 ## Admin panel va foydalanuvchilar
 
