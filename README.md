@@ -75,68 +75,10 @@ Neon uzoq serverda joylashgani uchun birinchi ulanish sekin bo‘lishi mumkin.
 Agar tarmoqda Neon’ning IPv6 manzillari ishlamasa, `.env` fayliga tekshirilgan
 IPv4 manzilni qo‘shing.
 
-## Tez boshlash (Linux / macOS)
-
-```bash
-cd /path/to/Bukhara-School-4
-bash scripts/setup.sh
-source .venv/bin/activate
-python manage.py createsuperuser
-bash scripts/start.sh
-```
-
-## Qo'lda o'rnatish
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-npm install
-npm run css:build
-npm run vendor
-Copy-Item .env.example .env
-python manage.py migrate
-python manage.py seed_authentic
-python manage.py runserver
-```
-
-`.env` ichida `DATABASE_URL` bo‘lsa, sayt Neon bazasida ishlaydi; bo‘sh bo‘lsa,
-lokal SQLite’ga tushadi. Ofisda internetsiz ishlash uchun
-`--settings=config.settings.local` qo‘shing.
-
-`npm run vendor` faqat `node_modules` qayta o'rnatilganda kerak. Tayyor vendor
-fayllar `static/vendor/` ichida 
-## Manba ma'lumotlari va import
-
-Asl fayllar **o'zgartirilmagan** holda `private_sources/originals/` da:
-
-- `Mening maktabim  to'liq  varianti (2).docx` — 260 791 470 bayt, 2865 paragraf
-- `Mening maktabim  to'liq  varianti.docx` — 260 792 983 bayt, 2831 paragraf, SHA-256 `2b5f2092…a949`
-- `Navbatdagi Majburiy Attestatsiya (1).xlsx` — 15 234 bayt, **maxfiy**
-
-Import buyrug'i:
-
-```bash
-python manage.py seed_authentic --dry-run   # DB o'zgarishlarini sinab, bekor qiladi
-python manage.py seed_authentic             # haqiqiy import
-python manage.py seed_authentic --skip-images --skip-image-review  # tezkor sinov
-```
-
-Buyruq idempotent: yozuvlar `import_key` yoki tabiiy kalit bo'yicha yangilanadi.
-Har bir muhim yozuv `SourceReference` orqali `doc_b` paragrafiga bog'lanadi.
-`DataConflict` jadvalida 1986–1987 direktor oralig'i, 2026-yil holati, nom
-o'zgarishi, hujjat variantlari va tasvir ruxsatlari qayd etilgan.
-
 ### Import natijasi (joriy baza)
 
 | Ko'rsatkich | Soni |
 |---|---:|
-| Manba hujjatlari | 3 |
-| Ommaviy media aktivlari | 15 |
-| Bazadagi fayllar (`DatabaseFile`) | 15 |
-| Surat tekshiruvi yozuvlari | 777 |
-| Tasdiqlangan faktlar | 8 |
 | Ta'lim yo'nalishlari | 8 |
 | Tarixiy davrlar | 5 |
 | Tarixiy voqealar | 25 |
@@ -148,9 +90,7 @@ o'zgarishi, hujjat variantlari va tasvir ruxsatlari qayd etilgan.
 | Galereya albomlari | 6 |
 | Kutubxona nashrlari | 5 |
 | Tarixiy tadbirlar | 6 |
-| Bitiruvchilar (qoralama, ommaviy emas) | 8 |
 | Manba havolalari | 134 |
-| Ma'lumot ziddiyatlari | 7 |
 
 ## Ommaviy bo'limlar
 
@@ -182,27 +122,7 @@ ko'rsatiladi. Tarixiy matnlar va shaxs ismlari asl manba tilida saqlanadi.
 - **Telegram:** <https://t.me/navoiyschool>
 - Telefon va email ommaviy ko'rsatilmaydi.
 
-## Maxfiylik qoidalari
-
-- O'quvchilarning ismlari, aniq ballari va attestatsiya natijalari ommaviy
-  sahifalarda ko'rsatilmaydi. Ular faqat admin uchun maydonlarda saqlanadi.
-- Maxfiy Excel ro'yxati `SourceDocument.confidentiality = "confidential"` va
-  `ImportedRecord.outcome = "excluded"` bilan belgilangan.
-- Faqat binolar, interyerlar va hujjat ko'rinishidagi tasvirlar ommaviy
-  nashr etilgan. Shaxsli portretlar va guruh suratlari `ImageReview` navbatida.
-- Maktab manzili va ijtimoiy tarmoq sahifalari maktab tomonidan taqdim etilgan.
-  Telefon va email ommaviy ko'rsatilmaydi; ularning o'rniga Instagram va
-  Telegram havolalari berilgan.
-- `2026` holatiga ko'ra amaldagi direktor va hamkorlik holati alohida
-  tasdiqlanishi kerak; `Radjabova Z. I.` uchun `is_current=False`.
-
 ## Testlar
-
-```bash
-python manage.py check
-python manage.py makemigrations --check --dry-run
-python manage.py test tests --verbosity 2
-```
 
 Joriy natija: **49 test OK**. Testlar nashr workflow'i, ustoz holati, seed
 natijalari, manba havolalari, o'quvchi ismlarining ommaviy sahifalarda yo'qligi,
@@ -210,47 +130,6 @@ qidiruv, til, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
 avatar, admin belgisi, sitemap/robots/favicon, bazadagi media saqlash,
 bog'lanish formasi autentifikatsiyasi, maxfiy fayl yo'lidan chiqishning
 bloklanishi, ro'yxatdan o'tish va email/nikname bilan kirishni qamrab oladi.
-
-## Production deployment
-
-`deploy/` ichida Nginx, Gunicorn, systemd va Docker namunalari bor. Eng qisqa
-yo'l — Neon bazasi va Gunicorn:
-
-```bash
-export DJANGO_SETTINGS_MODULE=config.settings.production
-export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(64))')"
-export ALLOWED_HOSTS='example.org,www.example.org'
-export CSRF_TRUSTED_ORIGINS='https://example.org,https://www.example.org'
-export SITE_URL='https://example.org'
-export DATABASE_URL='postgresql://user:pass@host/neondb?sslmode=require'
-# Agar Neon IPv6 marshruti ishlamasa:
-export DATABASE_HOSTADDR='203.0.113.10'
-
-python manage.py migrate
-python manage.py collectstatic --noinput
-python manage.py seed_authentic      # private_sources/ mavjud bo'lsa
-gunicorn config.wsgi:application -c deploy/gunicorn.conf.py
-```
-
-Nginx `staticfiles/` ni beradi; bazadagi media `/db-media/` orqali Django
-tomonidan beriladi (Nginx bu yo‘lni proxy qiladi). Avatarlar faqat
-`/accounts/avatar/<id>/` himoyalangan ko‘rinishi orqali beriladi.
-`private_sources/` va `private_media/` hech qachon ochiq katalog bo‘lmasligi
-kerak.
-
-Docker namunasi lokal PostgreSQL bilan ishlaydi:
-
-```bash
-docker compose up --build -d
-```
-
-`web` konteyneri ishga tushganda `migrate` va `collectstatic` avtomatik
-bajariladi. Kontentni yuklash uchun `private_sources/` ni konteynerga mount
-qiling va qo‘lda `seed_authentic` ishga tushiring.
-
-Neon bilan Docker ishlatilsa, `.env` ichida `DATABASE_URL` ni Neon manziliga
-qo‘ying — compose shu qiymatni ishlatadi. Aks holda Docker o‘rniga yuqoridagi
-Gunicorn yo‘lidan foydalaning.
 
 ## Loyiha tuzilishi
 
