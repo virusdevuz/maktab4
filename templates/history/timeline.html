@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr "Vaqt chizig‘i" %}{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-10">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'history:index' %}">{% tr "Tarix" %}</a><span>/</span><span>Vaqt chizig‘i</span></nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+      <div>
+        <p class="eyebrow">Xronika</p>
+        <h1 class="display-xl mt-5 max-w-4xl">Bir maktabning <em class="font-normal italic text-sand-700 dark:text-sand-400">yetti dekadasi.</em></h1>
+        <p class="lead mt-6 max-w-2xl">Maktab tarixining asosiy voqealari yillar bo‘yicha. Aniq sanasi bo‘lmagan voqealar “sana ko‘rsatilmagan” deb belgilanadi.</p>
+      </div>
+      <div class="card p-6">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">Qamrov</p>
+        <p class="mt-3 font-display text-4xl font-semibold">{{ events|length }} <span class="text-xl text-sand-600 dark:text-sand-400">voqea</span></p>
+        <p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{{ years|length }} yil bo‘yicha guruhlangan. Aniq sanasi yo‘q voqealar “sana ko‘rsatilmagan” deb belgilanadi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-2">
+  <div class="container-page">
+    <div class="grid gap-10 lg:grid-cols-[15rem_1fr] lg:gap-16">
+      <aside class="hidden lg:block">
+        <div class="sticky top-28">
+          <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">Yillar</p>
+          <nav class="mt-4 grid max-h-[60vh] gap-1 overflow-y-auto pr-2 hide-scrollbar" aria-label="Yillar bo‘yicha o‘tish">
+            {% for row in years %}
+            <a href="#yil-{{ row.year }}" class="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold text-ink-600 transition hover:bg-white/50 hover:text-jade-800 dark:text-ink-300 dark:hover:bg-white/5 dark:hover:text-jade-300"><span>{% if row.year %}{{ row.year }}{% else %}{% tr "Sanasiz" %}{% endif %}</span><span class="text-[0.62rem] text-ink-400">{{ row.total }}</span></a>
+            {% endfor %}
+          </nav>
+        </div>
+      </aside>
+
+      <div>
+        {% regroup events by year as year_groups %}
+        {% for group in year_groups %}
+        <section id="yil-{{ group.grouper|default:'sanasiz' }}" class="scroll-mt-28 {% if not forloop.first %}mt-14{% endif %}">
+          <div class="flex items-center gap-4">
+            <h2 class="font-display text-5xl font-semibold text-sand-700 dark:text-sand-400">{{ group.grouper|default:"—" }}</h2>
+            <div class="h-px flex-1 bg-ink-900/10 dark:bg-white/10"></div>
+            <span class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-ink-400">{{ group.list|length }} voqea</span>
+          </div>
+          <div class="mt-6 grid gap-3">
+            {% for event in group.list %}
+            <a href="{{ event.get_absolute_url }}" class="timeline-item group block py-2" data-reveal>
+              <div class="card card-hover p-5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="chip {% if event.importance == 'milestone' %}chip-gold{% elif event.importance == 'memory' %}chip-jade{% endif %}">{% tr event.get_importance_display %}</span>
+                  {% if event.date_text %}<span class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-ink-400">{% tr event.date_text %}</span>{% endif %}
+                  {% if event.period %}<span class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-ink-400">· {% tr event.period.title %}</span>{% endif %}
+                </div>
+                <h3 class="display-sm mt-3 group-hover:text-jade-800 dark:group-hover:text-jade-300">{% tr event.title %}</h3>
+                {% tr event.summary as event_summary %}<p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{{ event_summary }}</p>
+                <span class="mt-3 inline-flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">O‘qish <i data-lucide="arrow-up-right" class="h-3 w-3"></i></span>
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+        </section>
+        {% empty %}
+        <div class="card p-10 text-center"><i data-lucide="hourglass" class="mx-auto h-8 w-8 text-ink-300"></i><p class="mt-4 font-display text-2xl font-semibold">Xronika hali bo‘sh</p><p class="mt-2 text-sm text-ink-500 dark:text-ink-400">Tasdiqlangan voqealar import qilingach shu yerda ko‘rinadi.</p></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

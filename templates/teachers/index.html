@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr "Ustozlar arxivi" %}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Ustozlar" %}</span></nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+      <div>
+        <p class="eyebrow">{% tr "Xotira va minnatdorchilik" %}</p>
+        <h1 class="display-xl mt-5 max-w-4xl text-balance">{% tr "Bilim bergan" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "insonlar." %}</em></h1>
+        <p class="lead mt-6 max-w-2xl">{% tr "Maktab tarixida iz qoldirgan ustozlar arxivi. Har bir profil maktab arxivi asosida tayyorlangan." %}</p>
+      </div>
+      <div class="card p-6"><p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "Topilgan profillar" %}</p><p class="mt-3 font-display text-4xl font-semibold">{{ total }}</p><p class="mt-2 text-xs leading-5 text-ink-500 dark:text-ink-400">{% tr "Filtrlar natijasi." %}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-2">
+  <div class="container-page">
+    <form method="get" class="card grid gap-4 p-5 lg:grid-cols-[1fr_auto_auto_auto] lg:items-end">
+      <div><label class="field-label" for="teacher-q">{% tr "Qidiruv" %}</label><input id="teacher-q" type="search" name="q" value="{{ q }}" placeholder="{% tr "Ism, lavozim yoki biografiya" %}" class="field"></div>
+      <div><label class="field-label" for="teacher-status">{% tr "Holat" %}</label><select id="teacher-status" name="holat" class="field min-w-[10rem]"><option value="">{% tr "Barchasi" %}</option><option value="current" {% if active_status == 'current' %}selected{% endif %}>{% tr "Hozirgi" %}</option><option value="former" {% if active_status == 'former' %}selected{% endif %}>{% tr "Sobiq" %}</option><option value="honorary" {% if active_status == 'honorary' %}selected{% endif %}>{% tr "Faxriy" %}</option><option value="historical" {% if active_status == 'historical' %}selected{% endif %}>{% tr "Tarixiy" %}</option><option value="unknown" {% if active_status == 'unknown' %}selected{% endif %}>{% tr "Aniqlanmagan" %}</option></select></div>
+      <div><label class="field-label" for="teacher-subject">{% tr "Fan" %}</label><select id="teacher-subject" name="fan" class="field min-w-[10rem]"><option value="">{% tr "Barchasi" %}</option>{% for subject in subjects %}<option value="{{ subject.slug }}" {% if active_subject == subject.slug %}selected{% endif %}>{% tr subject.name %}</option>{% endfor %}</select></div>
+      <button type="submit" class="btn-jade"><i data-lucide="filter" class="h-4 w-4"></i> {% tr "Filtrlash" %}</button>
+    </form>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {% for teacher in teachers %}
+      <a href="{{ teacher.get_absolute_url }}" class="card card-hover group flex flex-col overflow-hidden p-0" data-reveal>
+        <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-sand-200 via-white/50 to-jade-100 dark:from-sand-900 dark:via-ink-800 dark:to-jade-950">
+          {% if teacher.image and teacher.image.public and teacher.image.file %}
+          <img src="{{ teacher.image.file.url }}" alt="{{ teacher.image.alt_text }}" class="h-full w-full object-cover grayscale transition duration-700 group-hover:grayscale-0" loading="lazy">
+          {% else %}
+          <div class="grid h-full place-items-center"><span class="font-display text-5xl font-semibold text-jade-900/40 dark:text-sand-200/30">{{ teacher.full_name|initials }}</span></div>
+          {% endif %}
+          <span class="absolute left-4 top-4 chip !border-white/25 !bg-ink-950/45 !text-white">{% tr teacher.get_teacher_status_display %}</span>
+          {% if teacher.memorial %}<span class="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-ink-950/45 text-sand-300" title="Xotira"><i data-lucide="flower-2" class="h-4 w-4"></i></span>{% endif %}
+        </div>
+        <div class="flex flex-1 flex-col p-6">
+          <h3 class="display-sm">{{ teacher.full_name }}</h3>
+          <p class="mt-2 text-sm font-semibold text-jade-700 dark:text-jade-300">{% if teacher.position %}{{ teacher.position }}{% elif teacher.subject %}{% tr teacher.subject.name %}{% else %}Ko‘rsatilmagan{% endif %}</p>
+          {% if teacher.years_text %}<p class="mt-1 text-xs text-ink-400">{{ teacher.years_text }}</p>{% endif %}
+          <p class="mt-3 line-clamp-3 text-sm leading-6 text-ink-500 dark:text-ink-400">{{ teacher.biography|default:teacher.contribution }}</p>
+          <span class="mt-auto pt-5 inline-flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">Xotira <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+        </div>
+      </a>
+      {% empty %}
+      <div class="sm:col-span-2 lg:col-span-3">{% include "partials/empty_state.html" with icon="presentation" title="Ustozlar topilmadi" text="Filtrni o‘zgartiring yoki keyinroq qayta urinib ko‘ring. Profillar shu yerda paydo bo‘ladi." %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container-page">
+    <div class="card flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+      <p class="max-w-3xl text-sm leading-6 text-ink-500 dark:text-ink-400"><strong class="text-ink-950 dark:text-white">{% tr "Maxfiylik:" %}</strong> {% tr "o‘qituvchilarning shaxsiy aloqa ma’lumotlari va maxfiy attestatsiya natijalari ommaviy sahifalarda ko‘rsatilmaydi." %}</p>
+      <a href="{% url 'core:privacy' %}" class="btn-glass shrink-0">Siyosat <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+    </div>
+  </div>
+</section>
+{% endblock %}

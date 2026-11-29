@@ -1,0 +1,146 @@
+# Import hisoboti
+
+**Sana:** 2026-11-28  
+**Buyruq:** `python manage.py seed_authentic`  
+**Manba:** `doc_a`, `doc_b` (Word), `attestation_xlsx` (Excel)
+
+## Manba hujjatlari
+
+| Kalit | Fayl | Hajm | Paragraf | Tasvir | SHA-256 (qisqa) |
+|---|---|---:|---:|---:|---|
+| `doc_a` | `Mening maktabim  to'liq  varianti (2).docx` | 260 791 470 bayt | 2 865 | 777 | `d82141a0…` |
+| `doc_b` | `Mening maktabim  to'liq  varianti.docx` | 260 792 983 bayt | 2 831 | 777 | `2b5f2092…` |
+| `attestation_xlsx` | `Navbatdagi Majburiy Attestatsiya (1).xlsx` | 15 234 bayt | — | — | `6bd86f16…` |
+
+`doc_b` import uchun asosiy matn manbasi. `doc_a` bilan farq asosan bo'sh
+paragraflar va formatlashda; mazmuniy ziddiyat aniqlanmadi.
+
+## Yaratilgan yozuvlar
+
+| Model | Soni |
+|---|---:|
+| `SourceDocument` | 3 |
+| `MediaAsset` (ommaviy) | 15 |
+| `ImageReview` | 777 |
+| `SchoolFact` | 8 |
+| `EducationalDirection` | 8 |
+| `HistoricalPeriod` | 5 |
+| `HistoricalEvent` | 25 |
+| `LeadershipProfile` | 10 |
+| `TeacherProfile` | 13 |
+| `Partnership` | 7 |
+| `InternationalProject` | 5 |
+| `Achievement` | 12 |
+| `GalleryAlbum` | 6 |
+| `GalleryImage` | 17 |
+| `ArchiveDocument` | 5 |
+| `Event` (tarixiy) | 6 |
+| `GraduateProfile` (qoralama) | 8 |
+| `SourceReference` | 134 |
+| `ImportedRecord` | 135 |
+| `DataConflict` | 7 |
+
+## Maxfiylik qarorlari
+
+- **15 ta tasvir** ommaviy: bino, darvoza, nom lavhasi, kutubxona, sinfxona,
+  akt zal, sport maydoni, koridor, Beethoven-Gymnasium fasadi, SPICE
+  sertifikatlari, Inda-Gymnasium taqdimoti va xotira kitobi tasviri.
+- **762 ta tasvir** `ImageReview` navbatida. Shaxsli portretlar va guruh
+  suratlari `publication_approved=False`.
+- **8 ta bitiruvchi profili** `draft` holatida; ommaviy sahifaga chiqmaydi.
+- **Attestatsiya Excel** `confidential` va `outcome=excluded`; 38 qator
+  pedagog ma'lumoti ommaviy nashr etilmagan.
+- O'quvchilarning ismlari `Achievement.participants_private` da; ommaviy
+  sahifalarda umumiy tavsif ishlatilgan.
+- Aloqa ma'lumotlari maktab tomonidan taqdim etilgan: manzil, Instagram va
+  Telegram. Telefon va email ommaviy ko'rsatilmaydi.
+
+## Ochiq ziddiyatlar
+
+1. **1986–1987 direktor oralig'i** — Oqilova 1985–1986, Ibragimov 1987–1997;
+   oraliq rahbar manbada yo'q. Holat: `open`.
+2. **2026-yil holati** — Radjabova Z. I. 2004-yildan beri direktor, ammo
+   2026-yildagi amaldaligi tasdiqlanmagan. `is_current=False`. Holat: `review`.
+3. **Tasvirlar nashri** — manba kitobida chop etilgan, sayt uchun alohida
+   rozilik yo'q. Faqat shaxssiz tasvirlar nashr etildi. Holat: `open`.
+
+Hal qilingan / ziddiyat emas: maktab nomi o'zgarishi, Word nusxalari
+paragraf soni va hajmi, Excel maxfiyligi.
+
+## Ommaviy navigatsiya
+
+Ommaviy menyudan **Bitiruvchilar**, **Ommaviy hujjatlar** va **Manbalar /
+Manba. Paragraf. Tekshiruv** sahifalari olib tashlandi. Ular endi 404
+qaytaradi; ma'lumotlar admin va boshqaruv panelida saqlanadi. Interfeys
+o'zbek, rus, ingliz va nemis tillarida; tarixiy matnlar asl manba tilida.
+
+## Baza va foydalanuvchilar
+
+Asosiy baza — **Neon PostgreSQL** (`DATABASE_URL` `.env` ichida). Tez lokal
+ishlash uchun `config.settings.local` SQLite’dan foydalanadi; testlar ham lokal
+SQLite’da ishlaydi. Neon IPv6 marshruti ishlamaydigan tarmoqlarda `.env` dagi
+`DATABASE_HOSTADDR` orqali tekshirilgan IPv4 manzil beriladi. Ro‘yxatdan
+o‘tishda email, ism, familiya, nikname va parol saqlanadi; parol Django
+tomonidan xeshlanadi. Kirish email yoki nikname bilan amalga oshiriladi.
+
+## Admin panel va huquqlar
+
+Sayt menyusidagi **Admin** havolasi faqat `is_staff=True` foydalanuvchilarga
+ko‘rinadi. Ro‘yxatdan o‘tgan har bir foydalanuvchi avtomatik **Foydalanuvchi**
+bo‘ladi. `/dashboard/foydalanuvchilar/` sahifasida admin uni **Administrator**
+qilib belgilaydi; o‘z huquqini o‘zgartirish bloklangan. Admin panelda rahbarlar,
+ustozlar, yutuqlar, yangiliklar, tadbirlar, galereya (albom va suratlar) hamda
+kutubxona nashrlari uchun to‘liq CRUD (qo‘shish, tahrirlash, o‘chirish) mavjud.
+Saqlangan yozuv darhol tekshirilgan va nashrga ruxsat berilgan deb belgilanadi.
+Rasm yuklanganda `MediaAsset` yozuvi Neon bazasida yaratiladi, fayl esa
+`media/public/assets/` ichida saqlanadi. Qo‘lda kiritilgan yozuvlarda
+`source_note` va `AuditLog` yozuvi saqlanadi; import qilingan ma’lumotlar
+`SourceReference` orqali asl hujjatga bog‘langan.
+
+Sayt logotipi `SiteSettings.logo` maydonida; standart logo
+`static/img/site-logo.jpg` (GitHub nusxasida ham mavjud). Admin yangi logo
+yuklasa, `MediaAsset` fayli ishlatiladi.
+
+## Foydalanuvchi profili
+
+Tizimga kirgandan keyin headerdagi **Kirish** tugmasi o‘rnida avatar
+ko‘rsatiladi. Avatar orqali `/accounts/profil/` sahifasiga o‘tiladi. Har bir
+foydalanuvchi ism, familiya, email, tug‘ilgan yili, jinsi, kasbi, yashash
+manzili, o‘zi haqida ma’lumot va avatarni tahrirlaydi. Ma’lumotlar
+`UserProfile` modelida foydalanuvchiga bog‘langan holda Neon bazasida saqlanadi.
+Avatar fayli `media/avatars/` ichida, uni faqat egasi va admin ko‘ra oladi.
+Admin foydalanuvchilarning avatarining pastida
+`static/img/admin-badge.png` belgisi ko‘rinadi.
+
+## Bog‘lanish formasi
+
+Forma faqat tizimga kirgan foydalanuvchilarga ko‘rinadi. Anonim foydalanuvchi
+yuborishga urinsa, kirish sahifasiga yo‘naltiriladi va «Murojaat yuborish uchun
+tizimga kiring yoki ro‘yxatdan o‘ting» xabari ko‘rsatiladi. Murojaatlar
+`ContactMessage` modelida `user` bog‘lanishi bilan Neon bazasiga saqlanadi va
+admin panelning **Murojaat formasi** bo‘limida to‘liq o‘qiladi.
+
+## Tekshiruv
+
+```text
+python manage.py check
+System check identified no issues (0 silenced).
+
+python manage.py test tests
+Ran 46 tests — OK
+```
+
+Testlar workflow, ustoz holati, seed natijalari, manba havolalari, maxfiylik,
+qidiruv, til, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
+avatar, admin belgisi, sitemap/robots/favicon, bog‘lanish formasi
+autentifikatsiyasi, fayl traversal, ro‘yxatdan o‘tish va email/nikname bilan
+kirishni qamrab oladi.
+
+Qo‘shimcha tekshiruvlar:
+
+- 180 ta ommaviy URL crawler orqali tekshirildi — 0 ta kutilmagan 404/500.
+- `collectstatic` production sozlamalarida 183 faylni yig‘di — xatosiz.
+- `manage.py check --deploy` — xatosiz.
+- Favicon `/favicon.ico` → `/static/img/favicon.svg` (301).
+- Sitemap faqat ommaviy sahifalarni beradi; dashboard, admin va o‘chirilgan
+  bo‘limlar yo‘q.

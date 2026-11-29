@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr direction.title %}{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-8">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'school:education' %}">Ta’lim</a><span>/</span><span>{{ direction.title }}</span></nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+      <div>
+        <div class="flex flex-wrap gap-2">{% if direction.grades %}<span class="chip chip-gold">{{ direction.grades }}</span>{% endif %}{% if direction.languages %}<span class="chip">{{ direction.languages }}</span>{% endif %}</div>
+        <h1 class="display-xl mt-6 max-w-4xl text-balance">{% tr direction.title %}</h1>
+        {% if direction.summary %}{% tr direction.summary as direction_summary %}<p class="lead mt-6 max-w-2xl">{{ direction_summary }}</p>{% endif %}
+      </div>
+      <div class="card overflow-hidden p-0">
+        <div class="relative aspect-[4/3] bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900">
+          {% if direction.image and direction.image.public and direction.image.file %}
+          <img src="{{ direction.image.file.url }}" alt="{{ direction.image.alt_text }}" class="h-full w-full object-cover">
+          {% else %}
+          <div class="grid h-full place-items-center"><i data-lucide="{{ direction.icon|default:'book-open' }}" class="h-16 w-16 text-sand-300/70"></i></div>
+          {% endif %}
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-950/60 to-transparent"></div>
+          <p class="absolute inset-x-5 bottom-5 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-sand-300">Ta’lim yo‘nalishi</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-4">
+  <div class="container-page grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+    <aside class="lg:sticky lg:top-28 lg:self-start">
+      <div class="card p-6">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">Qisqa ma’lumot</p>
+        <dl class="mt-4 grid gap-4 text-sm">
+          <div><dt class="text-xs text-ink-400">{% tr "Sinflar" %}</dt><dd class="mt-1 font-bold">{{ direction.grades|default:"Ko‘rsatilmagan" }}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Tillar" %}</dt><dd class="mt-1 font-bold">{{ direction.languages|default:"Ko‘rsatilmagan" }}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Holat" %}</dt><dd class="mt-1"><span class="chip chip-jade">Tasdiqlangan</span></dd></div>
+        </dl>
+        <div class="rule my-5"></div>
+        <a href="{% url 'school:education' %}" class="link-underline text-sm">Barcha yo‘nalishlar <i data-lucide="arrow-left" class="h-4 w-4"></i></a>
+      </div>
+    </aside>
+    <div>
+      <div class="prose-school">
+        {% if direction.description %}{{ direction.description|linebreaks }}{% else %}<p>{{ direction.summary }}</p>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if related %}
+<section class="section border-t border-ink-900/10 pt-12 dark:border-white/10">
+  <div class="container-page">
+    <div class="flex items-end justify-between gap-6"><div><p class="eyebrow">Yana</p><h2 class="display-md mt-4">Boshqa yo‘nalishlar.</h2></div><a href="{% url 'school:education' %}" class="btn-glass">Barchasi</a></div>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {% for item in related %}
+      <a href="{{ item.get_absolute_url }}" class="card card-hover group p-6">
+        <span class="grid h-11 w-11 place-items-center rounded-2xl bg-jade-700/10 text-jade-700 dark:bg-jade-400/10 dark:text-jade-300"><i data-lucide="{{ item.icon|default:'book-open' }}" class="h-5 w-5"></i></span>
+        <h3 class="display-sm mt-4">{{ item.title }}</h3>
+        <p class="mt-2 line-clamp-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{{ item.summary }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

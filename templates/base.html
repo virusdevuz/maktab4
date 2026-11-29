@@ -1,0 +1,346 @@
+{% load static humanize i18n ui %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'uz' }}" class="scroll-smooth" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1514">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{{ meta_title|default:site.site_title }}{% endblock %} — {{ site.site_name|default:"4-maktab" }}</title>
+  <meta name="description" content="{% block meta_description %}{{ meta_description|default:site.meta_description }}{% endblock %}">
+  {% block robots %}{% if noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow">{% endif %}{% endblock %}
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.site_title }}">
+  <meta property="og:title" content="{{ meta_title|default:site.site_title }}">
+  <meta property="og:description" content="{{ meta_description|default:site.meta_description }}">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  {% if og_image and og_image.file %}
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ og_image.file.url }}">
+  {% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="manifest" href="{% static 'manifest.webmanifest' %}">
+  <link rel="stylesheet" href="{% static 'fonts/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/swiper-bundle.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('school4-theme');
+        var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
+  {% block head_extra %}{% endblock %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "School",
+    "name": "Buxoro shahridagi 4-son umumta'lim maktabi",
+    "alternateName": "Maktab 4 Buxoro",
+    "foundingDate": "1954",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Buxoro",
+      "addressCountry": "UZ"
+    },
+    "url": "{{ request.build_absolute_uri }}"
+  }
+  </script>
+</head>
+<body class="min-h-screen overflow-x-hidden antialiased" x-data="{ mobileOpen: false }" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-sand-400 focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-ink-950">
+    {% tr "Asosiy tarkibga o‘tish" %}
+  </a>
+  <div class="fixed left-0 right-0 top-0 z-[100] h-[2px] origin-left scale-x-0 bg-gradient-to-r from-sand-500 via-jade-400 to-sand-300" data-scroll-progress aria-hidden="true"></div>
+
+  {% if site.announcement %}
+  <div class="relative z-40 border-b border-sand-500/20 bg-sand-400/95 px-4 py-2 text-center text-[0.7rem] font-bold uppercase tracking-[0.18em] text-ink-950">
+    <span class="ornament">{% tr site.announcement %}</span>
+  </div>
+  {% endif %}
+
+  <header data-header class="sticky top-0 z-50 border-b border-transparent transition-all duration-500">
+    <div class="container-page">
+      <div class="flex h-[4.6rem] items-center justify-between gap-4 lg:h-[5.2rem]">
+        <a href="{% url 'core:home' %}" class="group flex items-center gap-3" aria-label="{{ site.site_title }} — bosh sahifa">
+          <span class="relative grid h-11 w-11 place-items-center overflow-hidden rounded-2xl border border-sand-500/40 bg-white shadow-gold dark:bg-ink-900">
+            {% if site.logo %}
+            <img src="{{ site.logo.url }}" alt="{{ site.site_name }}" width="44" height="44" class="h-full w-full object-contain" loading="eager">
+            {% else %}
+            <img src="{% static 'img/site-logo.jpg' %}" alt="{{ site.site_name }}" width="44" height="44" class="h-full w-full object-contain" loading="eager">
+            {% endif %}
+            <span class="pointer-events-none absolute -right-2 -top-2 h-6 w-6 rounded-full bg-jade-400/30 blur-md"></span>
+          </span>
+          <span class="hidden leading-tight sm:block">
+            <span class="block font-display text-xl font-semibold tracking-tight text-ink-950 dark:text-white">{% tr "Maktab" %} <span class="text-sand-600 dark:text-sand-400">4</span></span>
+            <span class="block text-[0.56rem] font-bold uppercase tracking-[0.28em] text-ink-500 dark:text-ink-400">Buxoro · 1954</span>
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-0.5 xl:flex" aria-label="Asosiy navigatsiya">
+          <a class="nav-link" href="{% url 'school:index' %}" {% if request.resolver_match.namespace == 'school' %}aria-current="page"{% endif %}>{% tr "Maktab haqida" %}</a>
+          <a class="nav-link" href="{% url 'history:index' %}" {% if request.resolver_match.namespace == 'history' %}aria-current="page"{% endif %}>{% tr "Tarix" %}</a>
+          <a class="nav-link" href="{% url 'leadership:index' %}" {% if request.resolver_match.namespace == 'leadership' %}aria-current="page"{% endif %}>{% tr "Rahbariyat" %}</a>
+          <a class="nav-link" href="{% url 'teachers:index' %}" {% if request.resolver_match.namespace == 'teachers' %}aria-current="page"{% endif %}>{% tr "Ustozlar" %}</a>
+          <a class="nav-link" href="{% url 'achievements:index' %}" {% if request.resolver_match.namespace == 'achievements' %}aria-current="page"{% endif %}>{% tr "Yutuqlar" %}</a>
+          <a class="nav-link" href="{% url 'partnerships:index' %}" {% if request.resolver_match.namespace == 'partnerships' %}aria-current="page"{% endif %}>{% tr "Xalqaro hamkorlik" %}</a>
+          <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape="open = false">
+            <button class="nav-link flex items-center gap-1" type="button" @click="open = !open" :aria-expanded="open" aria-haspopup="true">
+              {% tr "Yana" %} <i data-lucide="chevron-down" class="h-3 w-3"></i>
+            </button>
+            <div x-show="open" x-cloak x-transition.opacity.duration.200ms class="glass-strong absolute right-0 top-full mt-3 w-64 rounded-3xl p-3 shadow-glass" @click.outside="open = false">
+              <a href="{% url 'news:index' %}" class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold hover:bg-white/50 dark:hover:bg-white/5"><i data-lucide="newspaper" class="h-4 w-4 text-jade-700 dark:text-jade-300"></i>{% tr "Yangiliklar" %}</a>
+              <a href="{% url 'events:index' %}" class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold hover:bg-white/50 dark:hover:bg-white/5"><i data-lucide="calendar-days" class="h-4 w-4 text-jade-700 dark:text-jade-300"></i>{% tr "Tadbirlar" %}</a>
+              <a href="{% url 'gallery:index' %}" class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold hover:bg-white/50 dark:hover:bg-white/5"><i data-lucide="images" class="h-4 w-4 text-jade-700 dark:text-jade-300"></i>{% tr "Galereya" %}</a>
+              <a href="{% url 'library:index' %}" class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold hover:bg-white/50 dark:hover:bg-white/5"><i data-lucide="library" class="h-4 w-4 text-jade-700 dark:text-jade-300"></i>{% tr "Kutubxona" %}</a>
+              <a href="{% url 'contact:index' %}" class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold hover:bg-white/50 dark:hover:bg-white/5"><i data-lucide="mail" class="h-4 w-4 text-jade-700 dark:text-jade-300"></i>{% tr "Bog'lanish" %}</a>
+            </div>
+          </div>
+        </nav>
+
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-search-trigger class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 bg-white/35 text-ink-700 transition hover:bg-white/70 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:bg-white/10" aria-label="Qidiruv">
+            <i data-lucide="search" class="h-[1.05rem] w-[1.05rem]"></i>
+          </button>
+          <button type="button" data-theme-toggle class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 bg-white/35 text-ink-700 transition hover:bg-white/70 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:bg-white/10" aria-pressed="false" aria-label="Tungi rejimga o‘tish">
+            <i data-lucide="sun" class="h-[1.05rem] w-[1.05rem]" data-theme-icon></i>
+            <i data-lucide="moon" class="hidden h-[1.05rem] w-[1.05rem]" data-theme-icon-dark></i>
+          </button>
+          <div class="relative hidden sm:block" x-data="{ lang: false }">
+            <button type="button" @click="lang = !lang" class="flex h-10 items-center gap-1.5 rounded-full border border-ink-900/10 bg-white/35 px-3 text-[0.7rem] font-bold uppercase tracking-widest text-ink-700 transition hover:bg-white/70 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:bg-white/10" :aria-expanded="lang" aria-haspopup="true">
+              {{ LANGUAGE_CODE|upper }} <i data-lucide="chevron-down" class="h-3 w-3"></i>
+            </button>
+            <div x-show="lang" x-cloak x-transition.opacity.duration.200ms class="glass-strong absolute right-0 top-full mt-3 w-48 rounded-2xl p-2" @click.outside="lang = false">
+              <form action="{% url 'set_language' %}" method="post" class="grid gap-1">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                {% get_current_language as CURRENT_LANGUAGE %}
+                <button name="language" value="uz" class="rounded-xl px-3 py-2 text-left text-sm font-semibold {% if CURRENT_LANGUAGE == 'uz' %}bg-jade-700/10 text-jade-800 dark:text-jade-300{% else %}hover:bg-white/50 dark:hover:bg-white/5{% endif %}">O‘zbekcha</button>
+                <button name="language" value="ru" class="rounded-xl px-3 py-2 text-left text-sm font-semibold {% if CURRENT_LANGUAGE == 'ru' %}bg-jade-700/10 text-jade-800 dark:text-jade-300{% else %}hover:bg-white/50 dark:hover:bg-white/5{% endif %}">Русский</button>
+                <button name="language" value="en" class="rounded-xl px-3 py-2 text-left text-sm font-semibold {% if CURRENT_LANGUAGE == 'en' %}bg-jade-700/10 text-jade-800 dark:text-jade-300{% else %}hover:bg-white/50 dark:hover:bg-white/5{% endif %}">English</button>
+                <button name="language" value="de" class="rounded-xl px-3 py-2 text-left text-sm font-semibold {% if CURRENT_LANGUAGE == 'de' %}bg-jade-700/10 text-jade-800 dark:text-jade-300{% else %}hover:bg-white/50 dark:hover:bg-white/5{% endif %}">Deutsch</button>
+              </form>
+            </div>
+          </div>
+          {% if user.is_authenticated %}
+            {% if user.is_staff %}
+            <a href="{% url 'dashboard:home' %}" class="hidden h-10 items-center gap-2 rounded-full bg-jade-700 px-4 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-white transition hover:bg-jade-600 sm:flex dark:bg-jade-500 dark:text-ink-950">
+              <i data-lucide="layout-dashboard" class="h-4 w-4"></i> {% tr "Admin" %}
+            </a>
+            {% endif %}
+            <a href="{% url 'accounts:profile' %}" class="relative grid h-10 w-10 shrink-0 place-items-center overflow-visible rounded-full border border-sand-500/35 bg-white/50 text-jade-800 transition hover:border-sand-500/70 hover:bg-white/80 dark:border-white/15 dark:bg-white/5 dark:text-jade-200 dark:hover:bg-white/10" aria-label="Profil" title="{{ user.get_full_name|default:user.username }}">
+              {% if user_profile and user_profile.avatar %}
+              <img src="{% url 'accounts:avatar' user.pk %}" alt="{{ user.get_full_name|default:user.username }}" class="h-full w-full rounded-full object-cover">
+              {% else %}
+              <span class="avatar-initials h-full w-full text-xs">{{ user.get_full_name|default:user.username|initials }}</span>
+              {% endif %}
+              {% if user.is_staff %}<img src="{% static 'img/admin-badge.png' %}" alt="" class="pointer-events-none absolute -bottom-1 left-1/2 h-4 w-4 -translate-x-1/2 drop-shadow">{% endif %}
+            </a>
+            <form method="post" action="{% url 'accounts:logout' %}" class="hidden sm:block">
+              {% csrf_token %}
+              <button type="submit" class="flex h-10 items-center gap-2 rounded-full border border-ink-900/10 bg-white/35 px-4 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-ink-700 transition hover:bg-white/70 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:bg-white/10">
+                <i data-lucide="log-out" class="h-4 w-4"></i> {% tr "Chiqish" %}
+              </button>
+            </form>
+          {% else %}
+          <a href="{% url 'accounts:login' %}" class="hidden h-10 items-center gap-2 rounded-full border border-ink-900/10 bg-white/35 px-4 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-ink-700 transition hover:bg-white/70 sm:flex dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:bg-white/10">
+            <i data-lucide="lock-keyhole" class="h-4 w-4"></i> {% tr "Kirish" %}
+          </a>
+          {% endif %}
+          <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 bg-white/35 text-ink-700 xl:hidden dark:border-white/10 dark:bg-white/5 dark:text-ink-200" @click="mobileOpen = true" aria-label="Menyuni ochish">
+            <i data-lucide="menu" class="h-5 w-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="h-px w-full bg-gradient-to-r from-transparent via-ink-900/10 to-transparent dark:via-white/10"></div>
+  </header>
+
+  <div x-show="mobileOpen" x-cloak class="fixed inset-0 z-[80] xl:hidden" role="dialog" aria-modal="true" aria-label="Mobil navigatsiya">
+    <div class="absolute inset-0 bg-ink-950/55 backdrop-blur-sm" @click="mobileOpen = false"></div>
+    <div class="glass-strong absolute inset-y-0 right-0 flex w-[min(92vw,25rem)] flex-col overflow-y-auto p-6" x-transition:enter="transition transform duration-300" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition transform duration-200" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full">
+      <div class="flex items-center justify-between">
+        <span class="font-display text-2xl font-semibold">{% tr "Menyu" %}</span>
+        <button type="button" @click="mobileOpen = false" class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 dark:border-white/10" aria-label="Yopish"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <nav class="mt-8 grid gap-1" aria-label="Mobil navigatsiya">
+        {% include "partials/mobile_nav_link.html" with url_name="school:index" label="Maktab haqida" icon="school" %}
+        {% include "partials/mobile_nav_link.html" with url_name="history:index" label="Tarix" icon="landmark" %}
+        {% include "partials/mobile_nav_link.html" with url_name="leadership:index" label="Rahbariyat" icon="users-round" %}
+        {% include "partials/mobile_nav_link.html" with url_name="teachers:index" label="Ustozlar" icon="presentation" %}
+        {% include "partials/mobile_nav_link.html" with url_name="achievements:index" label="Yutuqlar" icon="trophy" %}
+        {% include "partials/mobile_nav_link.html" with url_name="partnerships:index" label="Xalqaro hamkorlik" icon="globe-2" %}
+        {% include "partials/mobile_nav_link.html" with url_name="news:index" label="Yangiliklar" icon="newspaper" %}
+        {% include "partials/mobile_nav_link.html" with url_name="events:index" label="Tadbirlar" icon="calendar-days" %}
+        {% include "partials/mobile_nav_link.html" with url_name="gallery:index" label="Galereya" icon="images" %}
+        {% include "partials/mobile_nav_link.html" with url_name="library:index" label="Kutubxona" icon="library" %}
+        {% include "partials/mobile_nav_link.html" with url_name="contact:index" label="Bog'lanish" icon="mail" %}
+      </nav>
+      <div class="mt-auto pt-8">
+        <div class="rule mb-5"></div>
+        <div class="flex flex-wrap gap-2">
+          <a href="{% url 'core:privacy' %}" class="btn-ghost !min-h-9 !px-3 !text-xs">{% tr "Maxfiylik" %}</a>
+          {% if user.is_authenticated %}
+            <a href="{% url 'accounts:profile' %}" class="flex w-full items-center gap-3 rounded-2xl border border-ink-900/10 bg-white/45 px-3 py-2.5 transition hover:bg-white/70 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10">
+              <span class="relative grid h-10 w-10 shrink-0 place-items-center rounded-full">
+                {% if user_profile and user_profile.avatar %}
+                <img src="{% url 'accounts:avatar' user.pk %}" alt="{{ user.get_full_name|default:user.username }}" class="h-full w-full rounded-full object-cover">
+                {% else %}
+                <span class="avatar-initials h-full w-full text-xs">{{ user.get_full_name|default:user.username|initials }}</span>
+                {% endif %}
+                {% if user.is_staff %}<img src="{% static 'img/admin-badge.png' %}" alt="" class="pointer-events-none absolute -bottom-1 left-1/2 h-4 w-4 -translate-x-1/2 drop-shadow">{% endif %}
+              </span>
+              <span class="min-w-0 text-left"><span class="block truncate text-sm font-bold">{{ user.get_full_name|default:user.username }}</span><span class="block text-[0.6rem] text-ink-400">{% tr "Profilni tahrirlash" %}</span></span>
+            </a>
+            {% if user.is_staff %}
+            <a href="{% url 'dashboard:home' %}" class="btn-jade !min-h-9 !px-3 !text-xs">{% tr "Admin" %}</a>
+            {% endif %}
+            <form method="post" action="{% url 'accounts:logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="btn-glass !min-h-9 !px-3 !text-xs">{% tr "Chiqish" %}</button>
+            </form>
+          {% else %}
+          <a href="{% url 'accounts:login' %}" class="btn-glass !min-h-9 !px-3 !text-xs">{% tr "Kirish" %}</a>
+          <a href="{% url 'accounts:register' %}" class="btn-jade !min-h-9 !px-3 !text-xs">{% tr "Ro‘yxatdan o‘tish" %}</a>
+          {% endif %}
+        </div>
+        <form action="{% url 'set_language' %}" method="post" class="mt-6 flex flex-wrap gap-2">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          {% get_current_language as CURRENT_LANGUAGE %}
+          <button name="language" value="uz" class="chip {% if CURRENT_LANGUAGE == 'uz' %}chip-gold{% endif %}">UZ</button>
+          <button name="language" value="ru" class="chip {% if CURRENT_LANGUAGE == 'ru' %}chip-gold{% endif %}">RU</button>
+          <button name="language" value="en" class="chip {% if CURRENT_LANGUAGE == 'en' %}chip-gold{% endif %}">EN</button>
+          <button name="language" value="de" class="chip {% if CURRENT_LANGUAGE == 'de' %}chip-gold{% endif %}">DE</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-dialog" data-search-dialog aria-hidden="true" role="dialog" aria-modal="true" aria-label="Sayt bo‘ylab qidiruv">
+    <div class="search-dialog__backdrop" data-search-close></div>
+    <div class="search-dialog__panel">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <p class="eyebrow">{% tr "Qidiruv" %}</p>
+          <h2 class="mt-2 font-display text-3xl font-semibold">{% tr "Nima izlayapsiz?" %}</h2>
+        </div>
+        <button type="button" data-search-close class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 dark:border-white/10" aria-label="Qidiruvni yopish"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <form action="{% url 'search:results' %}" method="get" class="mt-6">
+        <label class="sr-only" for="global-search">{% tr "Qidiruv so‘zi" %}</label>
+        <div class="flex items-center gap-2 rounded-2xl border border-ink-900/10 bg-white/60 p-2 pl-4 dark:border-white/10 dark:bg-white/5">
+          <i data-lucide="search" class="h-5 w-5 text-ink-400"></i>
+          <input id="global-search" name="q" type="search" autocomplete="off" placeholder="{% tr "Tarix, ustoz, loyiha…" %}" class="min-h-11 w-full bg-transparent text-base text-ink-950 placeholder:text-ink-400 focus:outline-none dark:text-white">
+          <button type="submit" class="btn-gold !min-h-10">{% tr "Izla" %}</button>
+        </div>
+      </form>
+      <div class="mt-5 flex flex-wrap gap-2 text-xs">
+        <span class="muted">{% tr "Tezkor:" %}</span>
+        <a href="{% url 'history:timeline' %}" class="chip hover:border-sand-500/60">{% tr "Tarix" %}</a>
+        <a href="{% url 'partnerships:index' %}" class="chip hover:border-sand-500/60">{% tr "Bonn · Axen" %}</a>
+        <a href="{% url 'achievements:index' %}" class="chip hover:border-sand-500/60">{% tr "Yutuqlar" %}</a>
+        <a href="{% url 'gallery:index' %}" class="chip hover:border-sand-500/60">{% tr "Fotoarxiv" %}</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    {% if messages %}
+    <div class="container-page mt-6">
+      {% for message in messages %}
+      <div class="rounded-2xl border border-jade-500/30 bg-jade-50/70 px-5 py-4 text-sm font-semibold text-jade-900 dark:border-jade-400/20 dark:bg-jade-500/10 dark:text-jade-100">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="relative mt-20 overflow-hidden border-t border-ink-900/10 bg-ink-950 text-ink-200 dark:border-white/10 dark:bg-[#07100f]">
+    <div class="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-jade-500/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-40 right-0 h-[28rem] w-[28rem] rounded-full bg-sand-500/10 blur-3xl"></div>
+    <div class="container-page relative py-16 lg:py-20">
+      <div class="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+        <div>
+          <a href="{% url 'core:home' %}" class="flex items-center gap-3">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl border border-sand-500/30 bg-sand-400/10 font-display text-2xl font-bold text-sand-300">4</span>
+            <span>
+              <span class="block font-display text-2xl font-semibold text-white">Maktab <span class="text-sand-400">4</span></span>
+              <span class="block text-[0.6rem] font-bold uppercase tracking-[0.26em] text-ink-400">Buxoro · 1954</span>
+            </span>
+          </a>
+          <p class="mt-6 max-w-sm text-sm leading-7 text-ink-300">{{ site.interface_slogan }}. Tarixni asraymiz, bugunni quramiz, kelajakka tayyormiz.</p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            {% if site.telegram_url %}<a href="{{ site.telegram_url }}" rel="noopener noreferrer" target="_blank" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-ink-300 transition hover:border-sand-400/50 hover:text-sand-300" aria-label="Telegram"><i data-lucide="send" class="h-4 w-4"></i></a>{% endif %}
+            {% if site.instagram_url %}<a href="{{ site.instagram_url }}" rel="noopener noreferrer" target="_blank" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-ink-300 transition hover:border-sand-400/50 hover:text-sand-300" aria-label="Instagram"><i data-lucide="instagram" class="h-4 w-4"></i></a>{% endif %}
+            {% if site.facebook_url %}<a href="{{ site.facebook_url }}" rel="noopener noreferrer" target="_blank" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-ink-300 transition hover:border-sand-400/50 hover:text-sand-300" aria-label="Facebook"><i data-lucide="facebook" class="h-4 w-4"></i></a>{% endif %}
+            {% if site.youtube_url %}<a href="{{ site.youtube_url }}" rel="noopener noreferrer" target="_blank" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-ink-300 transition hover:border-sand-400/50 hover:text-sand-300" aria-label="YouTube"><i data-lucide="youtube" class="h-4 w-4"></i></a>{% endif %}
+          </div>
+          <div class="mt-8 flex items-center gap-2 text-xs text-ink-400">
+            <span class="inline-flex h-2 w-2 rounded-full bg-jade-400"></span>
+            Maktab tarixi va bugungi hayoti
+          </div>
+        </div>
+        <div>
+          <h2 class="text-[0.68rem] font-bold uppercase tracking-[0.23em] text-sand-400">{% tr "Maktab" %}</h2>
+          <ul class="mt-5 space-y-3 text-sm text-ink-300">
+            <li><a href="{% url 'school:index' %}" class="transition hover:text-sand-300">{% tr "Maktab haqida" %}</a></li>
+            <li><a href="{% url 'history:index' %}" class="transition hover:text-sand-300">{% tr "Tarix" %}</a></li>
+            <li><a href="{% url 'leadership:index' %}" class="transition hover:text-sand-300">{% tr "Rahbariyat" %}</a></li>
+            <li><a href="{% url 'teachers:index' %}" class="transition hover:text-sand-300">{% tr "Ustozlar" %}</a></li>
+            <li><a href="{% url 'achievements:index' %}" class="transition hover:text-sand-300">{% tr "Yutuqlar" %}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-[0.68rem] font-bold uppercase tracking-[0.23em] text-sand-400">{% tr "Hayot" %}</h2>
+          <ul class="mt-5 space-y-3 text-sm text-ink-300">
+            <li><a href="{% url 'partnerships:index' %}" class="transition hover:text-sand-300">{% tr "Xalqaro hamkorlik" %}</a></li>
+            <li><a href="{% url 'news:index' %}" class="transition hover:text-sand-300">{% tr "Yangiliklar" %}</a></li>
+            <li><a href="{% url 'events:index' %}" class="transition hover:text-sand-300">{% tr "Tadbirlar" %}</a></li>
+            <li><a href="{% url 'gallery:index' %}" class="transition hover:text-sand-300">{% tr "Galereya" %}</a></li>
+            <li><a href="{% url 'library:index' %}" class="transition hover:text-sand-300">{% tr "Kutubxona" %}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-[0.68rem] font-bold uppercase tracking-[0.23em] text-sand-400">{% tr "Aloqa" %}</h2>
+          <ul class="mt-5 space-y-4 text-sm text-ink-300">
+            <li class="flex items-start gap-3"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-sand-400"></i><span>{% if site.address %}<a href="{{ site.maps_url|default:'https://maps.app.goo.gl/G1kdgYHMTkZwdRJZA' }}" target="_blank" rel="noopener noreferrer" class="transition hover:text-sand-300">{{ site.address }}</a>{% else %}{% tr "Ko‘rsatilmagan" %}{% endif %}</span></li>
+            <li class="flex items-start gap-3"><i data-lucide="instagram" class="mt-0.5 h-4 w-4 shrink-0 text-sand-400"></i><span>{% if site.instagram_url %}<a href="{{ site.instagram_url }}" target="_blank" rel="noopener noreferrer" class="transition hover:text-sand-300">{% tr "Instagram sahifasi" %}</a>{% else %}{% tr "Ko‘rsatilmagan" %}{% endif %}</span></li>
+            <li class="flex items-start gap-3"><i data-lucide="send" class="mt-0.5 h-4 w-4 shrink-0 text-sand-400"></i><span>{% if site.telegram_url %}<a href="{{ site.telegram_url }}" target="_blank" rel="noopener noreferrer" class="transition hover:text-sand-300">{% tr "Telegram sahifasi" %}</a>{% else %}{% tr "Ko‘rsatilmagan" %}{% endif %}</span></li>
+          </ul>
+          <a href="{% url 'contact:index' %}" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-sand-300 hover:text-sand-200">{% tr "Murojaat yuborish" %} <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span data-current-year>2026</span> {{ site.site_title }}. Barcha huquqlar himoyalangan.</p>
+        <div class="flex flex-wrap gap-x-5 gap-y-2">
+          <a href="{% url 'core:privacy' %}" class="hover:text-sand-300">{% tr "Maxfiylik" %}</a>
+          <a href="{% url 'core:accessibility' %}" class="hover:text-sand-300">{% tr "Qulaylik" %}</a>
+          <a href="{% url 'core:site_map' %}" class="hover:text-sand-300">{% tr "Sayt xaritasi" %}</a>
+          <a href="{% url 'sitemap' %}" class="hover:text-sand-300">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" data-lightbox aria-hidden="true" role="dialog" aria-modal="true" aria-label="Suratni kattalashtirish">
+    <button type="button" data-lightbox-close class="absolute right-5 top-5 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur" aria-label="Yopish"><i data-lucide="x" class="h-5 w-5"></i></button>
+    <figure class="flex max-h-full flex-col items-center gap-4">
+      <img data-lightbox-image src="" alt="">
+      <figcaption data-lightbox-caption class="max-w-2xl text-center text-sm text-white/70"></figcaption>
+    </figure>
+  </div>
+
+  <script src="{% static 'vendor/alpine.min.js' %}" defer></script>
+  <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'vendor/gsap.min.js' %}" defer></script>
+  <script src="{% static 'vendor/scrolltrigger.min.js' %}" defer></script>
+  <script src="{% static 'vendor/swiper-bundle.min.js' %}" defer></script>
+  <script src="{% static 'vendor/lucide.min.js' %}" defer></script>
+  <script src="{% static 'js/app.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

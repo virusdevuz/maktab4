@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr "Rahbariyat arxivi" %}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Rahbariyat" %}</span></nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+      <div>
+        <p class="eyebrow">1954 — bugun</p>
+        <h1 class="display-xl mt-5 max-w-4xl text-balance">{% tr "Maktabni" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "boshlab borganlar." %}</em></h1>
+        <p class="lead mt-6 max-w-2xl">{% tr "Direktorlar va rahbarlar arxivi. Har bir lavozim davri maktab arxividagi yillar bilan beriladi; hozirgi rahbar alohida tasdiqlanganda “hozirgi” deb belgilanadi." %}</p>
+      </div>
+      <div class="card p-6">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "Arxiv hajmi" %}</p>
+        <p class="mt-3 font-display text-4xl font-semibold">{{ total }} <span class="text-lg text-sand-600 dark:text-sand-400">{% tr "profil" %}</span></p>
+        <p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "1986–1987-yillar oralig‘ida ma’lumot yetarli emas." %}</p>
+      </div>
+    </div>
+    <form method="get" class="mt-8 flex max-w-xl gap-2">
+      <label class="sr-only" for="leader-search">{% tr "Rahbar ismi" %}</label>
+      <input id="leader-search" type="search" name="q" value="{{ q }}" placeholder="{% tr "Ism yoki lavozim bo‘yicha izlash" %}" class="field">
+      <button type="submit" class="btn-jade shrink-0"><i data-lucide="search" class="h-4 w-4"></i> {% tr "Izlash" %}</button>
+    </form>
+  </div>
+</section>
+
+{% if current %}
+<section class="section pt-2">
+  <div class="container-page">
+    <p class="eyebrow">{% tr "Tasdiqlangan hozirgi rahbar" %}</p>
+    <div class="mt-6 grid gap-4">
+      {% for profile in current %}
+      <a href="{{ profile.get_absolute_url }}" class="card card-hover grid gap-6 p-6 sm:grid-cols-[8rem_1fr_auto] sm:items-center">
+        <div class="avatar-initials aspect-square w-32 overflow-hidden">
+          {% if profile.image and profile.image.public and profile.image.file %}<img src="{{ profile.image.file.url }}" alt="{{ profile.image.alt_text }}" class="h-full w-full object-cover">{% else %}{{ profile.full_name|initials }}{% endif %}
+        </div>
+        <div><span class="chip chip-jade">{% tr "Hozirgi rahbar" %}</span><h2 class="display-md mt-3">{{ profile.full_name }}</h2><p class="mt-1 text-sm font-semibold text-ink-500 dark:text-ink-400">{% tr profile.role_detail|default:profile.get_role_display %} · {{ profile.tenure }}</p></div>
+        <span class="grid h-11 w-11 place-items-center rounded-full border border-ink-900/10 text-jade-700 dark:border-white/10 dark:text-jade-300"><i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section {% if current %}pt-6{% else %}pt-2{% endif %}">
+  <div class="container-page">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p class="eyebrow">{% tr "Direktorlar" %}</p><h2 class="display-lg mt-5">{% tr "Davrlar" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "ketma-ketligi." %}</em></h2></div><span class="chip">{{ directors|length }} {% tr "direktor" %}</span></div>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {% for profile in directors %}
+      <a href="{{ profile.get_absolute_url }}" class="card card-hover group flex flex-col overflow-hidden p-0" data-reveal>
+        <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-sand-200 via-white/50 to-jade-100 dark:from-sand-900 dark:via-ink-800 dark:to-jade-950">
+          {% if profile.image and profile.image.public and profile.image.file %}
+          <img src="{{ profile.image.file.url }}" alt="{{ profile.image.alt_text }}" class="h-full w-full object-cover grayscale transition duration-700 group-hover:grayscale-0" loading="lazy">
+          {% else %}
+          <div class="grid h-full place-items-center"><span class="font-display text-5xl font-semibold text-jade-900/40 dark:text-sand-200/30">{{ profile.full_name|initials }}</span></div>
+          {% endif %}
+          <span class="absolute left-4 top-4 chip !border-white/25 !bg-ink-950/45 !text-white">{{ profile.tenure }}</span>
+        </div>
+        <div class="flex flex-1 flex-col p-6">
+          <h3 class="display-sm">{{ profile.full_name }}</h3>
+          {% if profile.original_name and profile.original_name != profile.full_name %}<p class="mt-1 text-xs text-ink-400">{% tr "Asl yozilish" %}: {{ profile.original_name }}</p>{% endif %}
+          <p class="mt-2 text-sm font-semibold text-jade-700 dark:text-jade-300">{% tr profile.role_detail|default:profile.get_role_display %}</p>
+          <p class="mt-3 line-clamp-3 text-sm leading-6 text-ink-500 dark:text-ink-400">{{ profile.biography|default:profile.contribution }}</p>
+          <span class="mt-auto pt-5 inline-flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{% tr "Profil" %} <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+        </div>
+      </a>
+      {% empty %}
+      <div class="sm:col-span-2 lg:col-span-3">{% include "partials/empty_state.html" with icon="users-round" title="Direktorlar topilmadi" text="Qidiruvni o‘zgartiring yoki keyinroq qayta urinib ko‘ring." %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if deputies %}
+<section class="section border-t border-ink-900/10 pt-12 dark:border-white/10">
+  <div class="container-page">
+    <p class="eyebrow">{% tr "Direktor o‘rinbosarlari" %}</p>
+    <h2 class="display-md mt-4">{% tr "Rahbariyatning" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "davomchilari." %}</em></h2>
+    <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {% for profile in deputies %}
+      <a href="{{ profile.get_absolute_url }}" class="card card-hover flex items-center gap-4 p-5">
+        <div class="avatar-initials h-14 w-14 shrink-0 overflow-hidden text-xl">{% if profile.image and profile.image.public and profile.image.file %}<img src="{{ profile.image.file.url }}" alt="{{ profile.image.alt_text }}" class="h-full w-full object-cover">{% else %}{{ profile.full_name|initials }}{% endif %}</div>
+        <div class="min-w-0"><p class="truncate text-sm font-bold">{{ profile.full_name }}</p><p class="mt-0.5 truncate text-xs text-ink-500 dark:text-ink-400">{% tr profile.role_detail|default:profile.get_role_display %} · {{ profile.tenure }}</p></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section pt-0">
+  <div class="container-page">
+    <div class="card flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-sm leading-6 text-ink-500 dark:text-ink-400"><strong class="text-ink-950 dark:text-white">{% tr "Eslatma:" %}</strong> {% tr "oxirgi ko‘rsatilgan direktor avtomatik ravishda 2026-yildagi amaldagi rahbar hisoblanmaydi." %}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

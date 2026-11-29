@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr "Bog‘lanish" %}{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-10">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Bog‘lanish" %}</span></nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+      <div><p class="eyebrow">{% tr "Murojaat" %}</p><h1 class="display-xl mt-5 max-w-4xl">{% tr "Savolingizni" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "yuboring." %}</em></h1><p class="lead mt-6 max-w-2xl">{% tr "Maktab boshqaruviga savol, taklif yoki arxiv materiali bo‘yicha murojaat yuborishingiz mumkin. Shaxsiy ma’lumotlar maxfiy saqlanadi." %}</p></div>
+      <div class="card p-6"><p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "Aloqa ma’lumotlari" %}</p><ul class="mt-4 space-y-4 text-sm text-ink-600 dark:text-ink-300"><li class="flex items-start gap-3"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-jade-700 dark:text-jade-300"></i><span>{% if site.address %}<a href="{{ site.maps_url|default:'https://maps.app.goo.gl/G1kdgYHMTkZwdRJZA' }}" target="_blank" rel="noopener noreferrer" class="transition hover:text-jade-700 dark:hover:text-jade-300">{{ site.address }}</a>{% else %}{% tr "Ko‘rsatilmagan" %}{% endif %}</span></li><li class="flex items-start gap-3"><i data-lucide="instagram" class="mt-0.5 h-4 w-4 shrink-0 text-jade-700 dark:text-jade-300"></i><span>{% if site.instagram_url %}<a href="{{ site.instagram_url }}" target="_blank" rel="noopener noreferrer" class="transition hover:text-jade-700 dark:hover:text-jade-300">{% tr "Instagram sahifasi" %}</a>{% else %}{% tr "Ko‘rsatilmagan" %}{% endif %}</span></li><li class="flex items-start gap-3"><i data-lucide="send" class="mt-0.5 h-4 w-4 shrink-0 text-jade-700 dark:text-jade-300"></i><span>{% if site.telegram_url %}<a href="{{ site.telegram_url }}" target="_blank" rel="noopener noreferrer" class="transition hover:text-jade-700 dark:hover:text-jade-300">{% tr "Telegram sahifasi" %}</a>{% else %}{% tr "Ko‘rsatilmagan" %}{% endif %}</span></li></ul><p class="mt-4 text-xs leading-5 text-ink-400">{% tr "Aloqa ma’lumotlari maktab tomonidan taqdim etilgan." %}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-2">
+  <div class="container-page grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+    {% if user.is_authenticated and form %}
+    <div class="card p-6 sm:p-8">
+      <h2 class="display-md">{% tr "Murojaat formasi" %}</h2>
+      <p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Email yoki telefon kamida bittasini ko‘rsating. Murojaat 3 ish kuni ichida ko‘rib chiqiladi." %}</p>
+      <p class="mt-2 text-xs text-jade-700 dark:text-jade-300">{% tr "Siz" %} <strong>{{ user.get_full_name|default:user.get_username }}</strong> {% tr "sifatida kirdingiz." %}</p>
+      <form method="post" class="mt-6 grid gap-5" novalidate>
+        {% csrf_token %}
+        {{ form.website }}
+        {% if form.non_field_errors %}<div class="rounded-2xl border border-red-400/30 bg-red-50/70 p-4 text-sm text-red-800 dark:bg-red-500/10 dark:text-red-200">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div><label class="field-label" for="{{ form.name.id_for_label }}">{% tr form.name.label %} <span class="text-red-500">*</span></label>{{ form.name }}{% for error in form.name.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+          <div><label class="field-label" for="{{ form.subject.id_for_label }}">{% tr form.subject.label %} <span class="text-red-500">*</span></label>{{ form.subject }}{% for error in form.subject.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+          <div><label class="field-label" for="{{ form.email.id_for_label }}">{% tr form.email.label %}</label>{{ form.email }}{% for error in form.email.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+          <div><label class="field-label" for="{{ form.phone.id_for_label }}">{% tr form.phone.label %}</label>{{ form.phone }}{% for error in form.phone.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+        </div>
+        <div><label class="field-label" for="{{ form.message.id_for_label }}">{% tr form.message.label %} <span class="text-red-500">*</span></label>{{ form.message }}{% for error in form.message.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p class="max-w-md text-xs leading-5 text-ink-400">Yuborish orqali siz <a href="{% url 'core:privacy' %}" class="link-underline">maxfiylik siyosati</a> bilan tanishganingizni tasdiqlaysiz.</p>
+          <button type="submit" class="btn-gold shrink-0">{% tr "Murojaat yuborish" %} <i data-lucide="send" class="h-4 w-4"></i></button>
+        </div>
+      </form>
+    </div>
+    {% else %}
+    <div class="card flex flex-col justify-center p-6 text-center sm:p-8">
+      <span class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-jade-700/10 text-jade-700 dark:bg-jade-400/10 dark:text-jade-300"><i data-lucide="lock-keyhole" class="h-7 w-7"></i></span>
+      <h2 class="display-md mt-5">{% tr "Murojaat yuborish uchun kiring" %}</h2>
+      <p class="mx-auto mt-3 max-w-md text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Murojaat formasi faqat ro‘yxatdan o‘tgan foydalanuvchilar uchun ochiq. Tizimga kiring yoki bir daqiqada yangi akkaunt yarating." %}</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}" class="btn-gold">{% tr "Kirish" %} <i data-lucide="log-in" class="h-4 w-4"></i></a>
+        <a href="{% url 'accounts:register' %}" class="btn-glass">{% tr "Ro‘yxatdan o‘tish" %}</a>
+      </div>
+      <p class="mt-4 text-xs leading-5 text-ink-400">{% tr "Ro‘yxatdan o‘tish bepul. Email, ism, familiya va nikname yetarli." %}</p>
+    </div>
+    {% endif %}
+    <aside class="grid gap-4">
+      <div class="card p-6"><i data-lucide="clock-3" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-base font-bold">Javob muddati</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">Murojaatlar 3 ish kuni ichida ko‘rib chiqiladi. Surat yoki shaxsiy ma’lumotni olib tashlash so‘rovi ustuvor.</p></div>
+      <div class="card p-6"><i data-lucide="shield-check" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-base font-bold">Maxfiylik</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">Murojaatda bolalar haqidagi ortiqcha ma’lumotni yubormang. Forma IP manzilni saqlamaydi, faqat xavfsizlik uchun xesh.</p></div>
+      <div class="card p-6"><i data-lucide="archive" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-base font-bold">Arxiv materiali</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">Tarixiy surat yoki hujjatni taklif qilsangiz, qisqacha izoh qoldiring.</p></div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

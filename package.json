@@ -1,0 +1,23 @@
+{
+  "name": "bukhara-school-4",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Buxoro shahridagi 4-son umumta'lim maktabi raqamli platformasi",
+  "scripts": {
+    "css:build": "tailwindcss -i ./static/src/input.css -o ./static/css/tailwind.css --minify",
+    "css:watch": "tailwindcss -i ./static/src/input.css -o ./static/css/tailwind.css --watch",
+    "vendor": "node scripts/copy_vendor.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.2.5",
+    "@fontsource/manrope": "^5.2.5",
+    "alpinejs": "3.14.9",
+    "gsap": "3.12.7",
+    "htmx.org": "2.0.4",
+    "lucide": "0.468.0",
+    "swiper": "11.2.1"
+  }
+}

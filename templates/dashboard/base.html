@@ -1,0 +1,107 @@
+{% load static humanize i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'uz' }}" class="scroll-smooth" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1514">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}{{ meta_title|default:"Boshqaruv paneli" }}{% endblock %} — 4-maktab</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'fonts/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('school4-theme');
+        var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="min-h-screen overflow-x-hidden antialiased" x-data="{ sidebarOpen: false }">
+  <div class="flex min-h-screen">
+    <div x-show="sidebarOpen" x-cloak class="fixed inset-0 z-40 bg-ink-950/55 backdrop-blur-sm lg:hidden" @click="sidebarOpen = false"></div>
+    <aside class="fixed inset-y-0 left-0 z-50 flex w-[17.5rem] -translate-x-full flex-col border-r border-ink-900/10 bg-white/70 backdrop-blur-2xl transition-transform duration-300 lg:static lg:translate-x-0 dark:border-white/10 dark:bg-ink-950/80" :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'">
+      <div class="flex h-[4.5rem] items-center justify-between border-b border-ink-900/10 px-5 dark:border-white/10">
+        <a href="{% url 'dashboard:home' %}" class="flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center overflow-hidden rounded-2xl border border-sand-500/40 bg-white dark:bg-ink-900">
+            {% if site.logo %}
+            <img src="{{ site.logo.url }}" alt="{{ site.site_name }}" width="40" height="40" class="h-full w-full object-contain" loading="eager">
+            {% else %}
+            <img src="{% static 'img/site-logo.jpg' %}" alt="{{ site.site_name }}" width="40" height="40" class="h-full w-full object-contain" loading="eager">
+            {% endif %}
+          </span>
+          <span><span class="block font-display text-lg font-semibold leading-none">Boshqaruv</span><span class="mt-1 block text-[0.55rem] font-bold uppercase tracking-[0.22em] text-ink-400">4-maktab</span></span>
+        </a>
+        <button type="button" class="grid h-9 w-9 place-items-center rounded-full border border-ink-900/10 lg:hidden dark:border-white/10" @click="sidebarOpen = false" aria-label="Menyuni yopish"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+      <nav class="flex-1 overflow-y-auto p-3" aria-label="Boshqaruv navigatsiyasi">
+        <p class="px-3 pb-2 pt-3 text-[0.58rem] font-bold uppercase tracking-[0.2em] text-ink-400">Asosiy</p>
+        <a href="{% url 'dashboard:home' %}" class="dash-link {% if request.resolver_match.url_name == 'home' %}is-active{% endif %}"><i data-lucide="layout-dashboard" class="h-4 w-4"></i>Umumiy ko‘rinish</a>
+        <a href="{% url 'dashboard:content' %}" class="dash-link {% if request.resolver_match.url_name == 'content' %}is-active{% endif %}"><i data-lucide="layers" class="h-4 w-4"></i>Kontent</a>
+        <a href="{% url 'dashboard:review' %}" class="dash-link {% if request.resolver_match.url_name == 'review' %}is-active{% endif %}"><i data-lucide="clipboard-check" class="h-4 w-4"></i>Tekshiruv navbati</a>
+        <a href="{% url 'dashboard:media' %}" class="dash-link {% if request.resolver_match.url_name == 'media' %}is-active{% endif %}"><i data-lucide="images" class="h-4 w-4"></i>Suratlar</a>
+        <a href="{% url 'dashboard:sources' %}" class="dash-link {% if request.resolver_match.url_name == 'sources' %}is-active{% endif %}"><i data-lucide="database" class="h-4 w-4"></i>Manbalar</a>
+        <p class="px-3 pb-2 pt-5 text-[0.58rem] font-bold uppercase tracking-[0.2em] text-ink-400">Aloqa</p>
+        <a href="{% url 'dashboard:messages' %}" class="dash-link {% if request.resolver_match.url_name == 'messages' %}is-active{% endif %}"><i data-lucide="mail" class="h-4 w-4"></i>Murojaat formasi</a>
+        <a href="{% url 'dashboard:analytics' %}" class="dash-link {% if request.resolver_match.url_name == 'analytics' %}is-active{% endif %}"><i data-lucide="chart-no-axes-column" class="h-4 w-4"></i>Statistika</a>
+        <a href="{% url 'dashboard:audit' %}" class="dash-link {% if request.resolver_match.url_name == 'audit' %}is-active{% endif %}"><i data-lucide="scroll-text" class="h-4 w-4"></i>Audit jurnali</a>
+        <p class="px-3 pb-2 pt-5 text-[0.58rem] font-bold uppercase tracking-[0.2em] text-ink-400">Hisob</p>
+        <a href="{% url 'dashboard:users' %}" class="dash-link {% if request.resolver_match.url_name == 'users' %}is-active{% endif %}"><i data-lucide="users-round" class="h-4 w-4"></i>Foydalanuvchilar</a>
+        <a href="{% url 'accounts:profile' %}" class="dash-link {% if request.resolver_match.namespace == 'accounts' and request.resolver_match.url_name == 'profile' %}is-active{% endif %}"><i data-lucide="user-round" class="h-4 w-4"></i>Profil</a>
+        <a href="{% url 'accounts:password_change' %}" class="dash-link"><i data-lucide="key-round" class="h-4 w-4"></i>Parolni o‘zgartirish</a>
+        {% if request.user.is_superuser %}<a href="{% url 'admin:index' %}" class="dash-link"><i data-lucide="settings-2" class="h-4 w-4"></i>Django admin</a>{% endif %}
+      </nav>
+      <div class="border-t border-ink-900/10 p-4 dark:border-white/10">
+        <div class="flex items-center gap-3">
+          <a href="{% url 'accounts:profile' %}" class="flex min-w-0 flex-1 items-center gap-3">
+            <span class="relative grid h-10 w-10 shrink-0 place-items-center rounded-full">
+              {% if user_profile and user_profile.avatar %}
+              <img src="{% url 'accounts:avatar' request.user.pk %}" alt="{{ request.user.get_full_name|default:request.user.username }}" class="h-full w-full rounded-full object-cover">
+              {% else %}
+              <span class="avatar-initials h-full w-full text-xs">{{ request.user.get_full_name|default:request.user.username|initials }}</span>
+              {% endif %}
+              {% if request.user.is_staff %}<img src="{% static 'img/admin-badge.png' %}" alt="" class="pointer-events-none absolute -bottom-1 left-1/2 h-4 w-4 -translate-x-1/2 drop-shadow">{% endif %}
+            </span>
+            <span class="min-w-0 flex-1"><span class="block truncate text-sm font-bold">{{ request.user.get_full_name|default:request.user.username }}</span><span class="block truncate text-[0.62rem] text-ink-400">{{ request.user.get_username }}</span></span>
+          </a>
+          <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="grid h-9 w-9 place-items-center rounded-full border border-ink-900/10 text-ink-500 transition hover:text-red-600 dark:border-white/10 dark:text-ink-400" aria-label="Chiqish"><i data-lucide="log-out" class="h-4 w-4"></i></button></form>
+        </div>
+      </div>
+    </aside>
+
+    <div class="min-w-0 flex-1">
+      <header class="sticky top-0 z-30 flex h-[4.5rem] items-center justify-between gap-4 border-b border-ink-900/10 bg-white/55 px-4 backdrop-blur-2xl sm:px-6 dark:border-white/10 dark:bg-ink-950/70">
+        <div class="flex items-center gap-3">
+          <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 lg:hidden dark:border-white/10" @click="sidebarOpen = true" aria-label="Menyuni ochish"><i data-lucide="menu" class="h-5 w-5"></i></button>
+          <div><p class="text-[0.58rem] font-bold uppercase tracking-[0.2em] text-ink-400">Boshqaruv paneli</p><h1 class="mt-0.5 font-display text-2xl font-semibold leading-none">{% block page_title %}{{ meta_title|default:"Umumiy" }}{% endblock %}</h1></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="{% url 'core:home' %}" class="hidden items-center gap-2 rounded-full border border-ink-900/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] text-ink-600 transition hover:bg-white/60 sm:flex dark:border-white/10 dark:text-ink-300 dark:hover:bg-white/10"><i data-lucide="external-link" class="h-3.5 w-3.5"></i>Sayt</a>
+          <button type="button" data-theme-toggle class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 bg-white/40 text-ink-600 dark:border-white/10 dark:bg-white/5 dark:text-ink-300" aria-label="Mavzuni almashtirish"><i data-lucide="sun" class="h-4 w-4" data-theme-icon></i><i data-lucide="moon" class="hidden h-4 w-4" data-theme-icon-dark></i></button>
+          <a href="{% url 'dashboard:review' %}" class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 bg-white/40 text-ink-600 dark:border-white/10 dark:bg-white/5 dark:text-ink-300" aria-label="Tekshiruv navbati"><i data-lucide="bell" class="h-4 w-4"></i></a>
+        </div>
+      </header>
+
+      <main class="p-4 sm:p-6 lg:p-8">
+        {% if messages %}
+        <div class="mb-6 grid gap-2">
+          {% for message in messages %}
+          <div class="flex items-start gap-3 rounded-2xl border p-4 text-sm {% if message.tags == 'error' %}border-red-400/30 bg-red-50/80 text-red-800 dark:bg-red-500/10 dark:text-red-200{% elif message.tags == 'warning' %}border-sand-500/40 bg-sand-100/70 text-sand-900 dark:bg-sand-500/10 dark:text-sand-200{% else %}border-jade-500/30 bg-jade-50/80 text-jade-900 dark:bg-jade-500/10 dark:text-jade-200{% endif %}">
+            <i data-lucide="{% if message.tags == 'error' %}circle-alert{% else %}circle-check{% endif %}" class="mt-0.5 h-4 w-4 shrink-0"></i><p>{{ message }}</p>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% block dashboard_content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <script src="{% static 'vendor/alpine.min.js' %}" defer></script>
+  <script src="{% static 'vendor/lucide.min.js' %}" defer></script>
+  <script src="{% static 'js/dashboard.js' %}" defer></script>
+</body>
+</html>

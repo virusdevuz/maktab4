@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr achievement.title %}{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-8">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'achievements:index' %}">{% tr "Yutuqlar" %}</a><span>/</span><span>{{ achievement.title|truncatechars:48 }}</span></nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+      <div>
+        <div class="flex flex-wrap gap-2"><span class="chip chip-gold">{{ achievement.get_level_display }}</span>{% if achievement.category %}<span class="chip">{{ achievement.category.name }}</span>{% endif %}<span class="chip">{{ achievement.date_text|default:achievement.year|default:"Sana ko‘rsatilmagan" }}</span></div>
+        <h1 class="display-xl mt-6 max-w-4xl text-balance">{% tr achievement.title %}</h1>
+        {% if achievement.result %}<p class="mt-5 font-display text-2xl italic text-sand-700 dark:text-sand-400">{{ achievement.result }}</p>{% endif %}
+        {% if achievement.participant_display %}<p class="mt-4 text-sm font-semibold text-ink-500 dark:text-ink-400">{{ achievement.participant_display }}</p>{% endif %}
+      </div>
+      <div class="card overflow-hidden p-0">
+        <div class="relative aspect-[4/3] bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900">
+          {% if achievement.image and achievement.image.public and achievement.image.file %}
+          <img src="{{ achievement.image.file.url }}" alt="{{ achievement.image.alt_text }}" class="h-full w-full object-cover">
+          {% else %}
+          <div class="grid h-full place-items-center"><i data-lucide="trophy" class="h-16 w-16 text-sand-300/70"></i></div>
+          {% endif %}
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-950/60 to-transparent"></div>
+          <p class="absolute inset-x-5 bottom-5 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-sand-300">Natija</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-4">
+  <div class="container-page grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+    <aside class="lg:sticky lg:top-28 lg:self-start">
+      <div class="card p-6">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">Natija pasporti</p>
+        <dl class="mt-4 grid gap-4 text-sm">
+          <div><dt class="text-xs text-ink-400">{% tr "Daraja" %}</dt><dd class="mt-1 font-bold">{{ achievement.get_level_display }}</dd></div>
+          {% if achievement.year %}<div><dt class="text-xs text-ink-400">{% tr "Yil" %}</dt><dd class="mt-1 font-bold">{{ achievement.year }}</dd></div>{% endif %}
+          {% if achievement.award %}<div><dt class="text-xs text-ink-400">{% tr "Mukofot" %}</dt><dd class="mt-1 font-bold">{{ achievement.award }}</dd></div>{% endif %}
+          <div><dt class="text-xs text-ink-400">{% tr "Ishtirokchi" %}</dt><dd class="mt-1 font-bold">{{ achievement.participant_display|default:"Anonim tavsif" }}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Holat" %}</dt><dd class="mt-1"><span class="chip chip-jade">Tasdiqlangan</span></dd></div>
+        </dl>
+        <div class="rule my-5"></div>
+        <a href="{% url 'achievements:index' %}" class="link-underline text-sm">Barcha yutuqlar <i data-lucide="arrow-left" class="h-4 w-4"></i></a>
+      </div>
+    </aside>
+    <article>
+      <div class="prose-school">
+        {% if achievement.description %}{{ achievement.description|linebreaks }}{% else %}<p>{{ achievement.result }}</p>{% endif %}
+      </div>
+      <div class="card mt-8 flex items-start gap-3 p-5">
+        <i data-lucide="shield" class="mt-0.5 h-5 w-5 shrink-0 text-jade-700 dark:text-jade-300"></i>
+        <p class="text-sm leading-6 text-ink-500 dark:text-ink-400">O‘quvchining to‘liq ismi, sinfi va bahosi maxfiylik siyosatiga ko‘ra ommaviy ko‘rsatilmaydi. Natija maktab jamoasi nomidan e’lon qilinadi.</p>
+      </div>
+      {% if related %}
+      <div class="mt-14"><div class="flex items-end justify-between gap-4"><h2 class="display-md">Shu turkumda.</h2><a href="{% url 'achievements:index' %}" class="link-underline text-sm">Barchasi</a></div><div class="mt-6 grid gap-3 sm:grid-cols-2">{% for item in related %}<a href="{{ item.get_absolute_url }}" class="card card-hover p-5"><span class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{{ item.get_level_display }}</span><p class="mt-2 text-sm font-bold">{{ item.title }}</p><p class="mt-1 line-clamp-2 text-xs text-ink-500 dark:text-ink-400">{{ item.result }}</p></a>{% endfor %}</div></div>
+      {% endif %}
+    </article>
+  </div>
+</section>
+{% endblock %}

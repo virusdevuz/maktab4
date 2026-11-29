@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{% tr "Ruxsat yo‘q" %}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block content %}
+<section class="relative flex min-h-[72vh] items-center py-24">
+  <div class="container-narrow text-center">
+    <p class="font-display text-[clamp(7rem,22vw,16rem)] font-semibold leading-none text-ink-900/10 dark:text-white/10">403</p>
+    <p class="eyebrow justify-center">Kirish cheklangan</p>
+    <h1 class="display-lg mt-5">Bu eshik <em class="font-normal italic text-sand-700 dark:text-sand-400">yopiq.</em></h1>
+    <p class="lead mx-auto mt-5 max-w-xl">Bu sahifa faqat vakolatli foydalanuvchilar uchun. Agar bu xato deb hisoblasangiz, maktab administratoriga murojaat qiling.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="{% url 'core:home' %}" class="btn-gold">{% tr "Bosh sahifa" %}</a>
+      {% if not user.is_authenticated %}<a href="{% url 'accounts:login' %}" class="btn-glass">Kirish</a>{% else %}<a href="{% url 'dashboard:home' %}" class="btn-glass">Boshqaruv paneli</a>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

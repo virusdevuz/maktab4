@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr "Ta’lim yo‘nalishlari" %}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'school:index' %}">{% tr "Maktab haqida" %}</a><span>/</span><span>{% tr "Ta’lim" %}</span></nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+      <div>
+        <p class="eyebrow">{% tr "Ta’lim modeli" %}</p>
+        <h1 class="display-xl mt-5 max-w-4xl text-balance">{% tr "Til. Fikr." %}<br><em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "Amaliy ko‘nikma." %}</em></h1>
+        <p class="lead mt-6 max-w-2xl">{% tr "Maktabda nemis tili chuqur o‘qitiladi, ingliz tili bilan birga. Bu yo‘nalish 1963–1964 o‘quv yilidan boshlangan va maktabni viloyatda nemis tiliga ixtisoslashgan yagona maktabga aylantirgan." %}</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="card p-5"><p class="font-display text-3xl font-semibold">1963</p><p class="mt-1 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-ink-400">{% tr "Nemis tili boshlangan" %}</p></div>
+        <div class="card p-5"><p class="font-display text-3xl font-semibold">5–6</p><p class="mt-1 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-ink-400">{% tr "soat / hafta" %}</p></div>
+        <div class="card p-5"><p class="font-display text-3xl font-semibold">2</p><p class="mt-1 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-ink-400">{% tr "sinfdan boshlab" %}</p></div>
+        <div class="card p-5"><p class="font-display text-3xl font-semibold">PASCH</p><p class="mt-1 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-ink-400">Goethe-Institut</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-2">
+  <div class="container-page">
+    <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div data-reveal>
+        <p class="eyebrow">{% tr "Nemis tili" %}</p>
+        <h2 class="display-lg mt-5">{% tr "Til —" %}<br><span class="text-jade-800 dark:text-jade-300">{% tr "dunyo bilan suhbat." %}</span></h2>
+      </div>
+      <div class="prose-school" data-reveal>
+        <p>{% tr "Nemis tili dastlab 5-sinfdan chuqur o‘qitila boshlangan, keyinchalik 2-sinfdan olib kirilgan. Haftada 5–6 soat ajratilgan. Bu model o‘quvchilarga tilni grammatika darajasida emas, muloqot va madaniyat kontekstida o‘zlashtirish imkonini beradi." %}</p>
+        <p>{% tr "2018-yildan maktab PASCH tarmog‘ida. Goethe-Institut bilan hamkorlikda til sertifikatlari, o‘qituvchilar malakasini oshirish va xalqaro loyihalar yo‘lga qo‘yilgan. 150 dan ortiq Goethe sertifikati egalari qayd etilgan." %}</p>
+        <p>{% tr "2024–2025-yillarda 100 dan ortiq o‘quvchi IELTS, Goethe va respublika miqyosidagi sertifikatlarni qo‘lga kiritgani ko‘rsatilgan. Bu raqamlar arxiv holatiga ko‘ra beriladi; yangi davr statistikasi alohida tasdiqlanishi kerak." %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if directions %}
+<section class="section border-y border-ink-900/10 bg-white/20 dark:border-white/10 dark:bg-white/[0.015]">
+  <div class="container-page">
+    <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+      <div><p class="eyebrow">{% tr "Yo‘nalishlar" %}</p><h2 class="display-lg mt-5">{% tr "Har bir bosqich uchun" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "aniq yo‘l." %}</em></h2></div>
+      <span class="chip chip-gold">{{ directions|length }} {% tr "ta yo‘nalish" %}</span>
+    </div>
+    <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {% for direction in directions %}
+      <a href="{{ direction.get_absolute_url }}" class="card card-hover group flex flex-col p-6" data-reveal>
+        <div class="flex items-start justify-between gap-4">
+          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-jade-700/10 text-jade-700 dark:bg-jade-400/10 dark:text-jade-300"><i data-lucide="{{ direction.icon|default:'book-open' }}" class="h-5 w-5"></i></span>
+          <i data-lucide="arrow-up-right" class="h-4 w-4 text-ink-300 transition group-hover:text-sand-600"></i>
+        </div>
+        <h3 class="display-sm mt-5">{% tr direction.title %}</h3>
+        {% tr direction.summary as direction_summary %}<p class="mt-3 line-clamp-3 text-sm leading-6 text-ink-500 dark:text-ink-400">{{ direction_summary }}</p>
+        <div class="mt-auto flex flex-wrap gap-2 pt-5">
+          {% if direction.grades %}<span class="chip">{{ direction.grades }}</span>{% endif %}
+          {% if direction.languages %}<span class="chip">{{ direction.languages }}</span>{% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container-page grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
+    <div class="card p-7 sm:p-9" data-reveal>
+      <p class="eyebrow">{% tr "Bo‘limlar" %}</p>
+      <h2 class="display-md mt-4">{% tr "Kundalik ishning" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "tayanch nuqtalari." %}</em></h2>
+      <div class="mt-7 grid gap-3 sm:grid-cols-2">
+        {% for department in departments %}
+        <div class="rounded-2xl border border-ink-900/10 p-4 dark:border-white/10">
+          <p class="text-sm font-bold text-ink-950 dark:text-white">{% tr department.name %}</p>
+          {% if department.description %}<p class="mt-1.5 text-xs leading-5 text-ink-500 dark:text-ink-400">{% tr department.description %}</p>{% endif %}
+        </div>
+        {% empty %}
+        <p class="text-sm text-ink-500 dark:text-ink-400">{% tr "Bo‘limlar ro‘yxati alohida keltirilmagan." %}</p>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card p-7 sm:p-9" data-reveal>
+      <p class="eyebrow">{% tr "Fanlar" %}</p>
+      <h2 class="display-md mt-4">{% tr "O‘quv" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "maydoni." %}</em></h2>
+      <div class="mt-6 flex flex-wrap gap-2">
+        {% for subject in subjects %}
+        <span class="chip">{% tr subject.name %}</span>
+        {% empty %}
+        <p class="text-sm text-ink-500 dark:text-ink-400">{% tr "Fanlar ro‘yxati import jarayonida to‘ldiriladi." %}</p>
+        {% endfor %}
+      </div>
+      <div class="rule my-7"></div>
+      <p class="text-sm leading-7 text-ink-500 dark:text-ink-400">{% tr "Fanlar va soatlar bo‘yicha aniq o‘quv reja faqat tasdiqlangan hujjat asosida ko‘rsatiladi. Tasdiqlanmagan jadval to‘qib chiqarilmaydi." %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container-page">
+    <div class="card relative overflow-hidden bg-ink-950 p-8 text-white sm:p-12">
+      <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sand-500/15 blur-3xl"></div>
+      <div class="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div><p class="eyebrow !text-sand-400">Davom etish</p><h2 class="display-md mt-4 text-white">Maktab tarixi va xalqaro yo‘l bilan tanishing.</h2></div>
+        <div class="flex flex-wrap gap-3"><a href="{% url 'history:timeline' %}" class="btn-gold">Vaqt chizig‘i <i data-lucide="arrow-right" class="h-4 w-4"></i></a><a href="{% url 'partnerships:index' %}" class="btn-glass !border-white/15 !bg-white/5 !text-white">Hamkorlik</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

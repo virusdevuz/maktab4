@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{{ document.title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-8">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'library:index' %}">{% tr "Kutubxona" %}</a><span>/</span><span>{{ document.title|truncatechars:44 }}</span></nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+      <div>
+        <div class="flex flex-wrap gap-2"><span class="chip chip-gold">{{ document.get_category_display }}</span>{% if document.publication_year %}<span class="chip">{{ document.publication_year }}</span>{% endif %}<span class="chip">{{ document.get_rights_status_display }}</span></div>
+        <h1 class="display-xl mt-6 max-w-4xl text-balance">{{ document.title }}</h1>
+        <p class="mt-4 text-sm font-semibold text-jade-700 dark:text-jade-300">{{ document.author|default:"Muallif ko‘rsatilmagan" }}{% if document.editor %} · Muharrir: {{ document.editor }}{% endif %}</p>
+        <p class="lead mt-5 max-w-2xl">{{ document.summary }}</p>
+      </div>
+      <div class="card overflow-hidden p-0">
+        <div class="relative aspect-[4/3] bg-gradient-to-br from-sand-200 via-white/50 to-jade-100 dark:from-sand-900 dark:via-ink-800 dark:to-jade-950">
+          {% if document.cover and document.cover.public and document.cover.file %}<img src="{{ document.cover.file.url }}" alt="{{ document.cover.alt_text }}" class="h-full w-full object-cover">{% else %}<div class="grid h-full place-items-center"><i data-lucide="book-open" class="h-16 w-16 text-jade-900/30 dark:text-sand-200/25"></i></div>{% endif %}
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-950/45 to-transparent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-4">
+  <div class="container-page grid gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-20">
+    <article>
+      <div class="prose-school">{% if document.body %}{{ document.body|linebreaks }}{% else %}<p>{{ document.summary }}</p><p class="text-sm text-ink-400">To‘liq matn nashrga ruxsat berilmagan yoki raqamlashtirilmagan.</p>{% endif %}</div>
+    </article>
+    <aside>
+      <div class="card p-6 lg:sticky lg:top-28">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">Nashr pasporti</p>
+        <dl class="mt-4 grid gap-4 text-sm">
+          <div><dt class="text-xs text-ink-400">{% tr "Kategoriya" %}</dt><dd class="mt-1 font-bold">{{ document.get_category_display }}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Muallif" %}</dt><dd class="mt-1 font-bold">{{ document.author|default:"Ko‘rsatilmagan" }}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Yil" %}</dt><dd class="mt-1 font-bold">{{ document.year_text|default:document.publication_year|default:"Ko‘rsatilmagan" }}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Sahifalar" %}</dt><dd class="mt-1 font-bold">{{ document.pages|default:"—" }}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Huquq" %}</dt><dd class="mt-1 font-bold">{{ document.get_rights_status_display }}</dd></div>
+        </dl>
+        {% if document.rights_note %}<p class="mt-4 text-xs leading-5 text-ink-500 dark:text-ink-400">{{ document.rights_note }}</p>{% endif %}
+        {% if document.allow_download and document.file %}
+        <a href="{{ document.file.url }}" class="btn-jade mt-6 w-full" download><i data-lucide="download" class="h-4 w-4"></i> Yuklab olish</a>
+        {% else %}
+        <p class="mt-5 rounded-2xl border border-ink-900/10 p-3 text-xs leading-5 text-ink-500 dark:border-white/10 dark:text-ink-400">Yuklab olish uchun ruxsat berilmagan.</p>
+        {% endif %}
+        <div class="rule my-5"></div>
+        <a href="{% url 'library:index' %}" class="link-underline text-sm">Kutubxonaga qaytish <i data-lucide="arrow-left" class="h-4 w-4"></i></a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% if related %}
+<section class="section border-t border-ink-900/10 pt-12 dark:border-white/10">
+  <div class="container-page"><div class="flex items-end justify-between gap-6"><div><p class="eyebrow">Yana</p><h2 class="display-md mt-4">Boshqa nashrlar.</h2></div><a href="{% url 'library:index' %}" class="btn-glass">Barchasi</a></div>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{% for item in related %}<a href="{{ item.get_absolute_url }}" class="card card-hover p-5"><span class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{{ item.get_category_display }}</span><p class="mt-2 text-sm font-bold">{{ item.title }}</p><p class="mt-1 text-xs text-ink-500 dark:text-ink-400">{{ item.author }}</p></a>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

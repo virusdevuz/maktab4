@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{% tr "Noto‘g‘ri so‘rov" %}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block content %}
+<section class="relative flex min-h-[72vh] items-center py-24">
+  <div class="container-narrow text-center">
+    <p class="font-display text-[clamp(7rem,22vw,16rem)] font-semibold leading-none text-ink-900/10 dark:text-white/10">400</p>
+    <p class="eyebrow justify-center">Noto‘g‘ri so‘rov</p>
+    <h1 class="display-lg mt-5">So‘rovni <em class="font-normal italic text-sand-700 dark:text-sand-400">qayta ko‘ring.</em></h1>
+    <p class="lead mx-auto mt-5 max-w-xl">Yuborilgan so‘rovda xatolik bor yoki u juda katta. Sahifani yangilab, qaytadan urinib ko‘ring.</p>
+    <a href="{% url 'core:home' %}" class="btn-gold mt-8">{% tr "Bosh sahifa" %}</a>
+  </div>
+</section>
+{% endblock %}

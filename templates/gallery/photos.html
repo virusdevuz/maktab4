@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr "Barcha suratlar" %}{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-10">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'gallery:index' %}">{% tr "Galereya" %}</a><span>/</span><span>Barcha suratlar</span></nav>
+    <div class="mt-8 flex flex-col justify-between gap-6 sm:flex-row sm:items-end"><div><p class="eyebrow">Tasdiqlangan fotoarxiv</p><h1 class="display-xl mt-5">Barcha <em class="font-normal italic text-sand-700 dark:text-sand-400">suratlar.</em></h1><p class="lead mt-5 max-w-2xl">{{ total }} ta tasvir. Har biri alt matn va izoh bilan.</p></div><a href="{% url 'gallery:index' %}" class="btn-glass">Albomlar <i data-lucide="arrow-left" class="h-4 w-4"></i></a></div>
+    <div class="mt-8 flex flex-wrap gap-2"><a href="{% url 'gallery:photos' %}" class="chip {% if not active_category %}chip-gold{% endif %}">Barchasi</a>{% for value, label in categories %}<a href="?turkum={{ value }}" class="chip {% if active_category == value %}chip-gold{% endif %}">{{ label }}</a>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="section pt-2">
+  <div class="container-page">
+    <div class="columns-2 gap-3 sm:columns-3 lg:columns-4 [&>figure]:mb-3">
+      {% for image in images %}
+      <figure class="card group break-inside-avoid overflow-hidden p-0">
+        <button type="button" class="block w-full" data-lightbox-src="{{ image.asset.file.url }}" data-lightbox-alt="{{ image.asset.alt_text }}" data-lightbox-caption="{{ image.caption|default:image.asset.caption }}" aria-label="Suratni kattalashtirish: {{ image.asset.alt_text }}">
+          <img src="{{ image.asset.file.url }}" alt="{{ image.asset.alt_text }}" class="w-full object-cover transition duration-700 group-hover:scale-[1.02]" loading="lazy">
+        </button>
+        <figcaption class="px-4 py-3 text-[0.7rem] leading-5 text-ink-500 dark:text-ink-400">{{ image.caption|default:image.asset.caption|default:image.album.title }}</figcaption>
+      </figure>
+      {% empty %}
+      <div class="break-inside-avoid">{% include "partials/empty_state.html" with icon="image-off" title="Suratlar hali tasdiqlanmagan" text="Har bir surat alohida ko‘rikdan o‘tadi. Tasdiqlanganlar shu yerda ko‘rinadi." %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

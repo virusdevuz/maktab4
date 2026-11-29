@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}{{ teacher.full_name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-8">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'teachers:index' %}">{% tr "Ustozlar" %}</a><span>/</span><span>{{ teacher.full_name }}</span></nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
+      <div class="card overflow-hidden p-0">
+        <div class="relative aspect-[4/5] bg-gradient-to-br from-sand-200 via-white/50 to-jade-100 dark:from-sand-900 dark:via-ink-800 dark:to-jade-950">
+          {% if teacher.image and teacher.image.public and teacher.image.file %}
+          <img src="{{ teacher.image.file.url }}" alt="{{ teacher.image.alt_text }}" class="h-full w-full object-cover">
+          {% else %}
+          <div class="grid h-full place-items-center"><span class="font-display text-8xl font-semibold text-jade-900/35 dark:text-sand-200/25">{{ teacher.full_name|initials }}</span></div>
+          {% endif %}
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-950/55 to-transparent"></div>
+          <div class="absolute inset-x-5 bottom-5"><span class="chip !border-white/25 !bg-ink-950/45 !text-white">{% tr teacher.get_teacher_status_display %}</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex flex-wrap gap-2">{% if teacher.memorial %}<span class="chip chip-gold"><i data-lucide="flower-2" class="h-3 w-3"></i>Xotira</span>{% endif %}{% if teacher.subject %}<a href="{% url 'teachers:index' %}?fan={{ teacher.subject.slug }}" class="chip chip-jade">{{ teacher.subject.name }}</a>{% endif %}</div>
+        <h1 class="display-xl mt-5 text-balance">{{ teacher.full_name }}</h1>
+        {% if teacher.original_name and teacher.original_name != teacher.full_name %}<p class="mt-2 text-sm text-ink-400">Asl yozilish: {{ teacher.original_name }}</p>{% endif %}
+        <p class="mt-4 text-lg font-semibold text-jade-700 dark:text-jade-300">{{ teacher.position|default:"Ko‘rsatilmagan" }}</p>
+        {% if teacher.years_text %}<p class="mt-1 text-sm text-ink-500 dark:text-ink-400">{{ teacher.years_text }}</p>{% endif %}
+        <p class="lead mt-5 max-w-2xl">{{ teacher.biography|default:teacher.contribution|truncatechars:240 }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-4">
+  <div class="container-page grid gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-20">
+    <article>
+      <div class="prose-school">
+        {% if teacher.biography %}{{ teacher.biography|linebreaks }}{% endif %}
+        {% if teacher.contribution %}<h2>Meros va hissa</h2>{{ teacher.contribution|linebreaks }}{% endif %}
+        {% if not teacher.biography and not teacher.contribution %}<p>Bu ustoz haqida batafsil matn keltirilmagan. Faqat ismi, lavozimi va faoliyat davri ma’lum.</p>{% endif %}
+      </div>
+    </article>
+    <aside>
+      <div class="card p-6 lg:sticky lg:top-28">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">Profil</p>
+        <dl class="mt-4 grid gap-4 text-sm">
+          <div><dt class="text-xs text-ink-400">{% tr "Holat" %}</dt><dd class="mt-1 font-bold">{% tr teacher.get_teacher_status_display %}</dd></div>
+          {% if teacher.subject %}<div><dt class="text-xs text-ink-400">{% tr "Fan" %}</dt><dd class="mt-1 font-bold">{{ teacher.subject.name }}</dd></div>{% endif %}
+          {% if teacher.years_text %}<div><dt class="text-xs text-ink-400">{% tr "Faoliyat davri" %}</dt><dd class="mt-1 font-bold">{{ teacher.years_text }}</dd></div>{% endif %}
+        </dl>
+        <div class="rule my-5"></div>
+        <a href="{% url 'teachers:index' %}" class="link-underline text-sm">Barcha ustozlar <i data-lucide="arrow-left" class="h-4 w-4"></i></a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% if others %}
+<section class="section border-t border-ink-900/10 pt-12 dark:border-white/10">
+  <div class="container-page">
+    <div class="flex items-end justify-between gap-6"><div><p class="eyebrow">Yana</p><h2 class="display-md mt-4">Boshqa ustozlar.</h2></div><a href="{% url 'teachers:index' %}" class="btn-glass">Arxiv</a></div>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {% for person in others %}
+      <a href="{{ person.get_absolute_url }}" class="card card-hover p-5"><div class="avatar-initials h-14 w-14 text-xl">{% if person.image and person.image.public and person.image.file %}<img src="{{ person.image.file.url }}" alt="{{ person.image.alt_text }}" class="h-full w-full rounded-full object-cover">{% else %}{{ person.full_name|initials }}{% endif %}</div><p class="mt-4 text-sm font-bold">{{ person.full_name }}</p><p class="mt-1 text-xs text-ink-500 dark:text-ink-400">{% if person.position %}{{ person.position }}{% else %}{% tr person.get_teacher_status_display %}{% endif %}</p></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

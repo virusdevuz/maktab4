@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr "Kirish" %}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+<section class="relative flex min-h-[75vh] items-center py-24">
+  <div class="container-page grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+    <div class="hidden lg:block">
+      <p class="eyebrow">{% tr "Foydalanuvchilar uchun" %}</p>
+      <h1 class="display-xl mt-5">{% tr "Shaxsiy" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "hisob." %}</em></h1>
+      <p class="lead mt-5 max-w-lg">{% tr "Saytga kirish yoki yangi akkaunt yaratish. Ro‘yxatdan o‘tish bepul va bir daqiqada tugaydi." %}</p>
+      <div class="mt-8 grid gap-3 sm:grid-cols-2">
+        <div class="card p-4"><p class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-jade-700 dark:text-jade-300"><i data-lucide="shield-check" class="h-4 w-4"></i>{% tr "Xavfsiz kirish" %}</p><p class="mt-2 text-xs leading-5 text-ink-500 dark:text-ink-400">{% tr "Parol himoyalangan holda saqlanadi." %}</p></div>
+        <div class="card p-4"><p class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-jade-700 dark:text-jade-300"><i data-lucide="user-plus" class="h-4 w-4"></i>{% tr "Ro‘yxatdan o‘tish" %}</p><p class="mt-2 text-xs leading-5 text-ink-500 dark:text-ink-400">{% tr "Email, ism, familiya va nikname yetarli." %}</p></div>
+      </div>
+    </div>
+    <div class="card mx-auto w-full max-w-md p-6 sm:p-8">
+      <div class="flex gap-2 rounded-2xl border border-ink-900/10 p-1 text-xs font-bold dark:border-white/10">
+        <span class="flex-1 rounded-xl bg-jade-700 px-3 py-2 text-center text-white dark:bg-jade-500 dark:text-ink-950">{% tr "Kirish" %}</span>
+        <a href="{% url 'accounts:register' %}" class="flex-1 rounded-xl px-3 py-2 text-center transition hover:bg-white/60 dark:hover:bg-white/5">{% tr "Ro‘yxatdan o‘tish" %}</a>
+      </div>
+      <span class="mt-6 grid h-12 w-12 place-items-center rounded-2xl bg-jade-700/10 text-jade-700 dark:bg-jade-400/10 dark:text-jade-300"><i data-lucide="lock-keyhole" class="h-5 w-5"></i></span>
+      <h2 class="display-md mt-5">{% tr "Kirish" %}</h2>
+      <p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Email yoki nikname va parolingizni kiriting." %}</p>
+      {% if form.non_field_errors %}<div class="mt-5 rounded-2xl border border-red-400/30 bg-red-50/70 p-4 text-sm text-red-800 dark:bg-red-500/10 dark:text-red-200">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+      <form method="post" class="mt-6 grid gap-5">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div><label class="field-label" for="{{ form.username.id_for_label }}">{% tr "Email yoki nikname" %}</label>{{ form.username }}{% for error in form.username.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+        <div><label class="field-label" for="{{ form.password.id_for_label }}">{% tr "Parol" %}</label>{{ form.password }}{% for error in form.password.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+        <button type="submit" class="btn-gold w-full">{% tr "Kirish" %} <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+      </form>
+      <p class="mt-5 text-center text-sm text-ink-500 dark:text-ink-400">{% tr "Akkauntingiz yo‘qmi?" %} <a href="{% url 'accounts:register' %}" class="font-semibold text-jade-700 hover:underline dark:text-jade-300">{% tr "Ro‘yxatdan o‘ting" %}</a></p>
+      <div class="mt-6 flex items-center justify-between text-xs text-ink-400"><a href="{% url 'core:home' %}" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "Bosh sahifa" %}</a><a href="{% url 'core:privacy' %}" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "Maxfiylik" %}</a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

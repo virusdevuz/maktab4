@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-10">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'news:index' %}">{% tr "Yangiliklar" %}</a><span>/</span><span>{{ category.name }}</span></nav>
+    <p class="eyebrow mt-8">Kategoriya</p>
+    <h1 class="display-xl mt-5">{{ category.name }}</h1>
+    <p class="lead mt-5 max-w-2xl">Ushbu kategoriyadagi tasdiqlangan va nashrga ruxsat berilgan materiallar.</p>
+  </div>
+</section>
+<section class="section pt-2">
+  <div class="container-page">
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {% for article in articles %}
+      <a href="{{ article.get_absolute_url }}" class="card card-hover group flex flex-col overflow-hidden p-0">
+        <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900">{% if article.cover and article.cover.public and article.cover.file %}<img src="{{ article.cover.file.url }}" alt="{{ article.cover.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">{% else %}<div class="grid h-full place-items-center"><i data-lucide="newspaper" class="h-10 w-10 text-sand-300/60"></i></div>{% endif %}</div>
+        <div class="flex flex-1 flex-col p-6"><span class="text-[0.62rem] text-ink-400">{{ article.published_at|date:"d.m.Y" }}</span><h2 class="display-sm mt-2">{{ article.title }}</h2><p class="mt-2 line-clamp-3 text-sm leading-6 text-ink-500 dark:text-ink-400">{{ article.excerpt }}</p></div>
+      </a>
+      {% empty %}
+      <div class="md:col-span-2 lg:col-span-3">{% include "partials/empty_state.html" with icon="folder-open" title="Bu kategoriyada material yo‘q" text="Boshqa kategoriyani tanlang yoki keyinroq qayta urinib ko‘ring." cta_url="/yangiliklar/" cta_label="Barcha yangiliklar" %}</div>
+      {% endfor %}
+    </div>
+    {% include "partials/pagination.html" %}
+  </div>
+</section>
+{% endblock %}

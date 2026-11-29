@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr "Maktab faktlari" %}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'school:index' %}">{% tr "Maktab haqida" %}</a><span>/</span><span>{% tr "Faktlar" %}</span></nav>
+    <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+      <div>
+        <p class="eyebrow">Maktab haqida</p>
+        <h1 class="display-xl mt-5 max-w-4xl">{% tr "Raqamlar va" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "yutuqlar." %}</em></h1>
+        <p class="lead mt-6 max-w-2xl">Maktab tarixi, tillari va natijalari haqidagi asosiy ma’lumotlar.</p>
+      </div>
+      <div class="card flex items-center gap-4 p-5"><span class="grid h-12 w-12 place-items-center rounded-full bg-jade-700/10 text-jade-700 dark:bg-jade-400/10 dark:text-jade-300"><i data-lucide="badge-check" class="h-6 w-6"></i></span><div><p class="font-display text-2xl font-semibold">{{ facts|length }}</p><p class="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-ink-400">{% tr "asosiy fakt" %}</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-4">
+  <div class="container-page">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {% for fact in facts %}
+      <article class="card p-6" data-reveal>
+        <div class="flex items-start justify-between gap-4">
+          <span class="chip chip-jade"><i data-lucide="check" class="h-3 w-3"></i>Tasdiqlangan</span>
+          <span class="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-ink-300">№ {{ forloop.counter|stringformat:"02d" }}</span>
+        </div>
+        <p class="stat-value mt-6">{{ fact.value }}<span class="text-lg text-sand-600 dark:text-sand-400">{{ fact.unit }}</span></p>
+        <h2 class="mt-3 text-sm font-bold uppercase tracking-[0.14em] text-ink-600 dark:text-ink-300">{% tr fact.label %}</h2>
+        {% if fact.note %}<p class="mt-3 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr fact.note %}</p>{% endif %}
+
+      </article>
+      {% empty %}
+      <div class="sm:col-span-2 lg:col-span-3">{% include "partials/empty_state.html" with icon="badge-check" title="Ma’lumotlar hali kiritilmagan" text="Maktab haqidagi asosiy ma’lumotlar shu yerda ko‘rinadi." %}</div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

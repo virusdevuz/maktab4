@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-8">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'news:index' %}">{% tr "Yangiliklar" %}</a><span>/</span><span>{{ article.title|truncatechars:44 }}</span></nav>
+    <div class="mt-8 max-w-4xl">
+      <div class="flex flex-wrap items-center gap-2">{% if article.category %}<a href="{% url 'news:category' article.category.slug %}" class="chip chip-gold">{{ article.category.name }}</a>{% endif %}<span class="chip">{{ article.published_at|date:"d.m.Y"|default:"Sana ko‘rsatilmagan" }}</span>{% if article.author_name %}<span class="chip">{{ article.author_name }}</span>{% endif %}</div>
+      <h1 class="display-xl mt-6 text-balance">{{ article.title }}</h1>
+      <p class="lead mt-6">{{ article.excerpt }}</p>
+    </div>
+  </div>
+</section>
+
+{% if article.cover and article.cover.public and article.cover.file %}
+<section class="container-page">
+  <figure class="overflow-hidden rounded-[2rem] border border-ink-900/10 dark:border-white/10">
+    <img src="{{ article.cover.file.url }}" alt="{{ article.cover.alt_text }}" class="max-h-[32rem] w-full object-cover">
+    {% if article.cover.caption %}<figcaption class="bg-white/40 px-5 py-3 text-xs text-ink-500 dark:bg-white/5 dark:text-ink-400">{{ article.cover.caption }}{% if article.cover.credit %} · {{ article.cover.credit }}{% endif %}</figcaption>{% endif %}
+  </figure>
+</section>
+{% endif %}
+
+<section class="section pt-10">
+  <div class="container-page grid gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-20">
+    <article>
+      <div class="prose-school">{% if article.body %}{{ article.body|linebreaks }}{% else %}<p>{{ article.excerpt }}</p>{% endif %}</div>
+      {% if article.tags.all %}
+      <div class="mt-8 flex flex-wrap gap-2">{% for tag in article.tags.all %}<a href="{% url 'news:tag' tag.slug %}" class="chip hover:border-sand-500/50">#{{ tag.name }}</a>{% endfor %}</div>
+      {% endif %}
+    </article>
+    <aside>
+      <div class="card p-6 lg:sticky lg:top-28">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">Maqola</p>
+        <dl class="mt-4 grid gap-4 text-sm">
+          <div><dt class="text-xs text-ink-400">{% tr "Sana" %}</dt><dd class="mt-1 font-bold">{{ article.published_at|date:"d.m.Y"|default:"Ko‘rsatilmagan" }}</dd></div>
+          {% if article.author_name %}<div><dt class="text-xs text-ink-400">{% tr "Muallif" %}</dt><dd class="mt-1 font-bold">{{ article.author_name }}</dd></div>{% endif %}
+          <div><dt class="text-xs text-ink-400">Ko‘rishlar</dt><dd class="mt-1 font-bold">{{ article.views_count }}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Holat" %}</dt><dd class="mt-1"><span class="chip chip-jade">Tasdiqlangan</span></dd></div>
+        </dl>
+        <div class="rule my-5"></div>
+        <a href="{% url 'news:index' %}" class="link-underline text-sm">Barcha yangiliklar <i data-lucide="arrow-left" class="h-4 w-4"></i></a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% if related %}
+<section class="section border-t border-ink-900/10 pt-12 dark:border-white/10">
+  <div class="container-page"><div class="flex items-end justify-between gap-6"><div><p class="eyebrow">Yana</p><h2 class="display-md mt-4">Boshqa materiallar.</h2></div><a href="{% url 'news:index' %}" class="btn-glass">Barchasi</a></div>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">{% for item in related %}<a href="{{ item.get_absolute_url }}" class="card card-hover p-5">{% if item.category %}<span class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{{ item.category.name }}</span>{% endif %}<p class="mt-2 text-sm font-bold">{{ item.title }}</p><p class="mt-1 line-clamp-2 text-xs text-ink-500 dark:text-ink-400">{{ item.excerpt }}</p></a>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

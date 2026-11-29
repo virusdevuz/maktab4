@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}#{{ tag.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-10">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'news:index' %}">{% tr "Yangiliklar" %}</a><span>/</span><span>#{{ tag.name }}</span></nav>
+    <p class="eyebrow mt-8">Teg</p>
+    <h1 class="display-xl mt-5">#{{ tag.name }}</h1>
+    <p class="lead mt-5 max-w-2xl">Ushbu teg bilan belgilangan materiallar.</p>
+  </div>
+</section>
+<section class="section pt-2">
+  <div class="container-page">
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {% for article in articles %}
+      <a href="{{ article.get_absolute_url }}" class="card card-hover p-6"><span class="text-[0.62rem] text-ink-400">{{ article.published_at|date:"d.m.Y" }}</span><h2 class="display-sm mt-2">{{ article.title }}</h2><p class="mt-2 line-clamp-3 text-sm leading-6 text-ink-500 dark:text-ink-400">{{ article.excerpt }}</p></a>
+      {% empty %}
+      <div class="md:col-span-2 lg:col-span-3">{% include "partials/empty_state.html" with icon="tags" title="Bu teg bo‘yicha material yo‘q" text="Boshqa tegni tanlang yoki barcha yangiliklarga qayting." cta_url="/yangiliklar/" cta_label="Barcha yangiliklar" %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

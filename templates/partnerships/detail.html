@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}{{ partner.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-8">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'partnerships:index' %}">{% tr "Xalqaro hamkorlik" %}</a><span>/</span><span>{{ partner.name }}</span></nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+      <div>
+        <div class="flex flex-wrap gap-2"><span class="chip chip-gold">{{ partner.country|default:"Xalqaro" }}</span><span class="chip">{{ partner.get_kind_display }}</span><span class="chip">{{ partner.period_text }}</span></div>
+        <h1 class="display-xl mt-6 max-w-4xl text-balance">{{ partner.name }}</h1>
+        {% if partner.original_name and partner.original_name != partner.name %}<p class="mt-3 text-sm text-ink-400">{{ partner.original_name }}</p>{% endif %}
+        <p class="lead mt-5 max-w-2xl">{{ partner.summary }}</p>
+      </div>
+      <div class="card overflow-hidden p-0">
+        <div class="relative aspect-[4/3] bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900">
+          {% if partner.image and partner.image.public and partner.image.file %}
+          <img src="{{ partner.image.file.url }}" alt="{{ partner.image.alt_text }}" class="h-full w-full object-cover">
+          {% else %}
+          <div class="grid h-full place-items-center"><i data-lucide="globe-2" class="h-16 w-16 text-sand-300/70"></i></div>
+          {% endif %}
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-950/60 to-transparent"></div>
+          <p class="absolute inset-x-5 bottom-5 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-sand-300">{{ partner.city|default:"Xalqaro hamkor" }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-4">
+  <div class="container-page grid gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-20">
+    <article>
+      <div class="prose-school">
+        {% if partner.description %}{{ partner.description|linebreaks }}{% else %}<p>{{ partner.summary }}</p>{% endif %}
+        {% if partner.projects_summary %}<h2>Loyihalar</h2><p>{{ partner.projects_summary }}</p>{% endif %}
+      </div>
+      {% if projects %}
+      <div class="mt-12"><h2 class="display-md">Bog‘liq loyihalar.</h2><div class="mt-6 grid gap-3 sm:grid-cols-2">{% for project in projects %}<a href="{{ project.get_absolute_url }}" class="card card-hover p-5"><span class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{{ project.period_text|default:project.start_year }}</span><p class="mt-2 text-sm font-bold">{{ project.title }}</p><p class="mt-1 line-clamp-2 text-xs text-ink-500 dark:text-ink-400">{{ project.summary }}</p></a>{% endfor %}</div></div>
+      {% endif %}
+    </article>
+    <aside>
+      <div class="card p-6 lg:sticky lg:top-28">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">Hamkorlik pasporti</p>
+        <dl class="mt-4 grid gap-4 text-sm">
+          <div><dt class="text-xs text-ink-400">{% tr "Davlat" %}</dt><dd class="mt-1 font-bold">{{ partner.country|default:"Ko‘rsatilmagan" }}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Shahar" %}</dt><dd class="mt-1 font-bold">{{ partner.city|default:"Ko‘rsatilmagan" }}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Turi" %}</dt><dd class="mt-1 font-bold">{{ partner.get_kind_display }}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Davr" %}</dt><dd class="mt-1 font-bold">{{ partner.period_text }}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Holat" %}</dt><dd class="mt-1"><span class="chip chip-jade">Tasdiqlangan</span></dd></div>
+        </dl>
+        {% if partner.status_note %}<div class="rule my-5"></div><p class="text-xs leading-6 text-ink-500 dark:text-ink-400">{{ partner.status_note }}</p>{% endif %}
+        <div class="rule my-5"></div>
+        <a href="{% url 'partnerships:index' %}" class="link-underline text-sm">Barcha hamkorlar <i data-lucide="arrow-left" class="h-4 w-4"></i></a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

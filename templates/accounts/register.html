@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr "Ro‘yxatdan o‘tish" %}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+<section class="relative flex min-h-[75vh] items-center py-24">
+  <div class="container-page grid gap-10 lg:grid-cols-[1fr_0.95fr] lg:items-center">
+    <div class="hidden lg:block">
+      <p class="eyebrow">{% tr "Yangi akkaunt" %}</p>
+      <h1 class="display-xl mt-5">{% tr "Ro‘yxatdan o‘tish." %}</h1>
+      <p class="lead mt-5 max-w-lg">{% tr "Email, ism, familiya, nikname va parolni kiriting. Ma’lumotlar bazada xavfsiz saqlanadi." %}</p>
+      <div class="mt-8 grid gap-3 sm:grid-cols-2">
+        <div class="card p-4"><p class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-jade-700 dark:text-jade-300"><i data-lucide="user-round" class="h-4 w-4"></i>{% tr "Shaxsiy ma’lumot" %}</p><p class="mt-2 text-xs leading-5 text-ink-500 dark:text-ink-400">{% tr "Ism, familiya va email." %}</p></div>
+        <div class="card p-4"><p class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-jade-700 dark:text-jade-300"><i data-lucide="at-sign" class="h-4 w-4"></i>{% tr "Nikname" %}</p><p class="mt-2 text-xs leading-5 text-ink-500 dark:text-ink-400">{% tr "Saytda ko‘rinadigan noyob ism." %}</p></div>
+      </div>
+    </div>
+    <div class="card mx-auto w-full max-w-lg p-6 sm:p-8">
+      <div class="flex gap-2 rounded-2xl border border-ink-900/10 p-1 text-xs font-bold dark:border-white/10">
+        <a href="{% url 'accounts:login' %}" class="flex-1 rounded-xl px-3 py-2 text-center transition hover:bg-white/60 dark:hover:bg-white/5">{% tr "Kirish" %}</a>
+        <span class="flex-1 rounded-xl bg-jade-700 px-3 py-2 text-center text-white dark:bg-jade-500 dark:text-ink-950">{% tr "Ro‘yxatdan o‘tish" %}</span>
+      </div>
+      <span class="mt-6 grid h-12 w-12 place-items-center rounded-2xl bg-jade-700/10 text-jade-700 dark:bg-jade-400/10 dark:text-jade-300"><i data-lucide="user-plus" class="h-5 w-5"></i></span>
+      <h2 class="display-md mt-5">{% tr "Ro‘yxatdan o‘tish" %}</h2>
+      <p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Barcha maydonlarni to‘ldiring." %}</p>
+      {% if form.non_field_errors %}<div class="mt-5 rounded-2xl border border-red-400/30 bg-red-50/70 p-4 text-sm text-red-800 dark:bg-red-500/10 dark:text-red-200">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+      <form method="post" class="mt-6 grid gap-4">
+        {% csrf_token %}
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div><label class="field-label" for="{{ form.first_name.id_for_label }}">{% tr "Ism" %}</label>{{ form.first_name }}{% for error in form.first_name.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+          <div><label class="field-label" for="{{ form.last_name.id_for_label }}">{% tr "Familiya" %}</label>{{ form.last_name }}{% for error in form.last_name.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+        </div>
+        <div><label class="field-label" for="{{ form.email.id_for_label }}">{% tr "Email" %}</label>{{ form.email }}{% for error in form.email.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+        <div><label class="field-label" for="{{ form.username.id_for_label }}">{% tr "Nikname" %}</label>{{ form.username }}{% if form.username.help_text %}<p class="mt-1 text-xs text-ink-400">{% tr form.username.help_text %}</p>{% endif %}{% for error in form.username.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+        <div><label class="field-label" for="{{ form.password1.id_for_label }}">{% tr "Parol" %}</label>{{ form.password1 }}{% for error in form.password1.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+        <div><label class="field-label" for="{{ form.password2.id_for_label }}">{% tr "Parolni tasdiqlang" %}</label>{{ form.password2 }}{% for error in form.password2.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+        <button type="submit" class="btn-gold w-full">{% tr "Ro‘yxatdan o‘tish" %} <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+      </form>
+      <p class="mt-5 text-center text-sm text-ink-500 dark:text-ink-400">{% tr "Akkauntingiz bormi?" %} <a href="{% url 'accounts:login' %}" class="font-semibold text-jade-700 hover:underline dark:text-jade-300">{% tr "Kirish" %}</a></p>
+      <div class="mt-6 flex items-center justify-between text-xs text-ink-400"><a href="{% url 'core:home' %}" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "Bosh sahifa" %}</a><a href="{% url 'core:privacy' %}" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "Maxfiylik" %}</a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

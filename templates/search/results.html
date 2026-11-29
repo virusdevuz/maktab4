@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr "Qidiruv" %}{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-8">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Qidiruv" %}</span></nav>
+    <div class="mt-8 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+      <div><p class="eyebrow">{% tr "Butun sayt bo‘ylab" %}</p><h1 class="display-xl mt-5">{% tr "Nima" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "izlayapsiz?" %}</em></h1><p class="lead mt-5 max-w-2xl">{% tr "Qidiruv faqat e’lon qilingan materiallar bo‘yicha ishlaydi." %}</p></div>
+      {% if q %}<div class="card p-6"><p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "Natija" %}</p><p class="mt-3 font-display text-4xl font-semibold">{{ result_count }}</p><p class="mt-2 text-xs text-ink-500 dark:text-ink-400">“{{ q }}” {% tr "bo‘yicha" %}</p></div>{% endif %}
+    </div>
+    <form method="get" class="mt-8 flex max-w-2xl gap-2">
+      <label class="sr-only" for="page-search">{% tr "Qidiruv so‘zi" %}</label>
+      <input id="page-search" type="search" name="q" value="{{ q }}" placeholder="{% tr "Tarix, ustoz, loyiha…" %}" class="field" autofocus>
+      <input type="hidden" name="turi" value="{{ active_type }}">
+      <button type="submit" class="btn-gold shrink-0"><i data-lucide="search" class="h-4 w-4"></i> Izlash</button>
+    </form>
+    <div class="mt-6 flex flex-wrap gap-2">{% for key, label in type_labels.items %}<a href="?q={{ q|urlencode }}&turi={{ key }}" class="chip {% if active_type == key %}chip-gold{% endif %}">{{ label }}</a>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="section pt-2">
+  <div class="container-page">
+    {% if q %}
+      {% if results %}
+      <div class="grid gap-3">
+        {% for hit in results %}
+        <a href="{{ hit.url }}" class="card card-hover group flex items-start gap-4 p-5">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-jade-700/10 text-jade-700 dark:bg-jade-400/10 dark:text-jade-300"><i data-lucide="file-search" class="h-5 w-5"></i></span>
+          <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><span class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{{ hit.kind }}</span>{% if hit.meta %}<span class="text-[0.62rem] text-ink-400">{{ hit.meta }}</span>{% endif %}</div><h2 class="mt-1.5 text-base font-bold text-ink-950 dark:text-white">{{ hit.title }}</h2><p class="mt-1.5 line-clamp-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{{ hit.summary }}</p></div>
+          <i data-lucide="arrow-up-right" class="mt-1 h-4 w-4 shrink-0 text-ink-300 transition group-hover:text-sand-600"></i>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="card mx-auto max-w-2xl p-10 text-center"><i data-lucide="search-x" class="mx-auto h-10 w-10 text-ink-300"></i><h2 class="display-sm mt-5">Natija topilmadi</h2><p class="mt-3 text-sm leading-6 text-ink-500 dark:text-ink-400">Boshqa so‘z bilan urinib ko‘ring yoki bo‘limlar bo‘ylab sayr qiling. Qidiruv faqat tasdiqlangan kontentni ko‘radi.</p><div class="mt-6 flex flex-wrap justify-center gap-2"><a href="{% url 'history:index' %}" class="chip hover:border-sand-500/50">{% tr "Tarix" %}</a><a href="{% url 'teachers:index' %}" class="chip hover:border-sand-500/50">{% tr "Ustozlar" %}</a><a href="{% url 'partnerships:index' %}" class="chip hover:border-sand-500/50">Hamkorlik</a><a href="{% url 'gallery:index' %}" class="chip hover:border-sand-500/50">{% tr "Galereya" %}</a></div></div>
+      {% endif %}
+    {% else %}
+    <div class="grid gap-4 md:grid-cols-3">
+      <a href="{% url 'history:index' %}" class="card card-hover p-6"><i data-lucide="landmark" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-base font-bold">Tarix</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">1954-yildan bugunga qadar davrlar va voqealar.</p></a>
+      <a href="{% url 'leadership:index' %}" class="card card-hover p-6"><i data-lucide="users-round" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-base font-bold">Insonlar</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">Direktorlar, ustozlar va bitiruvchilar.</p></a>
+      <a href="{% url 'partnerships:index' %}" class="card card-hover p-6"><i data-lucide="globe-2" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-base font-bold">Xalqaro</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">Bonn, Axen, PASCH va loyihalar.</p></a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

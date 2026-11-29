@@ -1,0 +1,239 @@
+"""Public authentication forms: login by email/nickname and registration."""
+from django import forms
+from django.contrib.auth import authenticate, get_user_model
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.core.exceptions import ValidationError
+from django.db.models import Q
+from django.utils import timezone
+
+from .models import UserProfile
+
+
+User = get_user_model()
+
+
+class SchoolAuthenticationForm(AuthenticationForm):
+    username = forms.CharField(
+        label="Email yoki nikname",
+        widget=forms.TextInput(
+            attrs={
+                "autofocus": True,
+                "autocomplete": "username",
+                "class": "field",
+                "placeholder": "email yoki nikname",
+            }
+        ),
+    )
+    password = forms.CharField(
+        label="Parol",
+        strip=False,
+        widget=forms.PasswordInput(
+            attrs={
+                "autocomplete": "current-password",
+                "class": "field",
+                "placeholder": "parol",
+            }
+        ),
+    )
+    error_messages = {
+        **AuthenticationForm.error_messages,
+        "invalid_login": "Bunday akkaunt yo‘q yoki parol noto‘g‘ri.",
+        "inactive": "Bu akkaunt faol emas.",
+    }
+
+    def clean(self):
+        identifier = self.cleaned_data.get("username")
+        password = self.cleaned_data.get("password")
+        if identifier and password:
+            self.user_cache = authenticate(
+                self.request, username=identifier, password=password
+            )
+            if self.user_cache is None:
+                exists = User.objects.filter(
+                    Q(username__iexact=identifier) | Q(email__iexact=identifier)
+                ).exists()
+                if not exists:
+                    raise ValidationError(
+                        "Bunday akkaunt yo‘q. Iltimos, ro‘yxatdan o‘ting.",
+                        code="no_account",
+                    )
+                raise ValidationError(
+                    "Parol noto‘g‘ri. Qayta urinib ko‘ring.",
+                    code="invalid_login",
+                )
+            self.confirm_login_allowed(self.user_cache)
+        return self.cleaned_data
+
+
+class RegistrationForm(UserCreationForm):
+    first_name = forms.CharField(
+        label="Ism",
+        max_length=150,
+        widget=forms.TextInput(
+            attrs={"class": "field", "autocomplete": "given-name", "placeholder": "Ism"}
+        ),
+    )
+    last_name = forms.CharField(
+        label="Familiya",
+        max_length=150,
+        widget=forms.TextInput(
+            attrs={
+                "class": "field",
+                "autocomplete": "family-name",
+                "placeholder": "Familiya",
+            }
+        ),
+    )
+    email = forms.EmailField(
+        label="Email",
+        widget=forms.EmailInput(
+            attrs={"class": "field", "autocomplete": "email", "placeholder": "email"}
+        ),
+    )
+    username = forms.CharField(
+        label="Nikname",
+        max_length=150,
+        help_text="Saytda ko‘rinadigan ism. Faqat harflar, raqamlar va @ . + - _ belgilari.",
+        widget=forms.TextInput(
+            attrs={
+                "class": "field",
+                "autocomplete": "username",
+                "placeholder": "nikname",
+            }
+        ),
+    )
+
+    class Meta:
+        model = User
+        fields = ("first_name", "last_name", "email", "username")
+
+    error_messages = {
+        **UserCreationForm.error_messages,
+        "password_mismatch": "Parollar mos kelmadi.",
+    }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.order_fields(
+            ["first_name", "last_name", "email", "username", "password1", "password2"]
+        )
+        self.fields["password1"].widget.attrs.update(
+            {"class": "field", "autocomplete": "new-password", "placeholder": "parol"}
+        )
+        self.fields["password2"].widget.attrs.update(
+            {
+                "class": "field",
+                "autocomplete": "new-password",
+                "placeholder": "parolni tasdiqlang",
+            }
+        )
+
+    def clean_email(self):
+        email = self.cleaned_data["email"].strip().lower()
+        if User.objects.filter(email__iexact=email).exists():
+            raise ValidationError("Bu email allaqachon ro‘yxatdan o‘tgan.")
+        return email
+
+    def clean_username(self):
+        nickname = self.cleaned_data["username"].strip()
+        if User.objects.filter(username__iexact=nickname).exists():
+            raise ValidationError("Bu nikname band. Boshqa nikname tanlang.")
+        return nickname
+
+
+class ProfileForm(forms.ModelForm):
+    """Edit the public account fields and the extended user profile."""
+
+    first_name = forms.CharField(
+        label="Ism",
+        max_length=150,
+        widget=forms.TextInput(attrs={"autocomplete": "given-name"}),
+    )
+    last_name = forms.CharField(
+        label="Familiya",
+        max_length=150,
+        widget=forms.TextInput(attrs={"autocomplete": "family-name"}),
+    )
+    email = forms.EmailField(
+        label="Email",
+        widget=forms.EmailInput(attrs={"autocomplete": "email"}),
+    )
+    birth_year = forms.IntegerField(
+        label="Tug‘ilgan yili",
+        required=False,
+        min_value=1900,
+        max_value=timezone.now().year,
+        widget=forms.NumberInput(attrs={"placeholder": "Masalan, 1985"}),
+    )
+    remove_avatar = forms.BooleanField(
+        label="Avatarni o‘chirish",
+        required=False,
+    )
+
+    class Meta:
+        model = UserProfile
+        fields = ["gender", "bio", "avatar", "address", "profession"]
+        widgets = {
+            "bio": forms.Textarea(
+                attrs={"rows": 5, "placeholder": "O‘zingiz, faoliyatingiz yoki qiziqishlaringiz haqida."}
+            ),
+            "address": forms.TextInput(attrs={"placeholder": "Shahar, tuman, ko‘cha"}),
+            "profession": forms.TextInput(attrs={"placeholder": "Masalan, o‘qituvchi"}),
+            "avatar": forms.FileInput(attrs={"accept": "image/*"}),
+        }
+        labels = {
+            "gender": "Jinsi",
+            "bio": "O‘zi haqida",
+            "avatar": "Avatar",
+            "address": "Yashash manzili",
+            "profession": "Kasbi",
+        }
+
+    def __init__(self, *args, user=None, **kwargs):
+        self.user = user
+        super().__init__(*args, **kwargs)
+        if user is not None:
+            self.fields["first_name"].initial = user.first_name
+            self.fields["last_name"].initial = user.last_name
+            self.fields["email"].initial = user.email
+        for name, field in self.fields.items():
+            if isinstance(field.widget, forms.CheckboxInput):
+                continue
+            field.widget.attrs.setdefault("class", "field")
+
+    def clean_email(self):
+        email = self.cleaned_data["email"].strip().lower()
+        duplicate = User.objects.filter(email__iexact=email)
+        if self.user is not None:
+            duplicate = duplicate.exclude(pk=self.user.pk)
+        if duplicate.exists():
+            raise ValidationError("Bu email boshqa foydalanuvchida ro‘yxatdan o‘tgan.")
+        return email
+
+    def clean_birth_year(self):
+        year = self.cleaned_data.get("birth_year")
+        if year and year > timezone.now().year:
+            raise ValidationError("Tug‘ilgan yil kelajakda bo‘lishi mumkin emas.")
+        return year
+
+    def save(self, commit=True):
+        profile = super().save(commit=False)
+        profile.birth_year = self.cleaned_data.get("birth_year")
+        if self.user is not None:
+            self.user.first_name = self.cleaned_data["first_name"].strip()
+            self.user.last_name = self.cleaned_data["last_name"].strip()
+            self.user.email = self.cleaned_data["email"]
+        if self.cleaned_data.get("remove_avatar") and not self.files.get("avatar"):
+            if profile.avatar:
+                try:
+                    profile.avatar.delete(save=False)
+                except OSError:
+                    # Windows can keep the previous response's file handle
+                    # open briefly. The database field is still cleared.
+                    pass
+            profile.avatar = ""
+        if commit:
+            if self.user is not None:
+                self.user.save(update_fields=["first_name", "last_name", "email"])
+            profile.save()
+        return profile

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr "Sayt xaritasi" %}{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-8">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Sayt xaritasi" %}</span></nav>
+    <p class="eyebrow mt-8">Navigatsiya</p>
+    <h1 class="display-xl mt-5">Sayt <em class="font-normal italic text-sand-700 dark:text-sand-400">xaritasi.</em></h1>
+    <p class="lead mt-5 max-w-2xl">Barcha ochiq bo‘limlar bir joyda.</p>
+  </div>
+</section>
+<section class="section pt-0">
+  <div class="container-page grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {% for section in sections %}
+    <div class="card p-6" data-reveal>
+      <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-sand-700 dark:text-sand-400">{{ section.0 }}</p>
+      <ul class="mt-4 space-y-3">
+        {% for item in section.1 %}
+        <li><a href="{% url item.0 %}" class="group flex items-center justify-between gap-4 text-sm font-semibold text-ink-700 transition hover:text-jade-700 dark:text-ink-200 dark:hover:text-jade-300"><span>{{ item.1 }}</span><i data-lucide="arrow-up-right" class="h-4 w-4 text-ink-300 transition group-hover:text-sand-600"></i></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

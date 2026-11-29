@@ -1,0 +1,11 @@
+{% if page_obj.has_other_pages %}
+<nav class="mt-10 flex flex-wrap items-center justify-center gap-2" aria-label="Sahifalar">
+  {% if page_obj.has_previous %}
+  <a href="?{% qs_replace page=page_obj.previous_page_number %}" class="btn-glass !min-h-10 !px-4"><i data-lucide="arrow-left" class="h-4 w-4"></i> Oldingi</a>
+  {% endif %}
+  <span class="px-4 text-xs font-bold uppercase tracking-[0.16em] text-ink-500 dark:text-ink-400">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+  <a href="?{% qs_replace page=page_obj.next_page_number %}" class="btn-glass !min-h-10 !px-4">Keyingi <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+  {% endif %}
+</nav>
+{% endif %}

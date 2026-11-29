@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{% tr "Mening profilim" %}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-8">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Mening profilim" %}</span></nav>
+    <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div class="flex items-center gap-5">
+        <div class="relative shrink-0">
+          {% if profile.avatar %}
+          <img src="{% url 'accounts:avatar' user.pk %}" alt="{{ user.get_full_name|default:user.username }}" class="h-24 w-24 rounded-3xl border border-sand-500/30 object-cover shadow-gold sm:h-28 sm:w-28">
+          {% else %}
+          <span class="avatar-initials h-24 w-24 rounded-3xl text-3xl sm:h-28 sm:w-28">{{ user.get_full_name|default:user.username|initials }}</span>
+          {% endif %}
+          {% if user.is_staff %}<img src="{% static 'img/admin-badge.png' %}" alt="" class="pointer-events-none absolute -bottom-2 left-1/2 h-7 w-7 -translate-x-1/2 drop-shadow">{% endif %}
+        </div>
+        <div>
+          <p class="eyebrow">{% tr "Shaxsiy hisob" %}</p>
+          <h1 class="display-lg mt-3">{{ user.get_full_name|default:user.username }}</h1>
+          <p class="mt-2 text-sm text-ink-500 dark:text-ink-400">@{{ user.username }}{% if user.email %} · {{ user.email }}{% endif %}</p>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            {% if user.is_superuser %}<span class="chip chip-gold !px-2 !py-0.5 !text-[0.58rem]">Superuser</span>{% elif user.is_staff %}<span class="chip chip-jade !px-2 !py-0.5 !text-[0.58rem]">Administrator</span>{% else %}<span class="chip !px-2 !py-0.5 !text-[0.58rem]">Foydalanuvchi</span>{% endif %}
+            {% if user.is_staff %}<a href="{% url 'dashboard:home' %}" class="chip chip-jade !px-2 !py-0.5 !text-[0.58rem]">Admin panel</a>{% endif %}
+          </div>
+        </div>
+      </div>
+      <a href="{% url 'accounts:password_change' %}" class="btn-glass !min-h-9 !px-4 !text-xs"><i data-lucide="key-round" class="h-3.5 w-3.5"></i> {% tr "Parolni o‘zgartirish" %}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-2">
+  <div class="container-page grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+    <form method="post" enctype="multipart/form-data" class="card p-6 sm:p-8">
+      {% csrf_token %}
+      <h2 class="display-md">{% tr "Profil ma’lumotlari" %}</h2>
+      <p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Bu ma’lumotlar faqat sizning hisobingizga tegishli. Istalgan vaqtda tahrirlashingiz mumkin." %}</p>
+
+      {% if form.non_field_errors %}<div class="mt-5 rounded-2xl border border-red-400/30 bg-red-50/70 p-4 text-sm text-red-800 dark:bg-red-500/10 dark:text-red-200">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+
+      <div class="mt-6 grid gap-5 sm:grid-cols-2">
+        <div><label class="field-label" for="{{ form.first_name.id_for_label }}">{% tr form.first_name.label %} <span class="text-red-500">*</span></label>{{ form.first_name }}{% for error in form.first_name.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+        <div><label class="field-label" for="{{ form.last_name.id_for_label }}">{% tr form.last_name.label %} <span class="text-red-500">*</span></label>{{ form.last_name }}{% for error in form.last_name.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+        <div><label class="field-label" for="{{ form.email.id_for_label }}">{% tr form.email.label %} <span class="text-red-500">*</span></label>{{ form.email }}{% for error in form.email.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+        <div><label class="field-label" for="{{ form.birth_year.id_for_label }}">{% tr form.birth_year.label %}</label>{{ form.birth_year }}{% for error in form.birth_year.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+        <div><label class="field-label" for="{{ form.gender.id_for_label }}">{% tr form.gender.label %}</label>{{ form.gender }}{% for error in form.gender.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+        <div><label class="field-label" for="{{ form.profession.id_for_label }}">{% tr form.profession.label %}</label>{{ form.profession }}{% for error in form.profession.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+        <div class="sm:col-span-2"><label class="field-label" for="{{ form.address.id_for_label }}">{% tr form.address.label %}</label>{{ form.address }}{% for error in form.address.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+        <div class="sm:col-span-2"><label class="field-label" for="{{ form.bio.id_for_label }}">{% tr form.bio.label %}</label>{{ form.bio }}{% for error in form.bio.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
+      </div>
+
+      <div class="mt-6 rounded-2xl border border-ink-900/10 p-4 dark:border-white/10">
+        <label class="field-label" for="id_avatar">{% tr "Avatar" %}</label>
+        <p class="mt-1 text-xs leading-5 text-ink-400">{% tr "Kvadrat yoki portret rasm yuklang. JPG, PNG yoki WebP." %}</p>
+        <input id="id_avatar" type="file" name="avatar" accept="image/*" class="field mt-3">
+        {% for error in form.avatar.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}
+        {% if profile.avatar %}
+        <label class="mt-3 flex items-center gap-2 text-xs text-ink-500 dark:text-ink-400">{{ form.remove_avatar }} <span>{% tr "Joriy avatarni o‘chirish" %}</span></label>
+        {% endif %}
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <p class="max-w-md text-xs leading-5 text-ink-400">{% tr "Shaxsiy ma’lumotlaringizni uchinchi shaxslarga oshkor qilmang." %}</p>
+        <button type="submit" class="btn-gold"><i data-lucide="save" class="h-4 w-4"></i> {% tr "Saqlash" %}</button>
+      </div>
+    </form>
+
+    <aside class="grid gap-4 content-start">
+      <div class="card p-6">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "Hisob" %}</p>
+        <dl class="mt-4 grid gap-3 text-sm">
+          <div><dt class="text-xs text-ink-400">{% tr "Nikname" %}</dt><dd class="mt-1 font-bold">@{{ user.username }}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Email" %}</dt><dd class="mt-1 break-all font-bold">{{ user.email|default:"—" }}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Ro‘yxatdan o‘tgan" %}</dt><dd class="mt-1 font-bold">{{ user.date_joined|date:"d.m.Y" }}</dd></div>
+        </dl>
+      </div>
+      <div class="card p-6 text-xs leading-6 text-ink-500 dark:text-ink-400">
+        <i data-lucide="shield-check" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i>
+        <p class="mt-3"><strong class="text-ink-800 dark:text-ink-200">Maxfiylik:</strong> avatar va profil ma’lumotlari faqat sizga va administratorga ko‘rinadi.</p>
+      </div>
+      {% if user.is_staff %}
+      <div class="card p-6">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "Administrator" %}</p>
+        <a href="{% url 'dashboard:home' %}" class="btn-jade mt-3 w-full">{% tr "Admin panelga o‘tish" %}</a>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

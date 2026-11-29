@@ -1,0 +1,83 @@
+{% extends "dashboard/base.html" %}
+{% load humanize %}
+
+{% block title %}{% tr "Umumiy ko‘rinish" %}{% endblock %}
+{% block page_title %}Umumiy ko‘rinish{% endblock %}
+
+{% block dashboard_content %}
+<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+  <div class="dash-kpi"><div class="flex items-start justify-between"><div><p class="dash-kpi__value">{{ total_records|intcomma }}</p><p class="dash-kpi__label">Jami kontent yozuvi</p></div><span class="grid h-11 w-11 place-items-center rounded-2xl bg-jade-700/10 text-jade-700 dark:bg-jade-400/10 dark:text-jade-300"><i data-lucide="layers" class="h-5 w-5"></i></span></div><div class="mt-4 h-1.5 overflow-hidden rounded-full bg-ink-900/10 dark:bg-white/10"><div class="h-full rounded-full bg-jade-600 dark:bg-jade-400" style="width: {% widthratio public_records total_records 100 %}%"></div></div><p class="mt-2 text-xs text-ink-500 dark:text-ink-400">{{ public_records }} ta ommaviy · qolgani jarayonda</p></div>
+  <div class="dash-kpi"><div class="flex items-start justify-between"><div><p class="dash-kpi__value">{{ view_week|intcomma }}</p><p class="dash-kpi__label">So‘nggi 7 kun ko‘rishlar</p></div><span class="grid h-11 w-11 place-items-center rounded-2xl bg-sand-500/15 text-sand-700 dark:bg-sand-400/10 dark:text-sand-300"><i data-lucide="eye" class="h-5 w-5"></i></span></div><p class="mt-4 text-xs text-ink-500 dark:text-ink-400">Jami: <strong class="text-ink-800 dark:text-ink-200">{{ view_total|intcomma }}</strong> ko‘rish. IP manzillar saqlanmaydi.</p></div>
+  <div class="dash-kpi"><div class="flex items-start justify-between"><div><p class="dash-kpi__value">{{ new_messages }}</p><p class="dash-kpi__label">Yangi murojaatlar</p></div><span class="grid h-11 w-11 place-items-center rounded-2xl bg-jade-700/10 text-jade-700 dark:bg-jade-400/10 dark:text-jade-300"><i data-lucide="mail" class="h-5 w-5"></i></span></div><a href="{% url 'dashboard:messages' %}" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-jade-700 dark:text-jade-300">Ko‘rish <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a></div>
+  <div class="dash-kpi"><div class="flex items-start justify-between"><div><p class="dash-kpi__value">{{ open_conflicts }}</p><p class="dash-kpi__label">Ochiq ziddiyatlar</p></div><span class="grid h-11 w-11 place-items-center rounded-2xl bg-red-500/10 text-red-600 dark:text-red-300"><i data-lucide="triangle-alert" class="h-5 w-5"></i></span></div><a href="{% url 'dashboard:sources' %}" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-jade-700 dark:text-jade-300">Manbalar auditi <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a></div>
+  <div class="dash-kpi"><div class="flex items-start justify-between"><div><p class="dash-kpi__value">{{ pending_images }}</p><p class="dash-kpi__label">Kutilayotgan suratlar</p></div><span class="grid h-11 w-11 place-items-center rounded-2xl bg-sand-500/15 text-sand-700 dark:bg-sand-400/10 dark:text-sand-300"><i data-lucide="images" class="h-5 w-5"></i></span></div><a href="{% url 'dashboard:media' %}" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-jade-700 dark:text-jade-300">Ko‘rikdan o‘tkazish <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a></div>
+  <div class="dash-kpi"><div class="flex items-start justify-between"><div><p class="dash-kpi__value">{{ counts|length }}</p><p class="dash-kpi__label">Kontent modeli</p></div><span class="grid h-11 w-11 place-items-center rounded-2xl bg-jade-700/10 text-jade-700 dark:bg-jade-400/10 dark:text-jade-300"><i data-lucide="boxes" class="h-5 w-5"></i></span></div><a href="{% url 'dashboard:content' %}" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-jade-700 dark:text-jade-300">Kontent boshqaruvi <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a></div>
+</div>
+
+<div class="mt-6 grid gap-6 xl:grid-cols-[1.35fr_0.65fr]">
+  <section class="card overflow-hidden p-0">
+    <div class="flex items-center justify-between gap-4 border-b border-ink-900/10 px-5 py-4 dark:border-white/10"><div><h2 class="text-sm font-bold">Kontent holati</h2><p class="mt-0.5 text-xs text-ink-400">Model bo‘yicha jami / ommaviy / jarayonda</p></div><a href="{% url 'dashboard:content' %}" class="text-xs font-bold uppercase tracking-[0.12em] text-jade-700 dark:text-jade-300">Barchasi</a></div>
+    <div class="overflow-x-auto">
+      <table class="dash-table">
+        <thead><tr><th>Model</th><th>Jami</th><th>Ommaviy</th><th>Jarayonda</th><th class="w-28">Ulush</th></tr></thead>
+        <tbody>
+          {% for key, item in counts.items %}
+          <tr>
+            <td><a href="{% url 'dashboard:content' %}?model={{ key }}" class="font-semibold hover:text-jade-700 dark:hover:text-jade-300">{{ item.label }}</a></td>
+            <td class="font-mono text-xs">{{ item.total }}</td>
+            <td><span class="chip chip-jade !px-2 !py-0.5 !text-[0.6rem]">{{ item.public }}</span></td>
+            <td class="text-ink-500 dark:text-ink-400">{{ item.pending }}</td>
+            <td><div class="h-1.5 overflow-hidden rounded-full bg-ink-900/10 dark:bg-white/10"><div class="h-full rounded-full bg-jade-600 dark:bg-jade-400" style="width: {% widthratio item.public item.total 100 %}%"></div></div></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="grid gap-6">
+    <section class="card p-5">
+      <div class="flex items-center justify-between gap-4"><h2 class="text-sm font-bold">Tezkor amallar</h2><i data-lucide="zap" class="h-4 w-4 text-sand-600 dark:text-sand-400"></i></div>
+      <div class="mt-4 grid gap-2">
+        <a href="{% url 'dashboard:review' %}" class="dash-link !border !border-ink-900/10 dark:!border-white/10"><i data-lucide="clipboard-check" class="h-4 w-4"></i>Tekshiruv navbati</a>
+        <a href="{% url 'dashboard:media' %}" class="dash-link !border !border-ink-900/10 dark:!border-white/10"><i data-lucide="image-plus" class="h-4 w-4"></i>Suratlar ko‘rigi</a>
+        <a href="{% url 'admin:core_sourcedocument_changelist' %}" class="dash-link !border !border-ink-900/10 dark:!border-white/10"><i data-lucide="database" class="h-4 w-4"></i>Manba hujjatlari</a>
+        {% if request.user.is_superuser %}<a href="{% url 'admin:index' %}" class="dash-link !border !border-ink-900/10 dark:!border-white/10"><i data-lucide="settings-2" class="h-4 w-4"></i>To‘liq admin</a>{% endif %}
+      </div>
+    </section>
+    <section class="card p-5">
+      <div class="flex items-center justify-between gap-4"><h2 class="text-sm font-bold">So‘nggi import</h2><i data-lucide="package-check" class="h-4 w-4 text-jade-600 dark:text-jade-300"></i></div>
+      <div class="mt-4 grid gap-3">
+        {% for batch in recent_batches %}
+        <div class="rounded-2xl border border-ink-900/10 p-3 dark:border-white/10"><p class="text-xs font-bold">{{ batch.command }}</p><p class="mt-1 text-[0.62rem] text-ink-400">{{ batch.started_at|date:"d.m.Y H:i" }}{% if batch.dry_run %} · sinov{% endif %}</p></div>
+        {% empty %}
+        <p class="text-xs leading-5 text-ink-400">Import hali ishga tushirilmagan.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="mt-6 grid gap-6 xl:grid-cols-2">
+  <section class="card overflow-hidden p-0">
+    <div class="flex items-center justify-between gap-4 border-b border-ink-900/10 px-5 py-4 dark:border-white/10"><h2 class="text-sm font-bold">So‘nggi audit yozuvlari</h2><a href="{% url 'dashboard:audit' %}" class="text-xs font-bold uppercase tracking-[0.12em] text-jade-700 dark:text-jade-300">Jurnal</a></div>
+    <div class="divide-y divide-ink-900/5 dark:divide-white/5">
+      {% for log in recent_audit %}
+      <div class="flex items-start gap-3 px-5 py-3"><span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-sand-500"></span><div class="min-w-0 flex-1"><p class="truncate text-xs font-semibold">{{ log.summary|default:log.action }}</p><p class="mt-0.5 text-[0.6rem] text-ink-400">{% if log.user %}{{ log.user.get_full_name|default:log.user.username }}{% else %}Tizim{% endif %} · {{ log.created_at|date:"d.m.Y H:i" }}</p></div></div>
+      {% empty %}
+      <p class="px-5 py-6 text-xs text-ink-400">Audit yozuvlari hali yo‘q.</p>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="card overflow-hidden p-0">
+    <div class="flex items-center justify-between gap-4 border-b border-ink-900/10 px-5 py-4 dark:border-white/10"><h2 class="text-sm font-bold">So‘nggi murojaatlar</h2><a href="{% url 'dashboard:messages' %}" class="text-xs font-bold uppercase tracking-[0.12em] text-jade-700 dark:text-jade-300">Barchasi</a></div>
+    <div class="divide-y divide-ink-900/5 dark:divide-white/5">
+      {% for message in recent_messages %}
+      <div class="px-5 py-3"><div class="flex items-center justify-between gap-3"><p class="truncate text-xs font-semibold">{{ message.subject }}</p><span class="chip !px-2 !py-0.5 !text-[0.58rem]">{{ message.get_status_display }}</span></div><p class="mt-0.5 text-[0.6rem] text-ink-400">{{ message.name }} · {{ message.created_at|date:"d.m.Y H:i" }}</p></div>
+      {% empty %}
+      <p class="px-5 py-6 text-xs text-ink-400">Murojaatlar hali yo‘q.</p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

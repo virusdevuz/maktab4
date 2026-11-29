@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{% tr "Bosh sahifa" %}{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden pb-10 pt-10 sm:pb-16 sm:pt-16 lg:pb-24 lg:pt-20">
+  <div class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute left-[8%] top-24 h-72 w-72 rounded-full bg-sand-300/25 blur-3xl dark:bg-sand-500/10"></div>
+    <div class="absolute right-[5%] top-56 h-96 w-96 rounded-full bg-jade-300/20 blur-3xl dark:bg-jade-500/10"></div>
+    <div class="dotted-grid absolute inset-x-0 top-0 h-[34rem] opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]"></div>
+  </div>
+  <div class="container-page">
+    <div class="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+      <div class="relative z-10">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="chip chip-gold">Buxoro · 1954</span>
+          <span class="chip">{% tr "Nemis tiliga ixtisoslashgan maktab" %}</span>
+        </div>
+        <h1 class="display-xl mt-8 max-w-[13ch] text-balance text-ink-950 dark:text-white">
+          {% tr "Bir maktab." %}<br>
+          <span class="text-jade-800 dark:text-jade-300">{% tr "Yetmish yillik" %}</span><br>
+          <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "xotira." %}</em>
+        </h1>
+        <p class="lead mt-7 max-w-xl text-pretty">
+          {% tr "1954–1955 o‘quv yilida ochilgan Buxoro shahridagi 4-son umumta’lim maktabining tarixi, ustozlari, bitiruvchilari va xalqaro hamkorlik yo‘li." %}
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-3">
+          <a href="{% url 'history:index' %}" class="btn-gold">
+            {% tr "Tarixni kashf etish" %} <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </a>
+          <a href="{% url 'school:index' %}" class="btn-glass">
+            <i data-lucide="school" class="h-4 w-4"></i> {% tr "Maktab haqida" %}
+          </a>
+        </div>
+        <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-semibold text-ink-500 dark:text-ink-400">
+          <span class="inline-flex items-center gap-2"><i data-lucide="landmark" class="h-4 w-4 text-jade-600 dark:text-jade-300"></i> {% tr "Tarix va an’analar" %}</span>
+          <span class="inline-flex items-center gap-2"><i data-lucide="languages" class="h-4 w-4 text-jade-600 dark:text-jade-300"></i> {% tr "Nemis va ingliz tillari" %}</span>
+          <span class="inline-flex items-center gap-2"><i data-lucide="globe-2" class="h-4 w-4 text-jade-600 dark:text-jade-300"></i> {% tr "Bonn · Axen · Toshkent" %}</span>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-[36rem] lg:max-w-none" data-reveal>
+        <div class="absolute -left-5 top-12 hidden h-24 w-24 rounded-full border border-sand-500/30 sm:block"></div>
+        <div class="absolute -right-5 bottom-20 hidden h-40 w-40 rounded-full bg-jade-500/10 blur-2xl sm:block"></div>
+        <div class="relative overflow-hidden rounded-[2.4rem] rounded-tr-[7rem] border border-white/50 bg-ink-900 shadow-glass dark:border-white/10">
+          {% if hero and hero.file %}
+          <img src="{{ hero.file.url }}" alt="{{ hero.alt_text|default:'Maktabning tarixiy binosi' }}" class="aspect-[4/5] w-full object-cover opacity-95 sm:aspect-[5/6]" loading="eager">
+          {% else %}
+          <div class="grid aspect-[4/5] place-items-center bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900 p-10 text-center sm:aspect-[5/6]">
+            <span class="font-display text-7xl text-sand-300">4</span>
+          </div>
+          {% endif %}
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-ink-950/5 to-transparent"></div>
+          <div class="absolute left-5 top-5 right-5 flex items-center justify-between">
+            <span class="rounded-full border border-white/20 bg-ink-950/35 px-3 py-1.5 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-white backdrop-blur-md">{% tr "Fotoarxiv" %}</span>
+            <a href="{% url 'gallery:index' %}" class="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-ink-950/35 text-white backdrop-blur-md transition hover:bg-ink-950/60" aria-label="Galereya">
+              <i data-lucide="images" class="h-4 w-4"></i>
+            </a>
+          </div>
+          <div class="absolute inset-x-5 bottom-5">
+            <div class="glass-strong rounded-2xl p-4">
+              <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-sand-700 dark:text-sand-300">{% tr "Maktab binosi" %}</p>
+              <p class="mt-1.5 text-sm font-semibold text-ink-950 dark:text-white">{% tr "Tarix saqlanadigan devorlar" %}</p>
+              <p class="mt-1 text-xs text-ink-600 dark:text-ink-400">{% tr "1954–1955 o‘quv yillari" %}</p>
+            </div>
+          </div>
+        </div>
+        <div class="glass-strong absolute -left-3 top-1/3 hidden w-40 rounded-2xl p-4 sm:block lg:-left-8">
+          <p class="font-display text-4xl font-semibold leading-none text-ink-950 dark:text-white">70<span class="text-sand-600 dark:text-sand-400">+</span></p>
+          <p class="mt-1 text-[0.58rem] font-bold uppercase tracking-[0.16em] text-ink-500 dark:text-ink-400">{% tr "yillik ta’lim yo‘li" %}</p>
+        </div>
+        <div class="glass-strong absolute -right-2 bottom-1/4 hidden w-48 rounded-2xl p-4 sm:block lg:-right-7">
+          <div class="flex items-center gap-2 text-jade-700 dark:text-jade-300">
+            <i data-lucide="award" class="h-5 w-5"></i>
+            <p class="text-[0.6rem] font-bold uppercase tracking-[0.16em]">Goethe</p>
+          </div>
+          <p class="mt-2 font-display text-3xl font-semibold leading-none text-ink-950 dark:text-white">150+</p>
+          <p class="mt-1 text-[0.6rem] leading-4 text-ink-500 dark:text-ink-400">{% tr "sertifikat (2018–2024)" %}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if facts %}
+<section class="border-y border-ink-900/10 bg-white/25 py-8 dark:border-white/10 dark:bg-white/[0.02]">
+  <div class="container-page">
+    <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+      {% for fact in facts %}
+      <div class="text-center lg:text-left" data-reveal data-reveal-delay="{{ forloop.counter0|floatformat:1|slice:'0:3' }}">
+        <p class="stat-value">{{ fact.value }}<span class="text-xl text-sand-600 dark:text-sand-400">{{ fact.unit }}</span></p>
+        <p class="stat-label">{% tr fact.label %}</p>
+        {% if fact.note %}<p class="mt-1 line-clamp-2 text-[0.65rem] leading-4 text-ink-400">{% tr fact.note %}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container-page">
+    <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div data-reveal>
+        <p class="eyebrow">{% tr "Maktab nafasi" %}</p>
+        <h2 class="display-lg mt-5 text-balance">{% tr "Bilim maskani," %}<br><span class="text-jade-800 dark:text-jade-300">{% tr "xotira beshigi." %}</span></h2>
+        <p class="lead mt-6 max-w-lg">{% tr "Maktab dastlab rus va o‘zbek sinflari bilan ochilgan. 1963–1964 o‘quv yilidan nemis tili chuqur o‘qitila boshlangan, keyinchalik maktab viloyatda nemis tiliga ixtisoslashgan yagona maktabga aylangan." %}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="{% url 'school:education' %}" class="link-underline">{% tr "Ta’lim yo‘nalishlari" %} <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+          <a href="{% url 'school:facts' %}" class="link-underline ml-4">{% tr "Tasdiqlangan faktlar" %} <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+        </div>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="card card-hover overflow-hidden p-0 sm:col-span-2" data-reveal>
+          <div class="grid sm:grid-cols-[1.1fr_0.9fr]">
+            <div class="p-6 sm:p-8">
+              <span class="chip chip-jade">1954—1955</span>
+              <h3 class="display-sm mt-4">{% tr "Nomingiz — tarix." %}</h3>
+              <p class="mt-3 text-sm leading-7 text-ink-600 dark:text-ink-400">{% tr "Mustaqillikkacha maktab Alisher Navoiy nomi bilan atalgan. Bugun u buyuk nemis shoiri va mutafakkiri Friedrich Schiller nomini olib yuradi." %}</p>
+            </div>
+            <div class="relative min-h-[13rem] overflow-hidden bg-gradient-to-br from-sand-200 to-jade-100 dark:from-sand-900 dark:to-jade-950">
+              {% with image=gallery_images.0 %}
+              {% if image and image.file %}
+              <img src="{{ image.file.url }}" alt="{{ image.alt_text }}" class="h-full w-full object-cover" loading="lazy">
+              {% else %}
+              <div class="grid h-full place-items-center"><span class="font-display text-6xl text-jade-900/30 dark:text-sand-200/20">4</span></div>
+              {% endif %}
+              {% endwith %}
+            </div>
+          </div>
+        </div>
+        <div class="card p-6" data-reveal data-reveal-delay="0.1">
+          <i data-lucide="landmark" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i>
+          <h3 class="mt-4 text-lg font-bold">{% tr "1976-yil zilzilasi" %}</h3>
+          <p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Maktab binosi zarar ko‘rgan, darslar hovlida davom etgan. 1978-yilda yangi bino qurilgan." %}</p>
+          <a href="{% url 'history:timeline' %}" class="mt-5 inline-flex text-xs font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{% tr "Xronikada" %} <i data-lucide="arrow-right" class="ml-1 h-3.5 w-3.5"></i></a>
+        </div>
+        <div class="card p-6" data-reveal data-reveal-delay="0.2">
+          <i data-lucide="languages" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i>
+          <h3 class="mt-4 text-lg font-bold">{% tr "Nemis tili — 1963" %}</h3>
+          <p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Dastlab 5-sinfdan, keyin 2-sinfdan haftada 5–6 soat chuqur o‘qitilgan." %}</p>
+          <a href="{% url 'school:education' %}" class="mt-5 inline-flex text-xs font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{% tr "Batafsil" %} <i data-lucide="arrow-right" class="ml-1 h-3.5 w-3.5"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if milestones %}
+<section class="relative overflow-hidden border-y border-ink-900/10 bg-ink-950 py-16 text-white sm:py-24 dark:border-white/10">
+  <div class="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-sand-500/15 blur-3xl"></div>
+  <div class="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-jade-500/15 blur-3xl"></div>
+  <div class="container-page relative">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class="eyebrow !text-sand-400">{% tr "Vaqt chizig‘i" %}</p>
+        <h2 class="display-lg mt-5 text-white">{% tr "Tarixning" %} <em class="font-normal italic text-sand-300">{% tr "asosiy nuqtalari." %}</em></h2>
+      </div>
+      <a href="{% url 'history:timeline' %}" class="btn-glass !border-white/15 !bg-white/5 !text-white hover:!border-sand-400/40">{% tr "To‘liq xronika" %} <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+    </div>
+    <div class="mt-12 grid gap-3 lg:grid-cols-7">
+      {% for milestone in milestones %}
+      <a href="{{ milestone.get_absolute_url }}" class="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition duration-500 hover:-translate-y-1 hover:border-sand-400/40 hover:bg-white/[0.07]" data-reveal data-reveal-delay="{{ forloop.counter0|floatformat:1|slice:'0:3' }}">
+        <span class="font-display text-3xl font-semibold text-sand-300">{{ milestone.year|default:"—" }}</span>
+        {% tr milestone.title as milestone_title %}
+        <p class="mt-6 text-sm font-semibold leading-5 text-white">{{ milestone_title|truncatechars:68 }}</p>
+        <span class="mt-4 inline-flex items-center gap-1 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-ink-400 transition group-hover:text-sand-300">{% tr "Batafsil" %} <i data-lucide="arrow-up-right" class="h-3 w-3"></i></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if partnerships %}
+<section class="section">
+  <div class="container-page">
+    <div class="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
+      <div data-reveal>
+        <p class="eyebrow">{% tr "Xalqaro yo‘l" %}</p>
+        <h2 class="display-lg mt-5">{% tr "Bir tildan" %}<br><span class="text-jade-800 dark:text-jade-300">{% tr "dunyo eshigigacha." %}</span></h2>
+        <p class="lead mt-6 max-w-md">{% tr "Bonn va Axen bilan hamkorlik — bu faqat sayohat emas. Bu live language, yangi metodika, ekologiya loyihalari va umrbod do‘stlik." %}</p>
+        <a href="{% url 'partnerships:index' %}" class="btn-jade mt-7">{% tr "Hamkorlik tarixi" %} <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+        <div class="mt-10 grid grid-cols-3 gap-3 text-center">
+          <div class="rounded-2xl border border-ink-900/10 p-3 dark:border-white/10"><p class="font-display text-2xl font-semibold">Bonn</p><p class="mt-1 text-[0.58rem] font-bold uppercase tracking-wider text-ink-400">2000—2003</p></div>
+          <div class="rounded-2xl border border-ink-900/10 p-3 dark:border-white/10"><p class="font-display text-2xl font-semibold">PASCH</p><p class="mt-1 text-[0.58rem] font-bold uppercase tracking-wider text-ink-400">2018—</p></div>
+          <div class="rounded-2xl border border-ink-900/10 p-3 dark:border-white/10"><p class="font-display text-2xl font-semibold">Axen</p><p class="mt-1 text-[0.58rem] font-bold uppercase tracking-wider text-ink-400">2023—</p></div>
+        </div>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {% for partner in partnerships %}
+        <a href="{{ partner.get_absolute_url }}" class="card card-hover group flex flex-col p-6 {% if forloop.first %}sm:col-span-2 sm:flex-row sm:items-center sm:justify-between{% endif %}" data-reveal>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="chip chip-gold">{% tr partner.country|default:"Xalqaro" %}</span>
+              {% if partner.city %}<span class="chip">{% tr partner.city %}</span>{% endif %}
+            </div>
+            <h3 class="display-sm mt-4 text-balance">{% tr partner.name %}</h3>
+            {% tr partner.summary as partner_summary %}
+            <p class="mt-3 max-w-xl text-sm leading-6 text-ink-500 dark:text-ink-400">{{ partner_summary|truncatechars:190 }}</p>
+          </div>
+          <span class="mt-6 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink-900/10 text-jade-700 transition group-hover:border-sand-500/50 group-hover:bg-sand-400 group-hover:text-ink-950 dark:border-white/10 dark:text-jade-300 sm:ml-6 sm:mt-0"><i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if achievements %}
+<section class="section border-y border-ink-900/10 bg-white/20 dark:border-white/10 dark:bg-white/[0.015]">
+  <div class="container-page">
+    <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+      <div>
+        <p class="eyebrow">{% tr "Natijalar" %}</p>
+        <h2 class="display-lg mt-5">{% tr "Mehnatning" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "izlari." %}</em></h2>
+      </div>
+      <a href="{% url 'achievements:index' %}" class="btn-glass">{% tr "Barcha yutuqlar" %} <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+    </div>
+    <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {% for achievement in achievements %}
+      {% include "partials/achievement_card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if albums or gallery_images %}
+<section class="section">
+  <div class="container-page">
+    <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+      <div>
+        <p class="eyebrow">{% tr "Fotoarxiv" %}</p>
+        <h2 class="display-lg mt-5">{% tr "Xotira" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "kadrlari." %}</em></h2>
+      </div>
+      <a href="{% url 'gallery:index' %}" class="btn-glass">{% tr "Galereyaga o‘tish" %} <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+    </div>
+    <div class="mt-10 grid auto-rows-[13rem] grid-cols-2 gap-3 sm:auto-rows-[16rem] lg:grid-cols-4">
+      {% for album in albums %}
+      <a href="{{ album.get_absolute_url }}" class="group relative overflow-hidden rounded-[1.6rem] {% if forloop.first %}col-span-2 row-span-2{% endif %}">
+        {% if album.cover and album.cover.file %}
+        <img src="{{ album.cover.file.url }}" alt="{{ album.cover.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+        {% else %}
+        <div class="grid h-full place-items-center bg-gradient-to-br from-jade-900 to-sand-900 text-sand-200"><i data-lucide="images" class="h-10 w-10"></i></div>
+        {% endif %}
+        <div class="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/15 to-transparent"></div>
+        <div class="absolute inset-x-4 bottom-4">
+          <span class="text-[0.58rem] font-bold uppercase tracking-[0.2em] text-sand-300">{% tr album.get_category_display %}</span>
+          <h3 class="mt-1 font-display text-2xl font-semibold text-white">{% tr album.title %}</h3>
+          <p class="mt-1 text-xs text-white/60">{{ album.year_text }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if directors %}
+<section class="section border-t border-ink-900/10 dark:border-white/10">
+  <div class="container-page">
+    <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div data-reveal>
+        <p class="eyebrow">{% tr "Rahbarlar" %}</p>
+        <h2 class="display-lg mt-5">{% tr "Yo‘lni boshlagan" %} <span class="text-jade-800 dark:text-jade-300">{% tr "ustozlar." %}</span></h2>
+        <p class="lead mt-6">{% tr "1954-yildan bugunga qadar maktabni boshqargan direktorlar. Har bir davr o‘z izini qoldirgan." %}</p>
+        <a href="{% url 'leadership:index' %}" class="link-underline mt-7">{% tr "Rahbariyat arxivi" %} <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {% for director in directors %}
+        <a href="{{ director.get_absolute_url }}" class="card card-hover group flex items-center gap-4 p-4" data-reveal>
+          <div class="h-16 w-16 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-sand-200 to-jade-100 dark:from-sand-800 dark:to-jade-900">
+            {% if director.image and director.image.file %}
+            <img src="{{ director.image.file.url }}" alt="{{ director.full_name }}" class="h-full w-full object-cover object-top" loading="lazy">
+            {% else %}
+            <div class="avatar-initials h-full w-full !text-xl">{{ director.full_name|initials }}</div>
+            {% endif %}
+          </div>
+          <div class="min-w-0">
+            <p class="truncate text-sm font-bold text-ink-950 dark:text-white">{{ director.full_name }}</p>
+            <p class="mt-1 text-xs text-ink-500 dark:text-ink-400">{{ director.tenure }}</p>
+            <p class="mt-1 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-jade-700 dark:text-jade-300">{% tr "Direktor" %}</p>
+          </div>
+          <i data-lucide="arrow-up-right" class="ml-auto h-4 w-4 shrink-0 text-ink-300 transition group-hover:text-sand-600"></i>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section pt-0">
+  <div class="container-page">
+    <div class="relative overflow-hidden rounded-[2.4rem] border border-sand-500/25 bg-gradient-to-br from-ink-950 via-ink-900 to-jade-950 p-8 text-white shadow-glass sm:p-12 lg:p-16">
+      <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-sand-400/20"></div>
+      <div class="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-sand-500/10 blur-3xl"></div>
+      <div class="relative grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+        <div>
+          <p class="eyebrow !text-sand-400">{% tr "Aloqa" %}</p>
+          <h2 class="display-lg mt-5 max-w-3xl text-balance">{% tr "Maktab bilan bog‘laning." %}</h2>
+          <p class="mt-5 max-w-2xl text-sm leading-7 text-ink-300 sm:text-base">{% tr "Savol, taklif yoki hamkorlik bo‘yicha murojaat qoldiring. Murojaatlar maktab boshqaruvi tomonidan ko‘rib chiqiladi." %}</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="{% url 'contact:index' %}" class="btn-gold">{% tr "Bog‘lanish" %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

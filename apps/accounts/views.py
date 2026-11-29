@@ -1,0 +1,135 @@
+import mimetypes
+
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import PasswordChangeForm
+from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView
+from django.http import FileResponse, Http404
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse, reverse_lazy
+from django.views.generic import FormView
+
+from apps.core.models import AuditLog, SiteSettings
+
+from .forms import ProfileForm, RegistrationForm, SchoolAuthenticationForm
+from .models import UserProfile
+
+
+class SchoolLoginView(LoginView):
+    template_name = "accounts/login.html"
+    authentication_form = SchoolAuthenticationForm
+    redirect_authenticated_user = True
+
+    def get_context_data(self, **kwargs):
+        # Django's LoginView injects `site` as a RequestSite object. The public
+        # layout expects the editable SiteSettings instance instead.
+        context = super().get_context_data(**kwargs)
+        site = SiteSettings.load()
+        context["site"] = site
+        context["site_name"] = site.site_name
+        return context
+
+    def get_success_url(self):
+        # Honour an explicit ?next=... first, but never send a regular user
+        # into a staff-only area (which would bounce them back to login).
+        redirect_to = self.get_redirect_url()
+        if redirect_to:
+            staff_only = redirect_to.startswith(("/dashboard/", "/admin/"))
+            if self.request.user.is_staff or not staff_only:
+                return redirect_to
+        if self.request.user.is_staff:
+            return reverse("dashboard:home")
+        return reverse("core:home")
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        AuditLog.log(self.request.user, "login", self.request.user, "Saytga kirdi")
+        return response
+
+
+class RegisterView(FormView):
+    template_name = "accounts/register.html"
+    form_class = RegistrationForm
+    success_url = reverse_lazy("core:home")
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            return redirect("core:home")
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        site = SiteSettings.load()
+        context["site"] = site
+        context["site_name"] = site.site_name
+        return context
+
+    def form_valid(self, form):
+        user = form.save()
+        login(self.request, user, backend="django.contrib.auth.backends.ModelBackend")
+        AuditLog.log(user, "register", user, "Yangi foydalanuvchi ro'yxatdan o'tdi")
+        messages.success(self.request, "Ro'yxatdan o'tdingiz. Xush kelibsiz!")
+        return super().form_valid(form)
+
+
+class SchoolLogoutView(LogoutView):
+    next_page = reverse_lazy("core:home")
+
+
+class SchoolPasswordChangeView(PasswordChangeView):
+    template_name = "accounts/password_change.html"
+    form_class = PasswordChangeForm
+    success_url = reverse_lazy("accounts:password_change_done")
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        AuditLog.log(self.request.user, "password_change", self.request.user, "Parol o'zgartirildi")
+        return response
+
+
+@login_required
+def profile(request):
+    profile_obj, _ = UserProfile.objects.get_or_create(user=request.user)
+    if request.method == "POST":
+        form = ProfileForm(
+            request.POST,
+            request.FILES,
+            instance=profile_obj,
+            user=request.user,
+        )
+        if form.is_valid():
+            form.save()
+            AuditLog.log(request.user, "profile_update", request.user, "Profil yangilandi")
+            messages.success(request, "Profilingiz yangilandi.")
+            return redirect("accounts:profile")
+    else:
+        form = ProfileForm(instance=profile_obj, user=request.user)
+    context = {
+        "form": form,
+        "profile": profile_obj,
+        "meta_title": "Mening profilim",
+        "meta_description": "Shaxsiy profil, avatar va aloqa ma’lumotlari.",
+        "canonical_path": request.path,
+    }
+    return render(request, "accounts/profile.html", context)
+
+
+@login_required
+def avatar(request, pk):
+    profile_obj = get_object_or_404(UserProfile, user_id=pk)
+    if request.user.pk != profile_obj.user_id and not request.user.is_staff:
+        raise Http404
+    if not profile_obj.avatar:
+        raise Http404
+    try:
+        file_handle = profile_obj.avatar.open("rb")
+    except FileNotFoundError:
+        raise Http404
+    content_type, _ = mimetypes.guess_type(profile_obj.avatar.name)
+    response = FileResponse(
+        file_handle,
+        content_type=content_type or "application/octet-stream",
+    )
+    response["Cache-Control"] = "private, max-age=300"
+    return response

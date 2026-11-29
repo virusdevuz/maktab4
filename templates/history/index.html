@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr "Maktab tarixi" %}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Tarix" %}</span></nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+      <div>
+        <p class="eyebrow">1954 — bugun</p>
+        <h1 class="display-xl mt-5 max-w-4xl text-balance">{% tr "Yetmish yil." %}<br><em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "Bitta xotira." %}</em></h1>
+        <p class="lead mt-6 max-w-2xl">{% tr "Maktab tarixi — binolar, darslar va avlodlar tarixi. Har bir davr maktab arxivi asosida ajratilgan." %}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="{% url 'history:timeline' %}" class="btn-gold">{% tr "Vaqt chizig‘i" %} <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="card p-5"><p class="font-display text-4xl font-semibold text-sand-700 dark:text-sand-400">1954</p><p class="mt-2 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-ink-400">{% tr "Ochilgan yil" %}</p></div>
+        <div class="card p-5"><p class="font-display text-4xl font-semibold text-sand-700 dark:text-sand-400">1963</p><p class="mt-2 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-ink-400">{% tr "Nemis tili" %}</p></div>
+        <div class="card p-5"><p class="font-display text-4xl font-semibold text-sand-700 dark:text-sand-400">1978</p><p class="mt-2 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-ink-400">{% tr "Yangi bino" %}</p></div>
+        <div class="card p-5"><p class="font-display text-4xl font-semibold text-sand-700 dark:text-sand-400">2018</p><p class="mt-2 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-ink-400">PASCH</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if featured %}
+<section class="section pt-2">
+  <div class="container-page">
+    <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end"><div><p class="eyebrow">{% tr "Asosiy voqealar" %}</p><h2 class="display-lg mt-5">{% tr "Tarixning" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "burilishlari." %}</em></h2></div><a href="{% url 'history:timeline' %}" class="btn-glass">{% tr "To‘liq xronika" %}</a></div>
+    <div class="mt-10 grid gap-4 lg:grid-cols-3">
+      {% for event in featured %}
+      <a href="{{ event.get_absolute_url }}" class="card card-hover group flex flex-col overflow-hidden p-0" data-reveal>
+        <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900">
+          {% if event.image and event.image.public and event.image.file %}
+          <img src="{{ event.image.file.url }}" alt="{{ event.image.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+          {% else %}
+          <div class="grid h-full place-items-center"><span class="font-display text-6xl text-sand-300/70">{{ event.year|default:"—" }}</span></div>
+          {% endif %}
+          <span class="absolute left-4 top-4 chip !border-white/25 !bg-ink-950/45 !text-white">{% tr event.date_text|default:event.year %}</span>
+        </div>
+        <div class="flex flex-1 flex-col p-6">
+          <span class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{% tr event.get_importance_display %}</span>
+          <h3 class="display-sm mt-3">{% tr event.title %}</h3>
+          {% tr event.summary as event_summary %}<p class="mt-3 line-clamp-3 text-sm leading-6 text-ink-500 dark:text-ink-400">{{ event_summary }}</p>
+          <span class="mt-auto pt-5 inline-flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{% tr "Batafsil" %} <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section border-y border-ink-900/10 bg-white/20 dark:border-white/10 dark:bg-white/[0.015]">
+  <div class="container-page">
+    <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end"><div><p class="eyebrow">{% tr "Davrlar" %}</p><h2 class="display-lg mt-5">{% tr "Tarixni" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "bo‘lib o‘qish." %}</em></h2></div><p class="max-w-md text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Davr chegaralari — maktab tarixini qulay o‘qish uchun ajratilgan." %}</p></div>
+    <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {% for period in periods %}
+      <a href="{{ period.get_absolute_url }}" class="card card-hover group flex flex-col p-6" data-reveal>
+        <div class="flex items-start justify-between gap-4">
+          <span class="font-display text-3xl font-semibold text-sand-700 dark:text-sand-400">{{ period.start_year|default:"—" }}{% if period.end_year %}–{{ period.end_year }}{% endif %}</span>
+          <span class="chip">{{ period.public_event_count }} {% tr "voqea" %}</span>
+        </div>
+        <h3 class="display-sm mt-5">{% tr period.title %}</h3>
+        {% if period.subtitle %}<p class="mt-1 text-xs font-bold uppercase tracking-[0.14em] text-jade-700 dark:text-jade-300">{% tr period.subtitle %}</p>{% endif %}
+        {% tr period.summary as period_summary %}<p class="mt-3 line-clamp-3 text-sm leading-6 text-ink-500 dark:text-ink-400">{{ period_summary }}</p>
+        <span class="mt-auto pt-5 inline-flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{% tr "Davrni ochish" %} <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+      </a>
+      {% empty %}
+      <div class="md:col-span-2 lg:col-span-3">{% include "partials/empty_state.html" with icon="landmark" title="Davrlar hali shakllantirilmagan" text="Tasdiqlangan tarixiy voqealar asosida davrlar tuziladi." %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if events %}
+<section class="section">
+  <div class="container-page">
+    <div class="flex items-end justify-between gap-6"><div><p class="eyebrow">{% tr "Yilma-yil" %}</p><h2 class="display-md mt-4">{% tr "So‘nggi yozuvlar." %}</h2></div><a href="{% url 'history:timeline' %}" class="link-underline text-sm">{% tr "Barchasi" %} <i data-lucide="arrow-right" class="h-4 w-4"></i></a></div>
+    <div class="mt-8 grid gap-3">
+      {% for event in events|slice:":8" %}
+      <a href="{{ event.get_absolute_url }}" class="card card-hover flex flex-wrap items-center gap-4 p-5 sm:flex-nowrap">
+        <span class="font-display text-3xl font-semibold text-sand-700 dark:text-sand-400">{{ event.year|default:"—" }}</span>
+        <div class="min-w-0 flex-1"><p class="text-sm font-bold text-ink-950 dark:text-white">{% tr event.title %}</p>{% tr event.summary as event_summary %}<p class="mt-1 line-clamp-1 text-xs text-ink-500 dark:text-ink-400">{{ event_summary }}</p></div>
+        {% if event.period %}<span class="chip hidden sm:inline-flex">{% tr event.period.title %}</span>{% endif %}
+        <i data-lucide="arrow-up-right" class="h-4 w-4 shrink-0 text-ink-300"></i>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

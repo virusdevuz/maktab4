@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr "Yutuqlar" %}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Yutuqlar" %}</span></nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+      <div>
+        <p class="eyebrow">{% tr "Mehnat va natija" %}</p>
+        <h1 class="display-xl mt-5 max-w-4xl text-balance">{% tr "Kichik qadamlar," %}<br><em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "katta natijalar." %}</em></h1>
+        <p class="lead mt-6 max-w-2xl">{% tr "Fan, sport, ijod va xalqaro tanlovlardagi yutuqlar. O‘quvchilarning ismlari va baholari ommaviy sahifada ko‘rsatilmaydi; natijalar anonim tavsif bilan beriladi." %}</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="card p-5"><p class="font-display text-4xl font-semibold">{{ total }}</p><p class="mt-2 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-ink-400">{% tr "natija" %}</p></div>
+        <div class="card p-5"><p class="font-display text-4xl font-semibold">{{ categories|length }}</p><p class="mt-2 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-ink-400">{% tr "turkum" %}</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if featured %}
+<section class="section pt-2">
+  <div class="container-page">
+    <p class="eyebrow">{% tr "Tanlangan" %}</p>
+    <div class="mt-6 grid gap-4 lg:grid-cols-3">
+      {% for achievement in featured %}{% include "partials/achievement_card.html" with achievement=achievement %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section {% if featured %}border-t border-ink-900/10 pt-12 dark:border-white/10{% else %}pt-4{% endif %}">
+  <div class="container-page">
+    <form method="get" class="card grid gap-4 p-5 lg:grid-cols-[1fr_auto_auto_auto_auto] lg:items-end">
+      <div><label class="field-label" for="achievement-q">{% tr "Qidiruv" %}</label><input id="achievement-q" type="search" name="q" value="{{ q }}" placeholder="{% tr "Yutuq nomi yoki tavsifi" %}" class="field"></div>
+      <div><label class="field-label" for="achievement-level">{% tr "Daraja" %}</label><select id="achievement-level" name="daraja" class="field min-w-[9rem]"><option value="">{% tr "Barchasi" %}</option>{% for value, label in levels %}<option value="{{ value }}" {% if active_level == value %}selected{% endif %}>{% tr label %}</option>{% endfor %}</select></div>
+      <div><label class="field-label" for="achievement-category">{% tr "Turkum" %}</label><select id="achievement-category" name="turkum" class="field min-w-[9rem]"><option value="">{% tr "Barchasi" %}</option>{% for category in categories %}<option value="{{ category.slug }}" {% if active_category == category.slug %}selected{% endif %}>{% tr category.name %}</option>{% endfor %}</select></div>
+      <div><label class="field-label" for="achievement-year">{% tr "Yil" %}</label><select id="achievement-year" name="yil" class="field min-w-[7rem]"><option value="">{% tr "Barchasi" %}</option>{% for year in years %}<option value="{{ year }}" {% if active_year == year|stringformat:"s" %}selected{% endif %}>{{ year }}</option>{% endfor %}</select></div>
+      <button type="submit" class="btn-jade"><i data-lucide="filter" class="h-4 w-4"></i> {% tr "Filtrlash" %}</button>
+    </form>
+
+    <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {% for achievement in achievements %}{% include "partials/achievement_card.html" with achievement=achievement %}{% empty %}
+      <div class="md:col-span-2 lg:col-span-3">{% include "partials/empty_state.html" with icon="trophy" title="Yutuqlar topilmadi" text="Filtrni o‘zgartiring yoki keyinroq qayta urinib ko‘ring." %}</div>
+      {% endfor %}
+    </div>
+    {% include "partials/pagination.html" %}
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container-page grid gap-4 md:grid-cols-3">
+    <div class="card p-6"><i data-lucide="shield-check" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-base font-bold">{% tr "Anonimlik" %}</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Voyaga yetmagan o‘quvchining ismi va sinfi oshkor qilinmaydi." %}</p></div>
+    <div class="card p-6"><i data-lucide="trophy" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-base font-bold">{% tr "Natija" %}</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Har bir natija maktab jamoasining mehnati va izlanishi samarasidir." %}</p></div>
+    <div class="card p-6"><i data-lucide="heart-handshake" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-base font-bold">{% tr "Faxr" %}</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Maktab o‘quvchilari va ustozlari bilan faxrlanadi." %}</p></div>
+  </div>
+</section>
+{% endblock %}

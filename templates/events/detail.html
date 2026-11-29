@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-8">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'events:index' %}">{% tr "Tadbirlar" %}</a><span>/</span><span>{{ event.title|truncatechars:44 }}</span></nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+      <div>
+        <div class="flex flex-wrap gap-2"><span class="chip chip-gold">{{ event.date_text|default:event.start_date|default:"Sana ko‘rsatilmagan" }}</span>{% if event.category %}<span class="chip">{{ event.category.name }}</span>{% endif %}{% if event.is_historical %}<span class="chip chip-jade">Tarixiy</span>{% endif %}</div>
+        <h1 class="display-xl mt-6 max-w-4xl text-balance">{{ event.title }}</h1>
+        {% if event.excerpt %}<p class="lead mt-5 max-w-2xl">{{ event.excerpt }}</p>{% endif %}
+      </div>
+      <div class="card overflow-hidden p-0">
+        <div class="relative aspect-[4/3] bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900">
+          {% if event.image and event.image.public and event.image.file %}<img src="{{ event.image.file.url }}" alt="{{ event.image.alt_text }}" class="h-full w-full object-cover">{% else %}<div class="grid h-full place-items-center"><i data-lucide="calendar-days" class="h-16 w-16 text-sand-300/70"></i></div>{% endif %}
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-950/60 to-transparent"></div>
+          <p class="absolute inset-x-5 bottom-5 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-sand-300">Tadbir</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-4">
+  <div class="container-page grid gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-20">
+    <article>
+      <div class="prose-school">{% if event.description %}{{ event.description|linebreaks }}{% else %}<p>{{ event.excerpt }}</p>{% endif %}</div>
+    </article>
+    <aside>
+      <div class="card p-6 lg:sticky lg:top-28">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">Tadbir pasporti</p>
+        <dl class="mt-4 grid gap-4 text-sm">
+          <div><dt class="text-xs text-ink-400">{% tr "Sana" %}</dt><dd class="mt-1 font-bold">{{ event.date_text|default:event.start_date|default:"Ko‘rsatilmagan" }}</dd></div>
+          {% if event.time_text %}<div><dt class="text-xs text-ink-400">{% tr "Vaqt" %}</dt><dd class="mt-1 font-bold">{{ event.time_text }}</dd></div>{% endif %}
+          <div><dt class="text-xs text-ink-400">{% tr "Joy" %}</dt><dd class="mt-1 font-bold">{{ event.location|default:"Ko‘rsatilmagan" }}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Turi" %}</dt><dd class="mt-1 font-bold">{{ event.category.name|default:"Tadbir" }}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Holat" %}</dt><dd class="mt-1"><span class="chip chip-jade">Tasdiqlangan</span></dd></div>
+        </dl>
+        <div class="rule my-5"></div>
+        <a href="{% url 'events:index' %}" class="link-underline text-sm">Barcha tadbirlar <i data-lucide="arrow-left" class="h-4 w-4"></i></a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% if related %}
+<section class="section border-t border-ink-900/10 pt-12 dark:border-white/10">
+  <div class="container-page"><div class="flex items-end justify-between gap-6"><div><p class="eyebrow">Yana</p><h2 class="display-md mt-4">Boshqa tadbirlar.</h2></div><a href="{% url 'events:archive' %}" class="btn-glass">Arxiv</a></div>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">{% for item in related %}<a href="{{ item.get_absolute_url }}" class="card card-hover p-5"><span class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{{ item.date_text|default:item.start_date }}</span><p class="mt-2 text-sm font-bold">{{ item.title }}</p><p class="mt-1 line-clamp-2 text-xs text-ink-500 dark:text-ink-400">{{ item.excerpt|default:item.description }}</p></a>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

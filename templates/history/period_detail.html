@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr period.title %}{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-8">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'history:index' %}">{% tr "Tarix" %}</a><span>/</span><span>{{ period.title }}</span></nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+      <div>
+        <div class="flex flex-wrap items-center gap-2"><span class="chip chip-gold">{{ period.start_year|default:"—" }}{% if period.end_year %}–{{ period.end_year }}{% endif %}</span>{% if period.is_editorial_periodisation %}<span class="chip">Tahririy davr</span>{% endif %}</div>
+        <h1 class="display-xl mt-6 max-w-4xl text-balance">{% tr period.title %}</h1>
+        {% if period.subtitle %}<p class="mt-3 font-display text-2xl italic text-sand-700 dark:text-sand-400">{% tr period.subtitle %}</p>{% endif %}
+        {% tr period.summary as period_summary %}<p class="lead mt-6 max-w-2xl">{{ period_summary }}</p>
+      </div>
+      <div class="card overflow-hidden p-0">
+        <div class="relative aspect-[4/3] bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900">
+          {% if period.image and period.image.public and period.image.file %}
+          <img src="{{ period.image.file.url }}" alt="{{ period.image.alt_text }}" class="h-full w-full object-cover">
+          {% else %}
+          <div class="grid h-full place-items-center"><span class="font-display text-7xl text-sand-300/70">{{ period.start_year|default:"4" }}</span></div>
+          {% endif %}
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-950/60 to-transparent"></div>
+          <p class="absolute inset-x-5 bottom-5 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-sand-300">Tarixiy davr</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-4">
+  <div class="container-page grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+    <aside class="lg:sticky lg:top-28 lg:self-start">
+      <div class="card p-6">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">Davr ichida</p>
+        <p class="mt-3 font-display text-4xl font-semibold">{{ events|length }} <span class="text-lg text-sand-600 dark:text-sand-400">voqea</span></p>
+        <div class="rule my-5"></div>
+        <p class="text-xs leading-6 text-ink-500 dark:text-ink-400">Davr chegaralari tarixiy voqealar asosida ajratilgan. Bu yagona rasmiy davrlashtirish emas.</p>
+        <a href="{% url 'history:timeline' %}" class="link-underline mt-5 text-sm">To‘liq xronika <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+      </div>
+    </aside>
+    <div>
+      {% if period.description %}<div class="prose-school">{{ period.description|linebreaks }}</div>{% endif %}
+      <div class="mt-10 grid gap-3">
+        {% for event in events %}
+        <a href="{{ event.get_absolute_url }}" class="card card-hover group p-6" data-reveal>
+          <div class="flex flex-wrap items-center gap-2"><span class="font-display text-2xl font-semibold text-sand-700 dark:text-sand-400">{{ event.year|default:"—" }}</span>{% if event.date_text %}<span class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-ink-400">{{ event.date_text }}</span>{% endif %}<span class="chip ml-auto">{{ event.get_importance_display }}</span></div>
+          <h2 class="display-sm mt-3">{{ event.title }}</h2>
+          <p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{{ event.summary }}</p>
+          <span class="mt-4 inline-flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">Batafsil <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+        </a>
+        {% empty %}
+        {% include "partials/empty_state.html" with icon="landmark" title="Bu davrda voqea yo‘q" text="Tasdiqlangan voqealar qo‘shilgach, ular shu yerda ko‘rinadi." %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

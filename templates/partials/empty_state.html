@@ -1,0 +1,10 @@
+<div class="card mx-auto max-w-2xl p-10 text-center">
+  <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-jade-700/10 text-jade-700 dark:bg-jade-400/10 dark:text-jade-300">
+    <i data-lucide="{{ icon|default:'archive' }}" class="h-6 w-6"></i>
+  </span>
+  <h2 class="display-sm mt-5">{{ title|default:"Hozircha ma’lumot yo‘q" }}</h2>
+  <p class="mx-auto mt-3 max-w-md text-sm leading-7 text-ink-500 dark:text-ink-400">{{ text|default:"Bu bo‘limda mavjud materiallar ko‘rsatiladi. Yangi materiallar tayyorlanmoqda." }}</p>
+  {% if cta_url %}
+  <a href="{{ cta_url }}" class="btn-glass mt-6">{{ cta_label|default:"Bosh sahifa" }} <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+  {% endif %}
+</div>
