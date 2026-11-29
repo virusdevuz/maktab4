@@ -13,15 +13,6 @@ tasdiqlangan natijalarini taqdim etadi.
 - **Shriftlar va vendor:** Fontsource + lokal `static/vendor/` (CDN talab qilinmaydi)
 - **Server:** WhiteNoise, Gunicorn, Nginx (production)
 
-## Tez boshlash (Windows PowerShell)
-
-```powershell
-cd C:\Users\virus\Desktop\Bukhara-School-4
-powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
-.\.venv\Scripts\python.exe manage.py createsuperuser
-powershell -ExecutionPolicy Bypass -File scripts\start.ps1
-```
-
 Sayt: <http://127.0.0.1:8000/> · Django admin: <http://127.0.0.1:8000/admin/> ·
 Maktab admin paneli: <http://127.0.0.1:8000/dashboard/>
 
@@ -76,50 +67,13 @@ admin tomonidan ko‘riladi. Admin foydalanuvchilarning avatarining pastida
 
 ## Baza (Neon PostgreSQL)
 
-Loyiha `.env` faylidagi `DATABASE_URL` orqali Neon PostgreSQL’ga ulanadi:
+Loyiha `.env` faylidagi `DATABASE_URL` orqali Neon PostgreSQL’ga ulangan
 
-```env
-DATABASE_URL=postgresql://user:password@host/dbname?sslmode=require
-```
-
-Neon bazasini tayyorlash:
-
-```powershell
-.\.venv\Scripts\python.exe manage.py migrate
-.\.venv\Scripts\python.exe manage.py seed_authentic
-```
-
-Admin yuklagan rasmlar, avatarlar, logotiplar va hujjatlar `DatabaseFile`
-jadvalida `bytea` sifatida saqlanadi. Eski `media/` fayllarini bazaga ko‘chirish
-uchun (idempotent):
-
-```powershell
-.\.venv\Scripts\python.exe manage.py import_media_to_db
-```
-
-`private_sources/` dagi 777 ta maxfiy surat nomzodi bazaga ko‘chirilmaydi;
-ular `ImageReview` navbatida diskda qoladi.
+Admin yuklagan rasmlar, avatarlar, logotiplar va hujjatlar neon bazasida saqlanadi.
 
 Neon uzoq serverda joylashgani uchun birinchi ulanish sekin bo‘lishi mumkin.
 Agar tarmoqda Neon’ning IPv6 manzillari ishlamasa, `.env` fayliga tekshirilgan
-IPv4 manzilni qo‘shing:
-
-```env
-DATABASE_HOSTADDR=203.0.113.10
-```
-
-Tez lokal ishlash uchun SQLite rejimi (Neon’ga ulanmaydi):
-
-```powershell
-.\.venv\Scripts\python.exe manage.py runserver --settings=config.settings.local
-```
-
-`manage.py test` avtomatik lokal SQLite’ga o‘tadi, shuning uchun testlar Neon
-bazasiga tegmaydi. Aniq test sozlamasi:
-
-```powershell
-.\.venv\Scripts\python.exe manage.py test tests --settings=config.settings.test
-```
+IPv4 manzilni qo‘shing.
 
 ## Tez boshlash (Linux / macOS)
 
@@ -152,26 +106,7 @@ lokal SQLite’ga tushadi. Ofisda internetsiz ishlash uchun
 `--settings=config.settings.local` qo‘shing.
 
 `npm run vendor` faqat `node_modules` qayta o'rnatilganda kerak. Tayyor vendor
-fayllar `static/vendor/` ichida saqlanadi.
-
-## Environment
-
-`.env.example` dan `.env` yarating. Asosiy o'zgaruvchilar:
-
-| O'zgaruvchi | Ma'nosi |
-|---|---|
-| `DEBUG` | Lokal uchun `True`; productionda `False` |
-| `SECRET_KEY` | Productionda 50+ belgili tasodifiy qiymat |
-| `ALLOWED_HOSTS` | Vergul bilan ajratilgan domenlar |
-| `DATABASE_URL` | Neon PostgreSQL URL; bo'sh bo'lsa SQLite |
-| `DATABASE_HOSTADDR` | Ixtiyoriy: Neon uchun tekshirilgan IPv4 manzil |
-| `SITE_URL` | Kanonik sayt manzili |
-| `EMAIL_URL` | `console://` yoki SMTP URL |
-| `CSRF_TRUSTED_ORIGINS` | Production HTTPS domenlari |
-
-Production sozlamalari: `config/settings/production.py`. Ular `SECRET_KEY` va
-`ALLOWED_HOSTS` bo'lmasa ishga tushmaydi.
-
+fayllar `static/vendor/` ichida 
 ## Manba ma'lumotlari va import
 
 Asl fayllar **o'zgartirilmagan** holda `private_sources/originals/` da:
