@@ -41,19 +41,21 @@ o‘chirish):
 - galereya albomlari va albom suratlari;
 - kutubxona nashrlari.
 
-Rasm yuklanganda `MediaAsset` yozuvi Neon bazasida yaratiladi, fayl esa
-`media/public/assets/` ichida saqlanadi. Saytda faqat tasdiqlangan va ommaviy
-belgilangan media ko‘rinadi. Admin panelda saqlangan yangi yozuv darhol
-tekshirilgan va nashrga ruxsat berilgan deb belgilanadi.
+Rasm yuklanganda `MediaAsset` yozuvi va rasmning o‘zi Neon bazasidagi
+`DatabaseFile` (`bytea`) jadvalida saqlanadi. Shuning uchun saytni boshqa
+serverga ko‘chirishda alohida `media/` papkasi shart emas — faqat baza
+ulanishi yetarli. Saytda faqat tasdiqlangan va ommaviy belgilangan media
+ko‘rinadi. Admin panelda saqlangan yangi yozuv darhol tekshirilgan va nashrga
+ruxsat berilgan deb belgilanadi.
 
 Standart sayt logotipi `static/img/site-logo.jpg`; uni `SiteSettings.logo`
 maydoni orqali yangi rasm bilan almashtirish mumkin. Logo fayli statik bo‘lgani
 uchun GitHub’dan klonlangan nusxada ham darhol ko‘rinadi.
 
-`media/` papkasi (yuklangan rasmlar, avatarlar va admin yuklagan logo) gitga
-qo‘shilmaydi. Yangi serverga ko‘chirishda uni alohida ko‘chiring yoki S3 kabi
-saqlash xizmatiga ulang. Standart logo `static/` ichida bo‘lgani uchun u har
-doim mavjud.
+Admin yuklagan rasmlar, avatarlar va hujjatlar endi bazada saqlanadi. `media/`
+papkasi faqat eski import qilingan fayllar va zaxira uchun qoladi; u gitga
+qo‘shilmaydi. Standart logo `static/` ichida bo‘lgani uchun u har doim mavjud.
+Maxfiy `private_sources/` va `private_media/` papkalari bazaga yuborilmaydi.
 
 Bog‘lanish formasini faqat tizimga kirgan foydalanuvchilar yubora oladi.
 Murojaatlar Neon bazasida saqlanadi va admin panelning **Murojaat formasi**
@@ -68,8 +70,8 @@ yashash manzili, o‘zi haqida ma’lumoti va avatarini tahrirlay oladi. Bu
 ma’lumotlar `UserProfile` modelida har bir foydalanuvchiga bog‘langan holda
 Neon bazasida saqlanadi.
 
-Avatar fayli `media/avatars/` ichida saqlanadi va faqat egasi hamda admin
-tomonidan ko‘riladi. Admin foydalanuvchilarning avatarining pastida
+Avatar ham `DatabaseFile` ichida Neon bazasida saqlanadi va faqat egasi hamda
+admin tomonidan ko‘riladi. Admin foydalanuvchilarning avatarining pastida
 `static/img/admin-badge.png` belgisi ko‘rsatiladi.
 
 ## Baza (Neon PostgreSQL)
@@ -86,6 +88,17 @@ Neon bazasini tayyorlash:
 .\.venv\Scripts\python.exe manage.py migrate
 .\.venv\Scripts\python.exe manage.py seed_authentic
 ```
+
+Admin yuklagan rasmlar, avatarlar, logotiplar va hujjatlar `DatabaseFile`
+jadvalida `bytea` sifatida saqlanadi. Eski `media/` fayllarini bazaga ko‘chirish
+uchun (idempotent):
+
+```powershell
+.\.venv\Scripts\python.exe manage.py import_media_to_db
+```
+
+`private_sources/` dagi 777 ta maxfiy surat nomzodi bazaga ko‘chirilmaydi;
+ular `ImageReview` navbatida diskda qoladi.
 
 Neon uzoq serverda joylashgani uchun birinchi ulanish sekin bo‘lishi mumkin.
 Agar tarmoqda Neon’ning IPv6 manzillari ishlamasa, `.env` fayliga tekshirilgan
@@ -186,6 +199,7 @@ o'zgarishi, hujjat variantlari va tasvir ruxsatlari qayd etilgan.
 |---|---:|
 | Manba hujjatlari | 3 |
 | Ommaviy media aktivlari | 15 |
+| Bazadagi fayllar (`DatabaseFile`) | 15 |
 | Surat tekshiruvi yozuvlari | 777 |
 | Tasdiqlangan faktlar | 8 |
 | Ta'lim yo'nalishlari | 8 |
@@ -255,12 +269,12 @@ python manage.py makemigrations --check --dry-run
 python manage.py test tests --verbosity 2
 ```
 
-Joriy natija: **46 test OK**. Testlar nashr workflow'i, ustoz holati, seed
+Joriy natija: **49 test OK**. Testlar nashr workflow'i, ustoz holati, seed
 natijalari, manba havolalari, o'quvchi ismlarining ommaviy sahifalarda yo'qligi,
 qidiruv, til, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
-avatar, admin belgisi, sitemap/robots/favicon, bog'lanish formasi
-autentifikatsiyasi, maxfiy fayl yo'lidan chiqishning bloklanishi, ro'yxatdan
-o'tish va email/nikname bilan kirishni qamrab oladi.
+avatar, admin belgisi, sitemap/robots/favicon, bazadagi media saqlash,
+bog'lanish formasi autentifikatsiyasi, maxfiy fayl yo'lidan chiqishning
+bloklanishi, ro'yxatdan o'tish va email/nikname bilan kirishni qamrab oladi.
 
 ## Production deployment
 
@@ -283,10 +297,11 @@ python manage.py seed_authentic      # private_sources/ mavjud bo'lsa
 gunicorn config.wsgi:application -c deploy/gunicorn.conf.py
 ```
 
-Nginx `staticfiles/` va `media/` ni beradi. `media/avatars/` Nginx darajasida
-yopilgan; avatarlar faqat Django'ning `/accounts/avatar/<id>/` himoyalangan
-ko'rinishi orqali beriladi. `private_sources/` va `private_media/` hech qachon
-ochiq katalog bo'lmasligi kerak.
+Nginx `staticfiles/` ni beradi; bazadagi media `/db-media/` orqali Django
+tomonidan beriladi (Nginx bu yo‘lni proxy qiladi). Avatarlar faqat
+`/accounts/avatar/<id>/` himoyalangan ko‘rinishi orqali beriladi.
+`private_sources/` va `private_media/` hech qachon ochiq katalog bo‘lmasligi
+kerak.
 
 Docker namunasi lokal PostgreSQL bilan ishlaydi:
 

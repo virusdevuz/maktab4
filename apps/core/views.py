@@ -1,9 +1,11 @@
 """Public core pages: landing, trust pages and error handlers."""
 from __future__ import annotations
 
+from io import BytesIO
+
 from django.db.models import Count, Q
-from django.http import HttpResponse
-from django.shortcuts import render
+from django.http import FileResponse, Http404, HttpResponse
+from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.cache import never_cache
@@ -19,7 +21,7 @@ from apps.school.models import EducationalDirection, SchoolFact, SchoolProfile
 from apps.teachers.models import TeacherProfile
 from apps.core.models import MediaAsset
 
-from .models import SiteSettings
+from .models import DatabaseFile, SiteSettings
 
 
 def _public_assets():
@@ -111,6 +113,26 @@ def site_map(request):
         "canonical_path": request.path,
     }
     return render(request, "core/site_map.html", context)
+
+
+def db_media(request, name):
+    """Serve admin-uploaded files stored in the database."""
+    name = name.replace("\\", "/")
+    if name.startswith("avatars/"):
+        if not (request.user.is_authenticated and request.user.is_staff):
+            raise Http404
+        cache = "private, max-age=300"
+    elif name.startswith("public/"):
+        cache = "public, max-age=86400"
+    else:
+        raise Http404
+    obj = get_object_or_404(DatabaseFile, name=name)
+    response = FileResponse(
+        BytesIO(bytes(obj.content)),
+        content_type=obj.content_type or "application/octet-stream",
+    )
+    response["Cache-Control"] = cache
+    return response
 
 
 def robots_txt(request):

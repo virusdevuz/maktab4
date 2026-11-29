@@ -21,6 +21,7 @@ paragraflar va formatlashda; mazmuniy ziddiyat aniqlanmadi.
 |---|---:|
 | `SourceDocument` | 3 |
 | `MediaAsset` (ommaviy) | 15 |
+| `DatabaseFile` (bazadagi fayl) | 15 |
 | `ImageReview` | 777 |
 | `SchoolFact` | 8 |
 | `EducationalDirection` | 8 |
@@ -127,14 +128,14 @@ python manage.py check
 System check identified no issues (0 silenced).
 
 python manage.py test tests
-Ran 46 tests — OK
+Ran 49 tests — OK
 ```
 
 Testlar workflow, ustoz holati, seed natijalari, manba havolalari, maxfiylik,
 qidiruv, til, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
-avatar, admin belgisi, sitemap/robots/favicon, bog‘lanish formasi
-autentifikatsiyasi, fayl traversal, ro‘yxatdan o‘tish va email/nikname bilan
-kirishni qamrab oladi.
+avatar, admin belgisi, sitemap/robots/favicon, bazadagi media saqlash,
+bog‘lanish formasi autentifikatsiyasi, fayl traversal, ro‘yxatdan o‘tish va
+email/nikname bilan kirishni qamrab oladi.
 
 Qo‘shimcha tekshiruvlar:
 

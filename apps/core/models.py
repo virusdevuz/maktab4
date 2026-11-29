@@ -326,6 +326,29 @@ def optimize_upload_name(filename: str) -> str:
     return f"{safe}{ext.lower()}"
 
 
+class DatabaseFile(models.Model):
+    """Binary file content stored in the database (Neon PostgreSQL).
+
+    This is the backing store for admin-uploaded images, avatars, logos and
+    public documents. Keeping the bytes in PostgreSQL means a fresh deployment
+    only needs the database connection; no separate media volume is required.
+    """
+
+    name = models.CharField(max_length=500, unique=True)
+    content = models.BinaryField(editable=False)
+    content_type = models.CharField(max_length=120, blank=True)
+    size = models.PositiveBigIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["name"]
+        verbose_name = "Bazadagi fayl"
+        verbose_name_plural = "Bazadagi fayllar"
+
+    def __str__(self):
+        return self.name
+
+
 class MediaAsset(models.Model):
     """A publication-controlled image. Only approved assets are exposed publicly."""
 

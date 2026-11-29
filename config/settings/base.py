@@ -155,6 +155,13 @@ MEDIA_ROOT = BASE_DIR / "media"
 PRIVATE_MEDIA_ROOT = BASE_DIR / "private_media"
 PRIVATE_SOURCES_ROOT = BASE_DIR / "private_sources"
 
+# Admin-uploaded media is stored in the database itself (Neon `bytea`), so a
+# deployment only needs the database connection. Static files remain on disk.
+STORAGES = {
+    "default": {"BACKEND": "apps.core.storage.DatabaseStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "core:home"
