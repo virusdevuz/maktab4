@@ -181,8 +181,21 @@ CACHES = {
 }
 
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="website@localhost")
-EMAIL_CONFIG = env("EMAIL_URL")
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+EMAIL_CONFIG = env("EMAIL_URL", default="console://")
+if EMAIL_CONFIG.startswith(("smtp://", "smtps://")):
+    _email_config = env.email_url("EMAIL_URL")
+    EMAIL_BACKEND = _email_config.get(
+        "EMAIL_BACKEND", "django.core.mail.backends.smtp.EmailBackend"
+    )
+    EMAIL_HOST = _email_config.get("EMAIL_HOST", "")
+    EMAIL_PORT = _email_config.get("EMAIL_PORT", 587)
+    EMAIL_HOST_USER = _email_config.get("EMAIL_HOST_USER", "")
+    EMAIL_HOST_PASSWORD = _email_config.get("EMAIL_HOST_PASSWORD", "")
+    _email_options = _email_config.get("OPTIONS", {})
+    EMAIL_USE_TLS = str(_email_options.get("TLS", "True")).lower() == "true"
+    EMAIL_USE_SSL = str(_email_options.get("SSL", "False")).lower() == "true"
+else:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 CONTACT_RATE_LIMIT = 3  # submissions per hour per session/IP
 
 # Image upload limits (contact avatars / gallery admin uploads).
