@@ -1,5 +1,8 @@
+import re
+
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.core import mail
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 
@@ -151,3 +154,60 @@ class AccountFlowTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "virusdev.uz@gmail.com")
+
+
+class PasswordResetTests(TestCase):
+    password = "StrongPass-123!"
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username="reset",
+            email="reset@example.com",
+            password=self.password,
+        )
+
+    def test_password_reset_form_page(self):
+        response = self.client.get(reverse("accounts:password_reset"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'name="email"')
+
+    @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+    def test_password_reset_email_and_confirm(self):
+        response = self.client.post(
+            reverse("accounts:password_reset"),
+            {"email": self.user.email},
+        )
+
+        self.assertRedirects(response, reverse("accounts:password_reset_done"))
+        self.assertEqual(len(mail.outbox), 1)
+        match = re.search(
+            r"http://testserver(/accounts/parol-tiklash/[^\s]+)",
+            mail.outbox[0].body,
+        )
+        self.assertIsNotNone(match)
+
+        response = self.client.get(match.group(1), follow=True)
+        self.assertEqual(response.status_code, 200)
+        final_path = response.request["PATH_INFO"]
+        response = self.client.post(
+            final_path,
+            {
+                "new_password1": "NewStrongPass-123!",
+                "new_password2": "NewStrongPass-123!",
+            },
+        )
+
+        self.assertRedirects(response, reverse("accounts:password_reset_complete"))
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password("NewStrongPass-123!"))
+
+    @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+    def test_unknown_email_does_not_reveal_account(self):
+        response = self.client.post(
+            reverse("accounts:password_reset"),
+            {"email": "missing@example.com"},
+        )
+
+        self.assertRedirects(response, reverse("accounts:password_reset_done"))
+        self.assertEqual(len(mail.outbox), 0)

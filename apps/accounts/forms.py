@@ -1,7 +1,12 @@
 """Public authentication forms: login by email/nickname and registration."""
 from django import forms
 from django.contrib.auth import authenticate, get_user_model
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.contrib.auth.forms import (
+    AuthenticationForm,
+    PasswordResetForm,
+    SetPasswordForm,
+    UserCreationForm,
+)
 from django.core.exceptions import ValidationError
 from django.db.models import Q
 from django.utils import timezone
@@ -139,6 +144,27 @@ class RegistrationForm(UserCreationForm):
         if User.objects.filter(username__iexact=nickname).exists():
             raise ValidationError("Bu nikname band. Boshqa nikname tanlang.")
         return nickname
+
+
+class SchoolPasswordResetForm(PasswordResetForm):
+    email = forms.EmailField(
+        label="Email",
+        max_length=254,
+        widget=forms.EmailInput(
+            attrs={
+                "class": "field",
+                "autocomplete": "email",
+                "placeholder": "Ro‘yxatdan o‘tgan email",
+            }
+        ),
+    )
+
+
+class SchoolSetPasswordForm(SetPasswordForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs.setdefault("class", "field")
 
 
 class ProfileForm(forms.ModelForm):

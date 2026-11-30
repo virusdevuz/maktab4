@@ -106,8 +106,11 @@ yuklasa, `MediaAsset` fayli ishlatiladi.
 Admin foydalanuvchilar sahifasida har bir foydalanuvchi uchun **Yangi parol**
 tugmasi bor. U vaqtinchalik parol yaratadi va bir marta ko‘rsatadi. Django
 parollarni bir tomonlama xesh bilan saqlaydi, shuning uchun eski parolni ko‘rish
-mumkin emas. Login sahifasidagi **Parolni unutdingizmi?** havolasi
-`virusdev.uz@gmail.com` administrator manzilini ko‘rsatadi.
+mumkin emas. Login sahifasidagi **Parolni unutdingizmi?** havolasi email orqali
+tiklash formasini ochadi; foydalanuvchi emailiga bir martalik havola yuboriladi.
+Email yetib kelmasa, administrator manzili: `virusdev.uz@gmail.com`. Email
+yuborilishi uchun `.env` dagi `EMAIL_URL` SMTP manziliga sozlangan bo‘lishi
+kerak; lokalda `console://` havolani terminalga chiqaradi.
 
 ## Foydalanuvchi profili
 
@@ -135,7 +138,7 @@ python manage.py check
 System check identified no issues (0 silenced).
 
 python manage.py test tests
-Ran 52 tests — OK
+Ran 55 tests — OK
 ```
 
 Testlar workflow, ustoz holati, seed natijalari, manba havolalari, maxfiylik,

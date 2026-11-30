@@ -11,7 +11,7 @@ tasdiqlangan natijalarini taqdim etadi.
 - **Hujjatlar:** `python-docx`, `openpyxl`, Pillow
 - **Frontend:** Django templates, Tailwind CSS, Alpine.js, HTMX, GSAP, Lucide, Swiper
 - **Shriftlar va vendor:** Fontsource + lokal `static/vendor/` (CDN talab qilinmaydi)
-- **Server:** WhiteNoise, Gunicorn, Nginx (production
+- **Server:** WhiteNoise, Gunicorn, Nginx (production)
 
 ## Admin panel va foydalanuvchilar
 
@@ -64,9 +64,9 @@ admin tomonidan ko‘riladi. Admin foydalanuvchilarning avatarining pastida
 
 ## Baza (Neon PostgreSQL)
 
-Loyiha `.env` faylidagi `DATABASE_URL` orqali Neon PostgreSQL’ga ulangan
+Loyiha `.env` faylidagi `DATABASE_URL` orqali Neon PostgreSQL’ga ulanadi.
 
-Admin yuklagan rasmlar, avatarlar, logotiplar va hujjatlar neon bazasida saqlanadi.
+Admin yuklagan rasmlar, avatarlar, logotiplar va hujjatlar Neon bazasida saqlanadi.
 
 Neon uzoq serverda joylashgani uchun birinchi ulanish sekin bo‘lishi mumkin.
 Agar tarmoqda Neon’ning IPv6 manzillari ishlamasa, `.env` fayliga tekshirilgan
@@ -111,6 +111,8 @@ ko'rsatiladi. Tarixiy matnlar va shaxs ismlari asl manba tilida saqlanadi.
 - Parol xato bo'lsa: “Parol noto'g'ri. Qayta urinib ko'ring.”
 - Oddiy foydalanuvchi bosh sahifaga, staff foydalanuvchi dashboardga yo'naltiriladi.
 - Parollar Django tomonidan xeshlangan holda saqlanadi.
+- **Parolni unutish:** login ostidagi havola orqali emailga bir martalik tiklash havolasi yuboriladi. Email yetib kelmasa, administrator: `virusdev.uz@gmail.com`.
+- Parol tiklash emaili uchun `.env` da `EMAIL_URL=smtp://...` sozlangan bo‘lishi kerak. Lokalda `console://` havolani terminalga chiqaradi.
 
 ## Aloqa
 
@@ -121,12 +123,13 @@ ko'rsatiladi. Tarixiy matnlar va shaxs ismlari asl manba tilida saqlanadi.
 
 ## Testlar
 
-Joriy natija: **52 test OK**. Testlar nashr workflow'i, ustoz holati, seed
+Joriy natija: **55 test OK**. Testlar nashr workflow'i, ustoz holati, seed
 natijalari, manba havolalari, o'quvchi ismlarining ommaviy sahifalarda yo'qligi,
 qidiruv, til, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
-tiklash, profil va avatar, admin belgisi, sitemap/robots/favicon, bazadagi media
-saqlash, bog'lanish formasi autentifikatsiyasi, maxfiy fayl yo'lidan chiqishning
-bloklanishi, ro'yxatdan o'tish va email/nikname bilan kirishni qamrab oladi.
+tiklash va email havolasi, profil va avatar, admin belgisi,
+sitemap/robots/favicon, bazadagi media saqlash, bog'lanish formasi
+autentifikatsiyasi, maxfiy fayl yo'lidan chiqishning bloklanishi, ro'yxatdan
+o'tish va email/nikname bilan kirishni qamrab oladi.
 
 ## Loyiha tuzilishi
 
