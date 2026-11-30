@@ -2,7 +2,7 @@
 
 **Sana:** 2026-11-28  
 **Buyruq:** `python manage.py seed_authentic`  
-**Manba:** `doc_a`, `doc_b` (Word), `attestation_xlsx` (Excel)
+**Manba:** `doc_a`, `doc_b` (Word). `attestation_xlsx` admin tomonidan manba ro‘yxatidan olib tashlangan; asl fayl `private_sources/originals/` da saqlanadi.
 
 ## Manba hujjatlari
 
@@ -10,7 +10,6 @@
 |---|---|---:|---:|---:|---|
 | `doc_a` | `Mening maktabim  to'liq  varianti (2).docx` | 260 791 470 bayt | 2 865 | 777 | `d82141a0…` |
 | `doc_b` | `Mening maktabim  to'liq  varianti.docx` | 260 792 983 bayt | 2 831 | 777 | `2b5f2092…` |
-| `attestation_xlsx` | `Navbatdagi Majburiy Attestatsiya (1).xlsx` | 15 234 bayt | — | — | `6bd86f16…` |
 
 `doc_b` import uchun asosiy matn manbasi. `doc_a` bilan farq asosan bo'sh
 paragraflar va formatlashda; mazmuniy ziddiyat aniqlanmadi.
@@ -19,10 +18,10 @@ paragraflar va formatlashda; mazmuniy ziddiyat aniqlanmadi.
 
 | Model | Soni |
 |---|---:|
-| `SourceDocument` | 3 |
-| `MediaAsset` (ommaviy) | 15 |
-| `DatabaseFile` (bazadagi fayl) | 15 |
-| `ImageReview` | 777 |
+| `SourceDocument` | 2 |
+| `MediaAsset` (ommaviy) | 35 |
+| `DatabaseFile` (bazadagi fayl) | 37 |
+| `ImageReview` | 0 |
 | `SchoolFact` | 8 |
 | `EducationalDirection` | 8 |
 | `HistoricalPeriod` | 5 |
@@ -38,19 +37,21 @@ paragraflar va formatlashda; mazmuniy ziddiyat aniqlanmadi.
 | `Event` (tarixiy) | 6 |
 | `GraduateProfile` (qoralama) | 8 |
 | `SourceReference` | 134 |
-| `ImportedRecord` | 135 |
-| `DataConflict` | 7 |
+| `ImportedRecord` | 134 |
+| `DataConflict` | 6 |
 
 ## Maxfiylik qarorlari
 
 - **15 ta tasvir** ommaviy: bino, darvoza, nom lavhasi, kutubxona, sinfxona,
   akt zal, sport maydoni, koridor, Beethoven-Gymnasium fasadi, SPICE
   sertifikatlari, Inda-Gymnasium taqdimoti va xotira kitobi tasviri.
-- **762 ta tasvir** `ImageReview` navbatida. Shaxsli portretlar va guruh
-  suratlari `publication_approved=False`.
+- **0 ta tasvir** `ImageReview` da qoldi; 777 ta nomzod yozuvi o‘chirildi.
+  Saytda faqat `MediaAsset` ga bog‘langan va ommaviy belgilangan rasmlar
+  ko‘rinadi; `private_sources/extracted/images/` dagi asl fayllar saqlangan.
 - **8 ta bitiruvchi profili** `draft` holatida; ommaviy sahifaga chiqmaydi.
-- **Attestatsiya Excel** `confidential` va `outcome=excluded`; 38 qator
-  pedagog ma'lumoti ommaviy nashr etilmagan.
+- **Attestatsiya Excel** manba ro‘yxatidan olib tashlandi; asl fayl
+  `private_sources/originals/` da saqlanadi. 38 qator pedagog ma’lumoti ommaviy
+  nashr etilmagan.
 - O'quvchilarning ismlari `Achievement.participants_private` da; ommaviy
   sahifalarda umumiy tavsif ishlatilgan.
 - Aloqa ma'lumotlari maktab tomonidan taqdim etilgan: manzil, Instagram va
@@ -93,10 +94,10 @@ qilib belgilaydi; o‘z huquqini o‘zgartirish bloklangan. Admin panelda rahbar
 ustozlar, yutuqlar, yangiliklar, tadbirlar, galereya (albom va suratlar) hamda
 kutubxona nashrlari uchun to‘liq CRUD (qo‘shish, tahrirlash, o‘chirish) mavjud.
 Saqlangan yozuv darhol tekshirilgan va nashrga ruxsat berilgan deb belgilanadi.
-Rasm yuklanganda `MediaAsset` yozuvi Neon bazasida yaratiladi, fayl esa
-`media/public/assets/` ichida saqlanadi. Qo‘lda kiritilgan yozuvlarda
-`source_note` va `AuditLog` yozuvi saqlanadi; import qilingan ma’lumotlar
-`SourceReference` orqali asl hujjatga bog‘langan.
+Rasm yuklanganda `MediaAsset` yozuvi va rasmning o‘zi `DatabaseFile` (Neon
+`bytea`) ichida saqlanadi. Qo‘lda kiritilgan yozuvlarda `source_note` va
+`AuditLog` yozuvi saqlanadi; import qilingan ma’lumotlar `SourceReference`
+orqali asl hujjatga bog‘langan.
 
 Sayt logotipi `SiteSettings.logo` maydonida; standart logo
 `static/img/site-logo.jpg` (GitHub nusxasida ham mavjud). Admin yangi logo
@@ -109,8 +110,8 @@ ko‘rsatiladi. Avatar orqali `/accounts/profil/` sahifasiga o‘tiladi. Har bir
 foydalanuvchi ism, familiya, email, tug‘ilgan yili, jinsi, kasbi, yashash
 manzili, o‘zi haqida ma’lumot va avatarni tahrirlaydi. Ma’lumotlar
 `UserProfile` modelida foydalanuvchiga bog‘langan holda Neon bazasida saqlanadi.
-Avatar fayli `media/avatars/` ichida, uni faqat egasi va admin ko‘ra oladi.
-Admin foydalanuvchilarning avatarining pastida
+Avatar ham `DatabaseFile` ichida Neon bazasida saqlanadi, uni faqat egasi va
+admin ko‘ra oladi. Admin foydalanuvchilarning avatarining pastida
 `static/img/admin-badge.png` belgisi ko‘rinadi.
 
 ## Bog‘lanish formasi
