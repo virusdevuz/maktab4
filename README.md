@@ -121,11 +121,11 @@ ko'rsatiladi. Tarixiy matnlar va shaxs ismlari asl manba tilida saqlanadi.
 
 ## Testlar
 
-Joriy natija: **49 test OK**. Testlar nashr workflow'i, ustoz holati, seed
+Joriy natija: **52 test OK**. Testlar nashr workflow'i, ustoz holati, seed
 natijalari, manba havolalari, o'quvchi ismlarining ommaviy sahifalarda yo'qligi,
-qidiruv, til, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
-avatar, admin belgisi, sitemap/robots/favicon, bazadagi media saqlash,
-bog'lanish formasi autentifikatsiyasi, maxfiy fayl yo'lidan chiqishning
+qidiruv, til, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
+tiklash, profil va avatar, admin belgisi, sitemap/robots/favicon, bazadagi media
+saqlash, bog'lanish formasi autentifikatsiyasi, maxfiy fayl yo'lidan chiqishning
 bloklanishi, ro'yxatdan o'tish va email/nikname bilan kirishni qamrab oladi.
 
 ## Loyiha tuzilishi

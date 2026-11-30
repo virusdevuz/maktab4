@@ -14,6 +14,7 @@ urlpatterns = [
     path("galereya/surat/<int:pk>/ochirish/", views.gallery_image_delete, name="gallery_image_delete"),
     path("foydalanuvchilar/", views.users_list, name="users"),
     path("foydalanuvchilar/<int:pk>/huquq/", views.user_role, name="user_role"),
+    path("foydalanuvchilar/<int:pk>/parol/", views.user_password_reset, name="user_password_reset"),
     path("tekshiruv/", views.review_queue, name="review"),
     path("suratlar/", views.media_review, name="media"),
     path("manbalar/", views.sources, name="sources"),

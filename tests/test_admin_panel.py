@@ -1,6 +1,7 @@
 import shutil
 import tempfile
 from io import BytesIO
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -8,6 +9,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from PIL import Image
 
+from apps.accounts.models import UserProfile
 from apps.contact.models import ContactMessage
 from apps.core.models import ApprovalStatus, MediaAsset, PublicationStatus, VerificationStatus
 from apps.gallery.models import GalleryAlbum, GalleryImage
@@ -90,6 +92,33 @@ class DashboardAdminTests(TestCase):
 
         self.client.force_login(self.member)
         self.assertEqual(self.client.get(reverse("dashboard:home")).status_code, 200)
+
+    def test_staff_can_reset_user_password(self):
+        self.client.force_login(self.admin)
+        with patch(
+            "apps.dashboard.views.secrets.token_urlsafe",
+            return_value="TempPass-123!",
+        ):
+            response = self.client.post(
+                reverse("dashboard:user_password_reset", args=[self.member.pk]),
+                follow=True,
+            )
+
+        self.member.refresh_from_db()
+        self.assertTrue(self.member.check_password("TempPass-123!"))
+        self.assertContains(response, "TempPass-123!")
+        self.assertTrue(UserProfile.objects.get(user=self.member).must_change_password)
+
+    def test_regular_user_cannot_reset_password(self):
+        self.client.force_login(self.member)
+        response = self.client.post(
+            reverse("dashboard:user_password_reset", args=[self.admin.pk]),
+            follow=True,
+        )
+
+        self.assertRedirects(response, reverse("core:home"))
+        self.admin.refresh_from_db()
+        self.assertTrue(self.admin.check_password(password))
 
     def test_staff_cannot_change_own_role(self):
         self.client.force_login(self.admin)

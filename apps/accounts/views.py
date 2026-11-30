@@ -88,6 +88,15 @@ class SchoolPasswordChangeView(PasswordChangeView):
         return response
 
 
+def password_help(request):
+    context = {
+        "meta_title": "Parolni tiklash",
+        "meta_description": "Parolni unutgan foydalanuvchilar uchun administrator bilan bog‘lanish.",
+        "canonical_path": request.path,
+    }
+    return render(request, "accounts/password_help.html", context)
+
+
 @login_required
 def profile(request):
     profile_obj, _ = UserProfile.objects.get_or_create(user=request.user)

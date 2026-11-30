@@ -11,6 +11,7 @@ urlpatterns = [
     path("chiqish/", views.SchoolLogoutView.as_view(), name="logout"),
     path("profil/", views.profile, name="profile"),
     path("avatar/<int:pk>/", views.avatar, name="avatar"),
+    path("parol-esdan-chiqdi/", views.password_help, name="password_help"),
     path("parol/", views.SchoolPasswordChangeView.as_view(), name="password_change"),
     path(
         "parol/tayyor/",

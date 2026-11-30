@@ -19,7 +19,7 @@
 <div class="card mt-4 overflow-hidden p-0">
   <div class="overflow-x-auto">
     <table class="dash-table">
-      <thead><tr><th>Foydalanuvchi</th><th>Email</th><th>Nikname</th><th>Ro‘yxatdan o‘tgan</th><th>Huquq</th><th class="text-right">Amal</th></tr></thead>
+      <thead><tr><th>Foydalanuvchi</th><th>Email</th><th>Nikname</th><th>Ro‘yxatdan o‘tgan</th><th>Huquq</th><th>Parol</th><th class="text-right">Amal</th></tr></thead>
       <tbody>
         {% for row in rows %}
         <tr>
@@ -35,6 +35,18 @@
           <td>{% if row.obj.is_staff %}<span class="chip chip-jade !px-2 !py-0.5 !text-[0.58rem]">Administrator</span>{% else %}<span class="chip !px-2 !py-0.5 !text-[0.58rem]">Foydalanuvchi</span>{% endif %}</td>
           <td>
             {% if row.obj == request.user %}
+            <span class="text-[0.62rem] text-ink-400">O‘zingiz</span>
+            {% elif row.obj.is_superuser and not request.user.is_superuser %}
+            <span class="text-[0.62rem] text-ink-400">Superuser</span>
+            {% else %}
+            <form method="post" action="{% url 'dashboard:user_password_reset' row.obj.pk %}" data-confirm="{{ row.obj.get_full_name|default:row.obj.username }} uchun yangi vaqtinchalik parol yaratilsinmi?">
+              {% csrf_token %}
+              <button type="submit" class="dash-action"><i data-lucide="key-round" class="h-3 w-3"></i> Yangi parol</button>
+            </form>
+            {% endif %}
+          </td>
+          <td>
+            {% if row.obj == request.user %}
             <span class="block text-right text-[0.62rem] text-ink-400">O‘z huquqingiz</span>
             {% elif row.obj.is_superuser %}
             <span class="block text-right text-[0.62rem] text-ink-400">Superuser</span>
@@ -48,7 +60,7 @@
           </td>
         </tr>
         {% empty %}
-        <tr><td colspan="6" class="!py-12 text-center"><i data-lucide="users" class="mx-auto h-8 w-8 text-ink-300"></i><p class="mt-3 text-sm font-semibold">Foydalanuvchilar topilmadi</p><p class="mt-1 text-xs text-ink-400">Qidiruv yoki filtrni o‘zgartiring.</p></td></tr>
+        <tr><td colspan="7" class="!py-12 text-center"><i data-lucide="users" class="mx-auto h-8 w-8 text-ink-300"></i><p class="mt-3 text-sm font-semibold">Foydalanuvchilar topilmadi</p><p class="mt-1 text-xs text-ink-400">Qidiruv yoki filtrni o‘zgartiring.</p></td></tr>
         {% endfor %}
       </tbody>
     </table>
@@ -57,5 +69,9 @@
 
 <div class="card mt-4 p-4 text-xs leading-6 text-ink-500 dark:text-ink-400">
   <strong class="text-ink-800 dark:text-ink-200">Huquqlar:</strong> saytda ro‘yxatdan o‘tgan har bir foydalanuvchi avtomatik <strong>Foydalanuvchi</strong> bo‘ladi. Bu yerda <strong>Administrator</strong> tanlansa, foydalanuvchi admin panelga kira oladi va kontentni tahrirlay oladi. O‘z huquqingizni o‘zingiz o‘zgartira olmaysiz.
+</div>
+
+<div class="card mt-4 p-4 text-xs leading-6 text-ink-500 dark:text-ink-400">
+  <strong class="text-ink-800 dark:text-ink-200">Parollar:</strong> Django parollarni bir tomonlama xesh bilan saqlaydi, shuning uchun admin eski parolni ko‘ra olmaydi. <strong>Yangi parol</strong> tugmasi foydalanuvchi uchun vaqtinchalik parol yaratadi va uni bir marta ko‘rsatadi — uni foydalanuvchiga yuboring, u kirgach parolni o‘zgartirsin.
 </div>
 {% endblock %}

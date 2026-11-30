@@ -145,3 +145,9 @@ class AccountFlowTests(TestCase):
         )
 
         self.assertRedirects(response, reverse("contact:index"))
+
+    def test_password_help_page_shows_admin_email(self):
+        response = self.client.get(reverse("accounts:password_help"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "virusdev.uz@gmail.com")

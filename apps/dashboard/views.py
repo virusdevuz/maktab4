@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import mimetypes
+import secrets
 from datetime import timedelta
 from functools import wraps
 from pathlib import Path
@@ -631,6 +632,47 @@ def users_list(request):
         "is_dashboard": True,
     }
     return render(request, "dashboard/users.html", context)
+
+
+@staff_required
+@require_POST
+def user_password_reset(request, pk):
+    user_obj = get_object_or_404(User, pk=pk)
+    if user_obj == request.user:
+        messages.info(
+            request,
+            "O‘z parolingizni «Parolni o‘zgartirish» sahifasida yangilang.",
+        )
+        return redirect("accounts:password_change")
+    if user_obj.is_superuser and not request.user.is_superuser:
+        messages.error(
+            request,
+            "Superuser parolini faqat superuser yangilay oladi.",
+        )
+        return redirect("dashboard:users")
+
+    temporary_password = secrets.token_urlsafe(12)
+    user_obj.set_password(temporary_password)
+    user_obj.save(update_fields=["password"])
+    profile = getattr(user_obj, "profile", None)
+    if profile is not None:
+        profile.must_change_password = True
+        profile.save(update_fields=["must_change_password"])
+    AuditLog.log(
+        request.user,
+        "user_password_reset",
+        user_obj,
+        f"{user_obj.get_full_name() or user_obj.get_username()} uchun vaqtinchalik parol yaratildi",
+    )
+    messages.success(
+        request,
+        (
+            f"{user_obj.get_full_name() or user_obj.get_username()} uchun yangi "
+            f"vaqtinchalik parol: {temporary_password}. Foydalanuvchiga yuboring; "
+            "u tizimga kirgach parolni o‘zgartirsin."
+        ),
+    )
+    return redirect("dashboard:users")
 
 
 @staff_required

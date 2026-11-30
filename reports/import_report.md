@@ -103,6 +103,12 @@ Sayt logotipi `SiteSettings.logo` maydonida; standart logo
 `static/img/site-logo.jpg` (GitHub nusxasida ham mavjud). Admin yangi logo
 yuklasa, `MediaAsset` fayli ishlatiladi.
 
+Admin foydalanuvchilar sahifasida har bir foydalanuvchi uchun **Yangi parol**
+tugmasi bor. U vaqtinchalik parol yaratadi va bir marta ko‘rsatadi. Django
+parollarni bir tomonlama xesh bilan saqlaydi, shuning uchun eski parolni ko‘rish
+mumkin emas. Login sahifasidagi **Parolni unutdingizmi?** havolasi
+`virusdev.uz@gmail.com` administrator manzilini ko‘rsatadi.
+
 ## Foydalanuvchi profili
 
 Tizimga kirgandan keyin headerdagi **Kirish** tugmasi o‘rnida avatar
@@ -129,14 +135,14 @@ python manage.py check
 System check identified no issues (0 silenced).
 
 python manage.py test tests
-Ran 49 tests — OK
+Ran 52 tests — OK
 ```
 
 Testlar workflow, ustoz holati, seed natijalari, manba havolalari, maxfiylik,
 qidiruv, til, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
 avatar, admin belgisi, sitemap/robots/favicon, bazadagi media saqlash,
-bog‘lanish formasi autentifikatsiyasi, fayl traversal, ro‘yxatdan o‘tish va
-email/nikname bilan kirishni qamrab oladi.
+parol tiklash, bog‘lanish formasi autentifikatsiyasi, fayl traversal,
+ro‘yxatdan o‘tish va email/nikname bilan kirishni qamrab oladi.
 
 Qo‘shimcha tekshiruvlar:
 
