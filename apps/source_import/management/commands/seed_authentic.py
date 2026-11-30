@@ -10,7 +10,6 @@ Usage::
     python manage.py seed_authentic
     python manage.py seed_authentic --dry-run
     python manage.py seed_authentic --skip-images
-    python manage.py seed_authentic --skip-image-review
 
 The command is idempotent: records are matched by ``import_key`` (or by a
 natural key where the model has no workflow fields), then updated in place.
@@ -30,6 +29,7 @@ from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
+from django.utils.text import slugify
 from PIL import Image, ImageOps
 
 from apps.achievements.models import Achievement, AchievementCategory
@@ -58,7 +58,7 @@ from apps.school.models import (
     SchoolProfile,
     Subject,
 )
-from apps.source_import.models import DataConflict, ImageReview, ImportBatch, ImportedRecord
+from apps.source_import.models import DataConflict, ImportBatch, ImportedRecord
 from apps.teachers.models import TeacherProfile
 
 
@@ -176,30 +176,6 @@ PUBLIC_IMAGES = [
     },
 ]
 
-DIRECTOR_PORTRAIT_IDS = {
-    "img_0014_522214fc.jpeg",
-    "img_0015_f5607739.jpeg",
-    "img_0017_7fa9d815.png",
-}
-
-GROUP_PHOTO_IDS = {
-    "img_0041_1299a38a.jpeg",
-    "img_0042_b56f47b0.jpeg",
-    "img_0043_02c889c1.jpeg",
-    "img_0166_e01c4ca3.jpeg",
-    "img_0380_7349e40d.png",
-    "img_0381_6aaef62f.jpeg",
-    "img_0382_23a5e694.png",
-    "img_0383_9fc8eb9c.jpeg",
-    "img_0389_6040644c.jpeg",
-    "img_0394_16dd9385.png",
-    "img_0395_c212a5ed.png",
-    "img_0396_5e139c20.png",
-    "img_0397_d74778f1.png",
-    "img_0419_e281db99.jpeg",
-}
-
-
 def _short_slug(value: str, fallback: str) -> str:
     """Slugify Uzbek text and keep a stable fallback for non-Latin titles."""
     from django.utils.text import slugify
@@ -222,11 +198,6 @@ class Command(BaseCommand):
             action="store_true",
             help="Media aktivlarini yaratmasdan davom etadi (test va tezkor sinov uchun).",
         )
-        parser.add_argument(
-            "--skip-image-review",
-            action="store_true",
-            help="777 ta surat ko'rik yozuvini yaratmaydi.",
-        )
 
     # ------------------------------------------------------------------
     # infrastructure
@@ -234,7 +205,6 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         self.dry_run = bool(options["dry_run"])
         self.skip_images = bool(options["skip_images"])
-        self.skip_image_review = bool(options["skip_image_review"])
         self.verbosity = int(options.get("verbosity", 1))
         self.now = timezone.now()
         self.stats = Counter()
@@ -280,11 +250,8 @@ class Command(BaseCommand):
             self._seed_library()
             self._seed_public_events()
             self._seed_graduates()
-            if not self.skip_image_review and self.image_map:
-                self._seed_image_reviews()
             self._seed_conflicts()
             self._seed_references()
-            self._seed_excluded_excel()
             self._finish_batch()
             if self.dry_run:
                 transaction.set_rollback(True)
@@ -295,7 +262,12 @@ class Command(BaseCommand):
         mapping_path = self.base_dir / "reports" / "image_mapping.json"
         if mapping_path.exists():
             data = json.loads(mapping_path.read_text(encoding="utf-8"))
-            self.image_map = {item["id"]: item for item in data.get("images", [])}
+            public_ids = {spec["id"] for spec in PUBLIC_IMAGES}
+            self.image_map = {
+                item["id"]: item
+                for item in data.get("images", [])
+                if item["id"] in public_ids
+            }
         text_path = self.base_dir / "reports" / "_raw" / "doc_b_text.txt"
         if text_path.exists():
             pattern = re.compile(r"^(\d+)\s*(?:a\d+)?\s*:\s?(.*)$")
@@ -425,28 +397,6 @@ class Command(BaseCommand):
                 "notes": (
                     "Asl Word nusxasi. Import uchun asosiy matn manbasi; "
                     "2831 paragraf, 777 tasvir. Fayl o'zgartirilmagan."
-                ),
-            },
-        )
-        self.doc_xlsx, _ = self._upsert(
-            SourceDocument,
-            {"key": "attestation_xlsx"},
-            {
-                "title": "Navbatdagi majburiy attestatsiya ro'yxati (2026)",
-                "original_filename": "Navbatdagi Majburiy Attestatsiya (1).xlsx",
-                "kind": SourceDocument.Kind.EXCEL,
-                "sha256": "6bd86f16fb68430418edae5e715a828abdfd435c05acd47fa3b56d69b2049668",
-                "size_bytes": 15234,
-                "paragraph_count": 0,
-                "table_count": 0,
-                "worksheet_count": 1,
-                "image_count": 0,
-                "confidentiality": "confidential",
-                "stored_path": "private_sources/originals/Navbatdagi Majburiy Attestatsiya (1).xlsx",
-                "notes": (
-                    "Maxfiy attestatsiya ro'yxati. Unda pedagoglarning shaxsiy "
-                    "ma'lumotlari bor; ommaviy nashr etilmaydi. Faqat ichki "
-                    "tekshiruv va ma'muriy ish uchun."
                 ),
             },
         )
@@ -624,11 +574,16 @@ class Command(BaseCommand):
             ("Tasviriy san'at", "Badiiy ijod va ko'rgazmalar."),
         ]
         for index, (name, description) in enumerate(subjects, start=1):
-            subject, _ = self._upsert(
-                Subject,
-                {"name": name},
-                {"description": description, "order": index},
-            )
+            subject = Subject.objects.filter(name=name).first()
+            if subject is None:
+                # Existing editor-created rows may have kept an older slug.
+                subject = Subject.objects.filter(slug=slugify(name)).first()
+            if subject is None:
+                subject = Subject(name=name)
+            subject.name = name
+            subject.description = description
+            subject.order = index
+            subject.save()
             self.subjects[name] = subject
 
         departments = [
@@ -3135,83 +3090,6 @@ class Command(BaseCommand):
     # ------------------------------------------------------------------
     # image review, conflicts, provenance
     # ------------------------------------------------------------------
-    def _seed_image_reviews(self) -> None:
-        # Neon is a remote database. One SELECT + INSERT per image would make
-        # the seed needlessly slow, so image review rows are written in bulk.
-        existing = {item.sha256: item for item in ImageReview.objects.all()}
-        to_create: list[ImageReview] = []
-        to_update: list[ImageReview] = []
-
-        for image_id, mapping in self.image_map.items():
-            asset = self.public_asset_ids.get(image_id)
-            if asset:
-                status = ImageReview.Status.APPROVED
-                approved = True
-                note = (
-                    "Ommaviy nashr uchun tanlangan: bino, interyer yoki hujjat "
-                    "tasviri; shaxslar aniqlanmaydi."
-                )
-            elif image_id in DIRECTOR_PORTRAIT_IDS:
-                status = ImageReview.Status.PENDING
-                approved = False
-                note = (
-                    "Rahbar portreti; shaxsning roziligi yoki arxiv ruxsati "
-                    "tasdiqlanishi kerak."
-                )
-            elif image_id in GROUP_PHOTO_IDS:
-                status = ImageReview.Status.PENDING
-                approved = False
-                note = (
-                    "Guruh surati; shaxslar aniqlanishi mumkin. Ommaviy nashr "
-                    "uchun rozilik talab etiladi."
-                )
-            else:
-                status = ImageReview.Status.PENDING
-                approved = False
-                note = "Tanlanmagan; kontekst va shaxslar tekshirilmagan."
-
-            item = existing.get(mapping["sha256"])
-            created = item is None
-            if created:
-                item = ImageReview(sha256=mapping["sha256"])
-            item.candidate_file = f"extracted/images/{image_id}"
-            item.width = mapping.get("width", 0)
-            item.height = mapping.get("height", 0)
-            item.source_document = self.doc_b
-            item.source_paragraph = mapping.get("paragraph")
-            item.source_relationship_id = mapping.get("rId", "")
-            item.caption_candidate = mapping.get("caption_candidate", "") or ""
-            item.status = status
-            item.publication_approved = approved
-            item.media_asset = asset
-            item.reviewer_notes = note
-            if created:
-                to_create.append(item)
-            else:
-                to_update.append(item)
-
-        if to_create:
-            ImageReview.objects.bulk_create(to_create, batch_size=200)
-        if to_update:
-            ImageReview.objects.bulk_update(
-                to_update,
-                fields=[
-                    "candidate_file",
-                    "width",
-                    "height",
-                    "source_document",
-                    "source_paragraph",
-                    "source_relationship_id",
-                    "caption_candidate",
-                    "status",
-                    "publication_approved",
-                    "media_asset",
-                    "reviewer_notes",
-                ],
-                batch_size=200,
-            )
-        self._say(f"Surat tekshiruvi: {len(self.image_map)} ta yozuv.")
-
     def _seed_conflicts(self) -> None:
         conflicts = [
             {
@@ -3317,23 +3195,6 @@ class Command(BaseCommand):
                     "tekshiruvida qoldirildi."
                 ),
             },
-            {
-                "field_name": "Attestatsiya ro'yxati maxfiyligi",
-                "entity_type": "SourceDocument",
-                "entity_slug": "attestation-xlsx",
-                "entity_title": "Navbatdagi majburiy attestatsiya ro'yxati",
-                "value_a": "38 qator pedagogning shaxsiy ma'lumoti",
-                "value_b": "Ommaviy nashr etilmaydi",
-                "source_a": "attestation_xlsx",
-                "source_b": "Maxfiylik siyosati",
-                "location_a": {"worksheet": "umumiyF.I.SH. (3)", "rows": 38},
-                "location_b": {},
-                "status": DataConflict.Status.RESOLVED,
-                "resolution": (
-                    "Faqat ichki tekshiruv uchun; saytga chiqarilmadi. "
-                    "Importda outcome=excluded."
-                ),
-            },
         ]
         for item in conflicts:
             lookup = {
@@ -3425,36 +3286,6 @@ class Command(BaseCommand):
             )
         self._say(f"Manba havolalari: {len(self.refs)} ta.")
 
-    def _seed_excluded_excel(self) -> None:
-        ImportedRecord.objects.update_or_create(
-            import_key="seed:excluded:attestation-2026",
-            defaults={
-                "batch": self.batch,
-                "source_document": self.doc_xlsx,
-                "entity_type": "confidential_teacher_list",
-                "slug": "attestation-2026",
-                "original_json": {
-                    "worksheet": "umumiyF.I.SH. (3)",
-                    "rows": 38,
-                    "note": "Pedagoglarning shaxsiy ma'lumotlari.",
-                },
-                "normalized_json": {},
-                "source_location": {
-                    "worksheet": "umumiyF.I.SH. (3)",
-                    "rows": 38,
-                },
-                "checksum": hashlib.sha256(b"attestation-2026-excluded").hexdigest(),
-                "outcome": ImportedRecord.Outcome.EXCLUDED,
-                "verification_status": VerificationStatus.UNVERIFIED,
-                "approval_status": ApprovalStatus.NOT_REQUESTED,
-                "published": False,
-                "note": (
-                    "Attestatsiya ro'yxati maxfiy; ommaviy nashr etilmadi. "
-                    "Faqat ichki tekshiruv uchun."
-                ),
-            },
-        )
-
     def _finish_batch(self) -> None:
         def count(model, public=False):
             manager = model.objects
@@ -3469,10 +3300,6 @@ class Command(BaseCommand):
                 is_public=True,
                 review_status=MediaAsset.ReviewStatus.APPROVED,
                 publication_approval=ApprovalStatus.APPROVED,
-            ).count(),
-            "surat_tekshiruvi": count(ImageReview),
-            "kutilayotgan_suratlar": ImageReview.objects.filter(
-                status=ImageReview.Status.PENDING
             ).count(),
             "maktab_faktlari": count(SchoolFact, True),
             "talim_yonalishlari": count(EducationalDirection, True),
@@ -3499,9 +3326,8 @@ class Command(BaseCommand):
         self.batch.finished_at = timezone.now()
         self.batch.stats = self.summary
         self.batch.log = (
-            "seed_authentic: doc_a, doc_b va attestation_xlsx ro'yxatga olindi; "
-            "doc_b paragraflariga havolalar yaratildi; shaxsli suratlar "
-            "admin tekshiruviga qoldirildi."
+            "seed_authentic: doc_a va doc_b ro'yxatga olindi; "
+            "doc_b paragraflariga havolalar yaratildi."
         )
         self.batch.save()
         AuditLog.log(

@@ -26,7 +26,6 @@ class SeededSiteTests(TestCase):
         call_command(
             "seed_authentic",
             "--skip-images",
-            "--skip-image-review",
             verbosity=0,
             stdout=StringIO(),
         )

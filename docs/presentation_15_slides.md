@@ -137,7 +137,7 @@ Quyidagi matnni Gamma’ga (Create with AI → Paste text / Outline) tashlang:
 - 12 yutuq · 7 hamkor · 5 xalqaro loyiha
 
 **Vizual:** galereya mozaikasi va kutubxona muqovalari.
-**Speaker note:** 777 ta surat nomzodi alohida tekshiruv navbatida — faqat ruxsat berilganlari ommaga chiqadi.
+**Speaker note:** 777 ta manba tasviri alohida tekshirildi; ommaviy saytga 15 tasi tanlandi — faqat ruxsat berilganlari ommaga chiqadi.
 
 ---
 

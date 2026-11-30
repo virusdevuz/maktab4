@@ -47,4 +47,5 @@ Paragraf raqamlari `reports/_raw/doc_b_text.txt` dagi `NNNN :` prefikslari.
 `reports/image_mapping.json` har bir tasvir uchun `id`, `sha256`, `width`,
 `height`, `paragraph`, `rId` va `caption_candidate` beradi. Ommaviy
 `MediaAsset` yozuvlari shu mappingdagi 15 ta shaxssiz tasvirga bog'langan.
-Qolgan 762 ta tasvir `ImageReview` navbatida.
+777 ta tasvir alohida tekshirilgan; ularning nomzod yozuvlari o'chirilgan,
+asl fayllar `private_sources/extracted/images/` da saqlanadi.
