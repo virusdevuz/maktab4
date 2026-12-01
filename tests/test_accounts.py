@@ -173,6 +173,40 @@ class PasswordResetTests(TestCase):
         self.assertContains(response, 'name="email"')
 
     @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+    def test_password_reset_email_has_branded_html_and_inline_logo(self):
+        self.client.post(
+            reverse("accounts:password_reset"),
+            {"email": self.user.email},
+        )
+
+        message = mail.outbox[0]
+        self.assertEqual(len(message.alternatives), 1)
+        html_body, mimetype = message.alternatives[0]
+        self.assertEqual(mimetype, "text/html")
+        self.assertIn("Parolni tiklang", html_body)
+        self.assertIn("cid:4maktab-logo", html_body)
+        self.assertRegex(
+            html_body,
+            r'href="http://testserver/accounts/parol-tiklash/[^"]+"',
+        )
+
+        logo_parts = [
+            part
+            for part in message.attachments
+            if part.get_content_type() == "image/jpeg"
+        ]
+        self.assertEqual(len(logo_parts), 1)
+        self.assertEqual(logo_parts[0]["Content-ID"], "<4maktab-logo>")
+        self.assertEqual(logo_parts[0].get_content_disposition(), "inline")
+
+        mime_message = message.message()
+        self.assertEqual(mime_message.get_content_type(), "multipart/related")
+        self.assertEqual(
+            [part.get_content_type() for part in mime_message.iter_parts()],
+            ["multipart/alternative", "image/jpeg"],
+        )
+
+    @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
     def test_password_reset_email_and_confirm(self):
         response = self.client.post(
             reverse("accounts:password_reset"),

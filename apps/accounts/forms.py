@@ -1,4 +1,6 @@
 """Public authentication forms: login by email/nickname and registration."""
+import logging
+
 from django import forms
 from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.forms import (
@@ -9,9 +11,13 @@ from django.contrib.auth.forms import (
 )
 from django.core.exceptions import ValidationError
 from django.db.models import Q
+from django.template import loader
 from django.utils import timezone
 
+from .emails import LOGO_CID, BrandedEmailMultiAlternatives, email_logo_attachment
 from .models import UserProfile
+
+logger = logging.getLogger(__name__)
 
 
 User = get_user_model()
@@ -158,6 +164,45 @@ class SchoolPasswordResetForm(PasswordResetForm):
             }
         ),
     )
+
+    def send_mail(
+        self,
+        subject_template_name,
+        email_template_name,
+        context,
+        from_email,
+        to_email,
+        html_email_template_name=None,
+    ):
+        """Send a text + branded HTML reset message with an inline logo."""
+        subject = loader.render_to_string(subject_template_name, context)
+        subject = "".join(subject.splitlines())
+        body = loader.render_to_string(email_template_name, context)
+
+        logo = email_logo_attachment()
+        email_context = {
+            **context,
+            "email_logo_cid": LOGO_CID if logo is not None else "",
+        }
+
+        email_message = BrandedEmailMultiAlternatives(
+            subject, body, from_email, [to_email]
+        )
+        if html_email_template_name is not None:
+            html_email = loader.render_to_string(
+                html_email_template_name, email_context
+            )
+            email_message.attach_alternative(html_email, "text/html")
+        if logo is not None:
+            email_message.attach(logo)
+
+        try:
+            email_message.send()
+        except Exception:
+            logger.exception(
+                "Failed to send password reset email to user %s",
+                context["user"].pk,
+            )
 
 
 class SchoolSetPasswordForm(SetPasswordForm):
