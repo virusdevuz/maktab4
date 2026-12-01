@@ -5,10 +5,10 @@
 {% block content %}
 <section class="page-hero">
   <div class="container-page">
-    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Maktab haqida" %}</span></nav>
+    <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Maktab haqida" %}</span></nav>
     <div class="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
       <div>
-        <p class="eyebrow">Buxoro · 1954</p>
+        <p class="eyebrow">{% tr "Buxoro · 1954" %}</p>
         <h1 class="display-xl mt-5 max-w-4xl text-balance">{% tr "Bilimdan" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "kelajakka." %}</em></h1>
         <p class="lead mt-6 max-w-2xl">{% tr "Buxoro shahridagi 4-son umumta’lim maktabi — nemis tiliga ixtisoslashgan, xalqaro loyihalarda ishtirok etayotgan va yetmish yillik tarixga ega ta’lim maskani." %}</p>
         <div class="mt-7 flex flex-wrap gap-2">

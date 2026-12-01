@@ -63,6 +63,15 @@
   {% endif %}
 
   <header data-header class="sticky top-0 z-50 border-b border-transparent transition-all duration-500">
+    <div class="border-b border-ink-900/10 bg-white/45 dark:border-white/10 dark:bg-ink-950/65">
+      <div class="container-page flex h-9 items-center justify-between gap-3">
+        <span class="hidden text-[0.56rem] font-bold uppercase tracking-[0.22em] text-ink-400 dark:text-ink-500 sm:inline">{% tr "Buxoro shahar 4-maktab" %}</span>
+        <div class="ml-auto flex items-center gap-2">
+          <span class="hidden text-[0.56rem] font-bold uppercase tracking-[0.18em] text-ink-400 dark:text-ink-500 sm:inline">{% tr "Sayt tili" %}</span>
+          {% include "partials/language_switcher.html" %}
+        </div>
+      </div>
+    </div>
     <div class="container-page">
       <div class="flex h-[4.6rem] items-center justify-between gap-4 lg:h-[5.2rem]">
         <a href="{% url 'core:home' %}" class="group flex items-center gap-3" aria-label="{{ site.site_title }} — bosh sahifa">
@@ -76,11 +85,11 @@
           </span>
           <span class="hidden leading-tight sm:block">
             <span class="block font-display text-xl font-semibold tracking-tight text-ink-950 dark:text-white">{% tr "Maktab" %} <span class="text-sand-600 dark:text-sand-400">4</span></span>
-            <span class="block text-[0.56rem] font-bold uppercase tracking-[0.28em] text-ink-500 dark:text-ink-400">Buxoro · 1954</span>
+            <span class="block text-[0.56rem] font-bold uppercase tracking-[0.28em] text-ink-500 dark:text-ink-400">{% tr "Buxoro · 1954" %}</span>
           </span>
         </a>
 
-        <nav class="hidden items-center gap-0.5 xl:flex" aria-label="Asosiy navigatsiya">
+        <nav class="hidden items-center gap-0.5 xl:flex" aria-label="{% tr 'Asosiy navigatsiya' %}">
           <a class="nav-link" href="{% url 'school:index' %}" {% if request.resolver_match.namespace == 'school' %}aria-current="page"{% endif %}>{% tr "Maktab haqida" %}</a>
           <a class="nav-link" href="{% url 'history:index' %}" {% if request.resolver_match.namespace == 'history' %}aria-current="page"{% endif %}>{% tr "Tarix" %}</a>
           <a class="nav-link" href="{% url 'leadership:index' %}" {% if request.resolver_match.namespace == 'leadership' %}aria-current="page"{% endif %}>{% tr "Rahbariyat" %}</a>
@@ -102,36 +111,20 @@
         </nav>
 
         <div class="flex items-center gap-1.5">
-          <button type="button" data-search-trigger class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 bg-white/35 text-ink-700 transition hover:bg-white/70 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:bg-white/10" aria-label="Qidiruv">
+          <button type="button" data-search-trigger class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 bg-white/35 text-ink-700 transition hover:bg-white/70 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:bg-white/10" aria-label="{% tr 'Qidiruv' %}">
             <i data-lucide="search" class="h-[1.05rem] w-[1.05rem]"></i>
           </button>
-          <button type="button" data-theme-toggle class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 bg-white/35 text-ink-700 transition hover:bg-white/70 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:bg-white/10" aria-pressed="false" aria-label="Tungi rejimga o‘tish">
+          <button type="button" data-theme-toggle class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 bg-white/35 text-ink-700 transition hover:bg-white/70 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:bg-white/10" aria-pressed="false" aria-label="{% tr 'Tungi rejimga o‘tish' %}">
             <i data-lucide="sun" class="h-[1.05rem] w-[1.05rem]" data-theme-icon></i>
             <i data-lucide="moon" class="hidden h-[1.05rem] w-[1.05rem]" data-theme-icon-dark></i>
           </button>
-          <div class="relative hidden sm:block" x-data="{ lang: false }">
-            <button type="button" @click="lang = !lang" class="flex h-10 items-center gap-1.5 rounded-full border border-ink-900/10 bg-white/35 px-3 text-[0.7rem] font-bold uppercase tracking-widest text-ink-700 transition hover:bg-white/70 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:bg-white/10" :aria-expanded="lang" aria-haspopup="true">
-              {{ LANGUAGE_CODE|upper }} <i data-lucide="chevron-down" class="h-3 w-3"></i>
-            </button>
-            <div x-show="lang" x-cloak x-transition.opacity.duration.200ms class="glass-strong absolute right-0 top-full mt-3 w-48 rounded-2xl p-2" @click.outside="lang = false">
-              <form action="{% url 'set_language' %}" method="post" class="grid gap-1">
-                {% csrf_token %}
-                <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                {% get_current_language as CURRENT_LANGUAGE %}
-                <button name="language" value="uz" class="rounded-xl px-3 py-2 text-left text-sm font-semibold {% if CURRENT_LANGUAGE == 'uz' %}bg-jade-700/10 text-jade-800 dark:text-jade-300{% else %}hover:bg-white/50 dark:hover:bg-white/5{% endif %}">O‘zbekcha</button>
-                <button name="language" value="ru" class="rounded-xl px-3 py-2 text-left text-sm font-semibold {% if CURRENT_LANGUAGE == 'ru' %}bg-jade-700/10 text-jade-800 dark:text-jade-300{% else %}hover:bg-white/50 dark:hover:bg-white/5{% endif %}">Русский</button>
-                <button name="language" value="en" class="rounded-xl px-3 py-2 text-left text-sm font-semibold {% if CURRENT_LANGUAGE == 'en' %}bg-jade-700/10 text-jade-800 dark:text-jade-300{% else %}hover:bg-white/50 dark:hover:bg-white/5{% endif %}">English</button>
-                <button name="language" value="de" class="rounded-xl px-3 py-2 text-left text-sm font-semibold {% if CURRENT_LANGUAGE == 'de' %}bg-jade-700/10 text-jade-800 dark:text-jade-300{% else %}hover:bg-white/50 dark:hover:bg-white/5{% endif %}">Deutsch</button>
-              </form>
-            </div>
-          </div>
           {% if user.is_authenticated %}
             {% if user.is_staff %}
             <a href="{% url 'dashboard:home' %}" class="hidden h-10 items-center gap-2 rounded-full bg-jade-700 px-4 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-white transition hover:bg-jade-600 sm:flex dark:bg-jade-500 dark:text-ink-950">
               <i data-lucide="layout-dashboard" class="h-4 w-4"></i> {% tr "Admin" %}
             </a>
             {% endif %}
-            <a href="{% url 'accounts:profile' %}" class="relative grid h-10 w-10 shrink-0 place-items-center overflow-visible rounded-full border border-sand-500/35 bg-white/50 text-jade-800 transition hover:border-sand-500/70 hover:bg-white/80 dark:border-white/15 dark:bg-white/5 dark:text-jade-200 dark:hover:bg-white/10" aria-label="Profil" title="{{ user.get_full_name|default:user.username }}">
+            <a href="{% url 'accounts:profile' %}" class="relative grid h-10 w-10 shrink-0 place-items-center overflow-visible rounded-full border border-sand-500/35 bg-white/50 text-jade-800 transition hover:border-sand-500/70 hover:bg-white/80 dark:border-white/15 dark:bg-white/5 dark:text-jade-200 dark:hover:bg-white/10" aria-label="{% tr 'Profil' %}" title="{{ user.get_full_name|default:user.username }}">
               {% if user_profile and user_profile.avatar %}
               <img src="{% url 'accounts:avatar' user.pk %}" alt="{{ user.get_full_name|default:user.username }}" class="h-full w-full rounded-full object-cover">
               {% else %}
@@ -150,7 +143,7 @@
             <i data-lucide="lock-keyhole" class="h-4 w-4"></i> {% tr "Kirish" %}
           </a>
           {% endif %}
-          <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 bg-white/35 text-ink-700 xl:hidden dark:border-white/10 dark:bg-white/5 dark:text-ink-200" @click="mobileOpen = true" aria-label="Menyuni ochish">
+          <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 bg-white/35 text-ink-700 xl:hidden dark:border-white/10 dark:bg-white/5 dark:text-ink-200" @click="mobileOpen = true" aria-label="{% tr 'Menyuni ochish' %}">
             <i data-lucide="menu" class="h-5 w-5"></i>
           </button>
         </div>
@@ -159,14 +152,14 @@
     <div class="h-px w-full bg-gradient-to-r from-transparent via-ink-900/10 to-transparent dark:via-white/10"></div>
   </header>
 
-  <div x-show="mobileOpen" x-cloak class="fixed inset-0 z-[80] xl:hidden" role="dialog" aria-modal="true" aria-label="Mobil navigatsiya">
+  <div x-show="mobileOpen" x-cloak class="fixed inset-0 z-[80] xl:hidden" role="dialog" aria-modal="true" aria-label="{% tr 'Mobil navigatsiya' %}">
     <div class="absolute inset-0 bg-ink-950/55 backdrop-blur-sm" @click="mobileOpen = false"></div>
     <div class="glass-strong absolute inset-y-0 right-0 flex w-[min(92vw,25rem)] flex-col overflow-y-auto p-6" x-transition:enter="transition transform duration-300" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition transform duration-200" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full">
       <div class="flex items-center justify-between">
         <span class="font-display text-2xl font-semibold">{% tr "Menyu" %}</span>
-        <button type="button" @click="mobileOpen = false" class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 dark:border-white/10" aria-label="Yopish"><i data-lucide="x" class="h-5 w-5"></i></button>
+        <button type="button" @click="mobileOpen = false" class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 dark:border-white/10" aria-label="{% tr 'Yopish' %}"><i data-lucide="x" class="h-5 w-5"></i></button>
       </div>
-      <nav class="mt-8 grid gap-1" aria-label="Mobil navigatsiya">
+      <nav class="mt-8 grid gap-1" aria-label="{% tr 'Mobil navigatsiya' %}">
         {% include "partials/mobile_nav_link.html" with url_name="school:index" label="Maktab haqida" icon="school" %}
         {% include "partials/mobile_nav_link.html" with url_name="history:index" label="Tarix" icon="landmark" %}
         {% include "partials/mobile_nav_link.html" with url_name="leadership:index" label="Rahbariyat" icon="users-round" %}
@@ -220,7 +213,7 @@
     </div>
   </div>
 
-  <div class="search-dialog" data-search-dialog aria-hidden="true" role="dialog" aria-modal="true" aria-label="Sayt bo‘ylab qidiruv">
+  <div class="search-dialog" data-search-dialog aria-hidden="true" role="dialog" aria-modal="true" aria-label="{% tr 'Sayt bo‘ylab qidiruv' %}">
     <div class="search-dialog__backdrop" data-search-close></div>
     <div class="search-dialog__panel">
       <div class="flex items-center justify-between gap-4">
@@ -228,7 +221,7 @@
           <p class="eyebrow">{% tr "Qidiruv" %}</p>
           <h2 class="mt-2 font-display text-3xl font-semibold">{% tr "Nima izlayapsiz?" %}</h2>
         </div>
-        <button type="button" data-search-close class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 dark:border-white/10" aria-label="Qidiruvni yopish"><i data-lucide="x" class="h-5 w-5"></i></button>
+        <button type="button" data-search-close class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 dark:border-white/10" aria-label="{% tr 'Qidiruvni yopish' %}"><i data-lucide="x" class="h-5 w-5"></i></button>
       </div>
       <form action="{% url 'search:results' %}" method="get" class="mt-6">
         <label class="sr-only" for="global-search">{% tr "Qidiruv so‘zi" %}</label>
@@ -268,8 +261,8 @@
           <a href="{% url 'core:home' %}" class="flex items-center gap-3">
             <span class="grid h-12 w-12 place-items-center rounded-2xl border border-sand-500/30 bg-sand-400/10 font-display text-2xl font-bold text-sand-300">4</span>
             <span>
-              <span class="block font-display text-2xl font-semibold text-white">Maktab <span class="text-sand-400">4</span></span>
-              <span class="block text-[0.6rem] font-bold uppercase tracking-[0.26em] text-ink-400">Buxoro · 1954</span>
+              <span class="block font-display text-2xl font-semibold text-white">{% tr "Maktab" %} <span class="text-sand-400">4</span></span>
+              <span class="block text-[0.6rem] font-bold uppercase tracking-[0.26em] text-ink-400">{% tr "Buxoro · 1954" %}</span>
             </span>
           </a>
           <p class="mt-6 max-w-sm text-sm leading-7 text-ink-300">{{ site.interface_slogan }}. Tarixni asraymiz, bugunni quramiz, kelajakka tayyormiz.</p>
@@ -280,9 +273,7 @@
             {% if site.youtube_url %}<a href="{{ site.youtube_url }}" rel="noopener noreferrer" target="_blank" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-ink-300 transition hover:border-sand-400/50 hover:text-sand-300" aria-label="YouTube"><i data-lucide="youtube" class="h-4 w-4"></i></a>{% endif %}
           </div>
           <div class="mt-8 flex items-center gap-2 text-xs text-ink-400">
-            <span class="inline-flex h-2 w-2 rounded-full bg-jade-400"></span>
-            Maktab tarixi va bugungi hayoti
-          </div>
+            <span class="inline-flex h-2 w-2 rounded-full bg-jade-400"></span>{% tr "Maktab tarixi va bugungi hayoti" %}</div>
         </div>
         <div>
           <h2 class="text-[0.68rem] font-bold uppercase tracking-[0.23em] text-sand-400">{% tr "Maktab" %}</h2>
@@ -326,8 +317,8 @@
     </div>
   </footer>
 
-  <div class="lightbox" data-lightbox aria-hidden="true" role="dialog" aria-modal="true" aria-label="Suratni kattalashtirish">
-    <button type="button" data-lightbox-close class="absolute right-5 top-5 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur" aria-label="Yopish"><i data-lucide="x" class="h-5 w-5"></i></button>
+  <div class="lightbox" data-lightbox aria-hidden="true" role="dialog" aria-modal="true" aria-label="{% tr 'Suratni kattalashtirish' %}">
+    <button type="button" data-lightbox-close class="absolute right-5 top-5 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur" aria-label="{% tr 'Yopish' %}"><i data-lucide="x" class="h-5 w-5"></i></button>
     <figure class="flex max-h-full flex-col items-center gap-4">
       <img data-lightbox-image src="" alt="">
       <figcaption data-lightbox-caption class="max-w-2xl text-center text-sm text-white/70"></figcaption>

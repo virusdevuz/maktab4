@@ -5,42 +5,42 @@
 {% block content %}
 <section class="page-hero">
   <div class="container-page">
-    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Qulaylik" %}</span></nav>
-    <p class="eyebrow mt-8">Har kim uchun</p>
-    <h1 class="display-xl mt-5 max-w-4xl">Sayt <em class="font-normal italic text-sand-700 dark:text-sand-400">hammaga</em> ochiq.</h1>
-    <p class="lead mt-6 max-w-2xl">Dizayn nafaqat chiroyli, balki o‘qiladigan va boshqariladigan bo‘lishi kerak. Quyida saytning qulaylik imkoniyatlari va hali yaxshilanishi kerak bo‘lgan joylar keltirilgan.</p>
+    <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Qulaylik" %}</span></nav>
+    <p class="eyebrow mt-8">{% tr "Har kim uchun" %}</p>
+    <h1 class="display-xl mt-5 max-w-4xl">{% tr "Sayt" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "hammaga" %}</em> {% tr "ochiq." %}</h1>
+    <p class="lead mt-6 max-w-2xl">{% tr "Dizayn nafaqat chiroyli, balki o‘qiladigan va boshqariladigan bo‘lishi kerak. Quyida saytning qulaylik imkoniyatlari va hali yaxshilanishi kerak bo‘lgan joylar keltirilgan." %}</p>
   </div>
 </section>
 
 <section class="section pt-4">
   <div class="container-page grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-    <div class="card p-6" data-reveal><i data-lucide="keyboard" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-lg font-bold">Klaviatura</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">Barcha havolalar, tugmalar va formalar Tab orqali boshqariladi. Fokus halqasi aniq ko‘rinadi. Escape ochilgan menyu va oynalarni yopadi.</p></div>
-    <div class="card p-6" data-reveal><i data-lucide="contrast" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-lg font-bold">Kontrast va mavzu</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">Yorug‘ va tungi rejim mavjud. Tanlov brauzerda saqlanadi. Matn va fon o‘rtasidagi kontrast o‘qish uchun yetarli darajada tanlangan.</p></div>
-    <div class="card p-6" data-reveal><i data-lucide="scan-text" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-lg font-bold">O‘qiladigan matn</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">Asosiy matn kengligi cheklangan, satr balandligi katta. Sarlavhalar uchun serif, jismoniy matn uchun sans-serif shrift ishlatiladi.</p></div>
-    <div class="card p-6" data-reveal><i data-lucide="image" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-lg font-bold">Suratlar</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">Har bir ommaviy suratda alt matn mavjud. Galereya lightbox oynasi klaviatura bilan yopiladi. Ruxsat etilmagan suratlar umuman ko‘rsatilmaydi.</p></div>
-    <div class="card p-6" data-reveal><i data-lucide="languages" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-lg font-bold">Tillar</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">Interfeys o‘zbek, rus, ingliz va nemis tillarida. Tarixiy matnlar asl tilda saqlanadi.</p></div>
-    <div class="card p-6" data-reveal><i data-lucide="sparkles" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-lg font-bold">Harakatni kamaytirish</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">Operatsion tizimda “reduce motion” yoqilgan bo‘lsa, animatsiyalar deyarli o‘chiriladi. Scroll va o‘tishlar darhol bajariladi.</p></div>
+    <div class="card p-6" data-reveal><i data-lucide="keyboard" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-lg font-bold">{% tr "Klaviatura" %}</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Barcha havolalar, tugmalar va formalar Tab orqali boshqariladi. Fokus halqasi aniq ko‘rinadi. Escape ochilgan menyu va oynalarni yopadi." %}</p></div>
+    <div class="card p-6" data-reveal><i data-lucide="contrast" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-lg font-bold">{% tr "Kontrast va mavzu" %}</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Yorug‘ va tungi rejim mavjud. Tanlov brauzerda saqlanadi. Matn va fon o‘rtasidagi kontrast o‘qish uchun yetarli darajada tanlangan." %}</p></div>
+    <div class="card p-6" data-reveal><i data-lucide="scan-text" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-lg font-bold">{% tr "O‘qiladigan matn" %}</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Asosiy matn kengligi cheklangan, satr balandligi katta. Sarlavhalar uchun serif, jismoniy matn uchun sans-serif shrift ishlatiladi." %}</p></div>
+    <div class="card p-6" data-reveal><i data-lucide="image" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-lg font-bold">{% tr "Suratlar" %}</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Har bir ommaviy suratda alt matn mavjud. Galereya lightbox oynasi klaviatura bilan yopiladi. Ruxsat etilmagan suratlar umuman ko‘rsatilmaydi." %}</p></div>
+    <div class="card p-6" data-reveal><i data-lucide="languages" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-lg font-bold">{% tr "Tillar" %}</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Interfeys o‘zbek, rus, ingliz va nemis tillarida. Tarixiy matnlar asl tilda saqlanadi." %}</p></div>
+    <div class="card p-6" data-reveal><i data-lucide="sparkles" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-lg font-bold">{% tr "Harakatni kamaytirish" %}</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Operatsion tizimda “reduce motion” yoqilgan bo‘lsa, animatsiyalar deyarli o‘chiriladi. Scroll va o‘tishlar darhol bajariladi." %}</p></div>
   </div>
   <div class="container-page mt-12">
     <div class="card p-8 sm:p-10">
       <div class="grid gap-8 lg:grid-cols-2">
         <div>
-          <p class="eyebrow">Texnik izoh</p>
-          <h2 class="display-sm mt-4">Nima qilingan?</h2>
+          <p class="eyebrow">{% tr "Texnik izoh" %}</p>
+          <h2 class="display-sm mt-4">{% tr "Nima qilingan?" %}</h2>
           <ul class="mt-4 space-y-3 text-sm leading-6 text-ink-600 dark:text-ink-300">
-            <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>Semantik HTML va “Asosiy tarkibga o‘tish” havolasi.</li>
-            <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>Formalarda ko‘rinadigan yorliqlar va xato matnlari.</li>
-            <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>Rangdan tashqari holat belgilari (matn, ikonka).</li>
-            <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>Mobil ekranlarda barmoq bilan bosish uchun katta maydonlar.</li>
+            <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>{% tr "Semantik HTML va “Asosiy tarkibga o‘tish” havolasi." %}</li>
+            <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>{% tr "Formalarda ko‘rinadigan yorliqlar va xato matnlari." %}</li>
+            <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>{% tr "Rangdan tashqari holat belgilari (matn, ikonka)." %}</li>
+            <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>{% tr "Mobil ekranlarda barmoq bilan bosish uchun katta maydonlar." %}</li>
           </ul>
         </div>
         <div>
-          <p class="eyebrow">Halol holat</p>
-          <h2 class="display-sm mt-4">Hali ochiq savollar</h2>
+          <p class="eyebrow">{% tr "Halol holat" %}</p>
+          <h2 class="display-sm mt-4">{% tr "Hali ochiq savollar" %}</h2>
           <ul class="mt-4 space-y-3 text-sm leading-6 text-ink-600 dark:text-ink-300">
-            <li class="flex gap-3"><i data-lucide="circle-dashed" class="mt-0.5 h-4 w-4 shrink-0 text-sand-600"></i>To‘liq WCAG 2.2 AA audit o‘tkazilmagan.</li>
-            <li class="flex gap-3"><i data-lucide="circle-dashed" class="mt-0.5 h-4 w-4 shrink-0 text-sand-600"></i>Ba’zi tarixiy suratlarning alt matni qisqa.</li>
-            <li class="flex gap-3"><i data-lucide="circle-dashed" class="mt-0.5 h-4 w-4 shrink-0 text-sand-600"></i>Rus/ingliz/nemis interfeys tarjimalari bosqichma-bosqich to‘ldirilmoqda.</li>
+            <li class="flex gap-3"><i data-lucide="circle-dashed" class="mt-0.5 h-4 w-4 shrink-0 text-sand-600"></i>{% tr "To‘liq WCAG 2.2 AA audit o‘tkazilmagan." %}</li>
+            <li class="flex gap-3"><i data-lucide="circle-dashed" class="mt-0.5 h-4 w-4 shrink-0 text-sand-600"></i>{% tr "Ba’zi tarixiy suratlarning alt matni qisqa." %}</li>
+            <li class="flex gap-3"><i data-lucide="circle-dashed" class="mt-0.5 h-4 w-4 shrink-0 text-sand-600"></i>{% tr "Rus/ingliz/nemis interfeys tarjimalari bosqichma-bosqich to‘ldirilmoqda." %}</li>
           </ul>
         </div>
       </div>

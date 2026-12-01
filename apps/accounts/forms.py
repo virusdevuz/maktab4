@@ -14,6 +14,8 @@ from django.db.models import Q
 from django.template import loader
 from django.utils import timezone
 
+from apps.core.templatetags.ui import translate_label
+
 from .emails import LOGO_CID, BrandedEmailMultiAlternatives, email_logo_attachment
 from .models import UserProfile
 
@@ -51,6 +53,13 @@ class SchoolAuthenticationForm(AuthenticationForm):
         "invalid_login": "Bunday akkaunt yo‘q yoki parol noto‘g‘ri.",
         "inactive": "Bu akkaunt faol emas.",
     }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["username"].widget.attrs["placeholder"] = translate_label(
+            "Email yoki nikname"
+        )
+        self.fields["password"].widget.attrs["placeholder"] = translate_label("parol")
 
     def clean(self):
         identifier = self.cleaned_data.get("username")
@@ -128,11 +137,17 @@ class RegistrationForm(UserCreationForm):
         self.order_fields(
             ["first_name", "last_name", "email", "username", "password1", "password2"]
         )
+        self.fields["first_name"].widget.attrs["placeholder"] = translate_label("Ism")
+        self.fields["last_name"].widget.attrs["placeholder"] = translate_label(
+            "Familiya"
+        )
+        self.fields["email"].widget.attrs["placeholder"] = translate_label("email")
+        self.fields["username"].widget.attrs["placeholder"] = translate_label("nikname")
         self.fields["password1"].widget.attrs.update(
             {
                 "class": "field",
                 "autocomplete": "new-password",
-                "placeholder": "parol",
+                "placeholder": translate_label("parol"),
                 "data-password-input": "",
                 "aria-describedby": "password-requirements",
             }
@@ -141,7 +156,7 @@ class RegistrationForm(UserCreationForm):
             {
                 "class": "field",
                 "autocomplete": "new-password",
-                "placeholder": "parolni tasdiqlang",
+                "placeholder": translate_label("parolni tasdiqlang"),
             }
         )
 
@@ -166,10 +181,13 @@ class SchoolPasswordResetForm(PasswordResetForm):
             attrs={
                 "class": "field",
                 "autocomplete": "email",
-                "placeholder": "Ro‘yxatdan o‘tgan email",
             }
         ),
     )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["email"].widget.attrs["placeholder"] = translate_label("Email")
 
     def send_mail(
         self,
@@ -277,6 +295,18 @@ class ProfileForm(forms.ModelForm):
             if isinstance(field.widget, forms.CheckboxInput):
                 continue
             field.widget.attrs.setdefault("class", "field")
+        self.fields["birth_year"].widget.attrs["placeholder"] = translate_label(
+            "Masalan, 1985"
+        )
+        self.fields["bio"].widget.attrs["placeholder"] = translate_label(
+            "O‘zingiz, faoliyatingiz yoki qiziqishlaringiz haqida."
+        )
+        self.fields["address"].widget.attrs["placeholder"] = translate_label(
+            "Shahar, tuman, ko‘cha"
+        )
+        self.fields["profession"].widget.attrs["placeholder"] = translate_label(
+            "Masalan, o‘qituvchi"
+        )
 
     def clean_email(self):
         email = self.cleaned_data["email"].strip().lower()

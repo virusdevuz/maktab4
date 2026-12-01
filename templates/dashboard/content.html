@@ -1,65 +1,65 @@
 {% extends "dashboard/base.html" %}
 
 {% block title %}{% tr "Kontent boshqaruvi" %}{% endblock %}
-{% block page_title %}Kontent boshqaruvi{% endblock %}
+{% block page_title %}{% tr "Kontent boshqaruvi" %}{% endblock %}
 
 {% block dashboard_content %}
 <div class="flex flex-wrap gap-2">
   {% for item in models %}
-  <a href="?model={{ item.key }}" class="chip {% if model_key == item.key %}chip-gold{% endif %}">{{ item.label }} <span class="ml-1 opacity-60">{{ item.total }}</span></a>
+  <a href="?model={{ item.key }}" class="chip {% if model_key == item.key %}chip-gold{% endif %}">{% tr item.label %} <span class="ml-1 opacity-60">{{ item.total }}</span></a>
   {% endfor %}
 </div>
 
 <div class="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-jade-600/15 bg-jade-50/50 p-3 dark:border-jade-400/15 dark:bg-jade-500/5">
-  <span class="mr-1 text-[0.6rem] font-bold uppercase tracking-[0.18em] text-jade-700 dark:text-jade-300">Tezkor qo‘shish</span>
+  <span class="mr-1 text-[0.6rem] font-bold uppercase tracking-[0.18em] text-jade-700 dark:text-jade-300">{% tr "Tezkor qo‘shish" %}</span>
   {% for item in crud_models %}
-  <a href="{% url 'dashboard:content_create' item.key %}" class="dash-action bg-white/60 dark:bg-white/5"><i data-lucide="plus" class="h-3 w-3"></i>{{ item.label }}</a>
+  <a href="{% url 'dashboard:content_create' item.key %}" class="dash-action bg-white/60 dark:bg-white/5"><i data-lucide="plus" class="h-3 w-3"></i>{% tr item.label %}</a>
   {% endfor %}
 </div>
 
 <form method="get" class="card mt-4 grid gap-3 p-4 md:grid-cols-[1fr_auto_auto_auto] md:items-end">
   <input type="hidden" name="model" value="{{ model_key }}">
-  <div><label class="field-label" for="content-q">Qidiruv</label><input id="content-q" type="search" name="q" value="{{ q }}" placeholder="Sarlavha yoki nom" class="field"></div>
-  <div><label class="field-label" for="content-status">Holat</label><select id="content-status" name="status" class="field min-w-[10rem]"><option value="">Barchasi</option>{% for value, label in statuses %}<option value="{{ value }}" {% if active_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
-  <div><label class="field-label" for="content-verification">Tekshiruv</label><select id="content-verification" name="tekshiruv" class="field min-w-[10rem]"><option value="">Barchasi</option>{% for value, label in verifications %}<option value="{{ value }}" {% if active_verification == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
-  <button type="submit" class="btn-jade"><i data-lucide="filter" class="h-4 w-4"></i> Filtrlash</button>
+  <div><label class="field-label" for="content-q">{% tr "Qidiruv" %}</label><input id="content-q" type="search" name="q" value="{{ q }}" placeholder="{% tr 'Sarlavha yoki nom' %}" class="field"></div>
+  <div><label class="field-label" for="content-status">{% tr "Holat" %}</label><select id="content-status" name="status" class="field min-w-[10rem]"><option value="">{% tr "Barchasi" %}</option>{% for value, label in statuses %}<option value="{{ value }}" {% if active_status == value %}selected{% endif %}>{% tr label %}</option>{% endfor %}</select></div>
+  <div><label class="field-label" for="content-verification">{% tr "Tekshiruv" %}</label><select id="content-verification" name="tekshiruv" class="field min-w-[10rem]"><option value="">{% tr "Barchasi" %}</option>{% for value, label in verifications %}<option value="{{ value }}" {% if active_verification == value %}selected{% endif %}>{% tr label %}</option>{% endfor %}</select></div>
+  <button type="submit" class="btn-jade"><i data-lucide="filter" class="h-4 w-4"></i>{% tr "Filtrlash" %}</button>
 </form>
 
 <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-  <p class="text-xs text-ink-500 dark:text-ink-400"><strong class="text-ink-800 dark:text-ink-200">{{ label }}</strong> · {{ total }} yozuv topildi{% if q %} · “{{ q }}”{% endif %}</p>
+  <p class="text-xs text-ink-500 dark:text-ink-400"><strong class="text-ink-800 dark:text-ink-200">{% tr label %}</strong> · {{ total }} {% tr "yozuv topildi" %}{% if q %} · “{{ q }}”{% endif %}</p>
   <div class="flex flex-wrap gap-2">
-    {% if can_crud %}<a href="{{ create_url }}" class="btn-gold !min-h-9 !px-3 !text-xs"><i data-lucide="plus" class="h-3.5 w-3.5"></i> Yangi qo‘shish</a>{% endif %}
-    <a href="{% url 'dashboard:review' %}" class="btn-glass !min-h-9 !px-3 !text-xs"><i data-lucide="clipboard-check" class="h-3.5 w-3.5"></i> Tekshiruv navbati</a>
+    {% if can_crud %}<a href="{{ create_url }}" class="btn-gold !min-h-9 !px-3 !text-xs"><i data-lucide="plus" class="h-3.5 w-3.5"></i>{% tr "Yangi qo‘shish" %}</a>{% endif %}
+    <a href="{% url 'dashboard:review' %}" class="btn-glass !min-h-9 !px-3 !text-xs"><i data-lucide="clipboard-check" class="h-3.5 w-3.5"></i>{% tr "Tekshiruv navbati" %}</a>
   </div>
 </div>
 
 <div class="card mt-3 overflow-hidden p-0">
   <div class="overflow-x-auto">
     <table class="dash-table">
-      <thead><tr><th>Yozuv</th><th>Holat</th><th>Tekshiruv</th><th>Ruxsat</th><th>E’lon</th><th class="text-right">Amallar</th></tr></thead>
+      <thead><tr><th>{% tr "Yozuv" %}</th><th>{% tr "Holat" %}</th><th>{% tr "Tekshiruv" %}</th><th>{% tr "Ruxsat" %}</th><th>{% tr "E’lon" %}</th><th class="text-right">{% tr "Amallar" %}</th></tr></thead>
       <tbody>
         {% for row in rows %}
         <tr>
           <td class="max-w-[18rem]"><a href="{{ row.edit_url }}" class="block truncate font-semibold hover:text-jade-700 dark:hover:text-jade-300" title="{{ row.title }}">{{ row.title }}</a><span class="text-[0.6rem] text-ink-400">{{ row.obj|stringformat:"s"|truncatechars:60 }}</span></td>
-          <td><span class="chip !px-2 !py-0.5 !text-[0.58rem] {% if row.status == 'published' %}chip-jade{% elif row.status == 'needs_verification' %}chip-gold{% endif %}">{{ row.status_display|default:row.status }}</span></td>
-          <td><span class="text-xs {% if row.verification == 'verified' %}text-jade-700 dark:text-jade-300{% elif row.verification == 'conflict' %}text-red-600 dark:text-red-300{% else %}text-ink-500 dark:text-ink-400{% endif %}">{{ row.verification_display|default:row.verification }}</span></td>
-          <td><span class="text-xs text-ink-500 dark:text-ink-400">{{ row.approval_display|default:row.approval }}</span></td>
+          <td><span class="chip !px-2 !py-0.5 !text-[0.58rem] {% if row.status == 'published' %}chip-jade{% elif row.status == 'needs_verification' %}chip-gold{% endif %}">{% tr row.status_display %}</span></td>
+          <td><span class="text-xs {% if row.verification == 'verified' %}text-jade-700 dark:text-jade-300{% elif row.verification == 'conflict' %}text-red-600 dark:text-red-300{% else %}text-ink-500 dark:text-ink-400{% endif %}">{% tr row.verification_display %}</span></td>
+          <td><span class="text-xs text-ink-500 dark:text-ink-400">{% tr row.approval_display %}</span></td>
           <td class="whitespace-nowrap text-[0.65rem] text-ink-400">{{ row.published_at|date:"d.m.Y H:i"|default:"—" }}</td>
           <td>
             <div class="flex flex-wrap justify-end gap-1">
               {% if row.can_workflow %}
-              {% if row.verification != 'verified' %}<form method="post" action="{% url 'dashboard:workflow_action' model_key row.obj.pk 'verify' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="dash-action" title="Tekshirish">Tekshir</button></form>{% endif %}
-              {% if row.verification == 'verified' and row.approval != 'approved' %}<form method="post" action="{% url 'dashboard:workflow_action' model_key row.obj.pk 'approve' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="dash-action" title="Nashrga ruxsat">Ruxsat</button></form>{% endif %}
-              {% if row.verification == 'verified' and row.approval == 'approved' and row.status != 'published' %}<form method="post" action="{% url 'dashboard:workflow_action' model_key row.obj.pk 'publish' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="dash-action dash-action--primary" title="E’lon qilish">E’lon</button></form>{% endif %}
-              {% if row.status != 'archived' %}<form method="post" action="{% url 'dashboard:workflow_action' model_key row.obj.pk 'archive' %}" data-confirm="Yozuvni arxivlashni tasdiqlaysizmi?">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="dash-action" title="Arxivlash">Arxiv</button></form>{% endif %}
+              {% if row.verification != 'verified' %}<form method="post" action="{% url 'dashboard:workflow_action' model_key row.obj.pk 'verify' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="dash-action" title="{% tr 'Tekshirish' %}">{% tr "Tekshir" %}</button></form>{% endif %}
+              {% if row.verification == 'verified' and row.approval != 'approved' %}<form method="post" action="{% url 'dashboard:workflow_action' model_key row.obj.pk 'approve' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="dash-action" title="{% tr 'Nashrga ruxsat' %}">{% tr "Ruxsat" %}</button></form>{% endif %}
+              {% if row.verification == 'verified' and row.approval == 'approved' and row.status != 'published' %}<form method="post" action="{% url 'dashboard:workflow_action' model_key row.obj.pk 'publish' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="dash-action dash-action--primary" title="{% tr 'E’lon qilish' %}">{% tr "E’lon" %}</button></form>{% endif %}
+              {% if row.status != 'archived' %}<form method="post" action="{% url 'dashboard:workflow_action' model_key row.obj.pk 'archive' %}" data-confirm="{% tr 'Yozuvni arxivlashni tasdiqlaysizmi?' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="dash-action" title="{% tr 'Arxivlash' %}">{% tr "Arxiv" %}</button></form>{% endif %}
               {% endif %}
-              <a href="{{ row.edit_url }}" class="dash-action" title="Tahrirlash"><i data-lucide="pencil" class="h-3 w-3"></i></a>
-              {% if row.delete_url %}<form method="post" action="{{ row.delete_url }}" data-confirm="「{{ row.title }}」 yozuvini butunlay o‘chirishni tasdiqlaysizmi?">{% csrf_token %}<button class="dash-action !px-2 !text-red-600 dark:!text-red-300" title="O‘chirish"><i data-lucide="trash-2" class="h-3 w-3"></i></button></form>{% endif %}
+              <a href="{{ row.edit_url }}" class="dash-action" title="{% tr 'Tahrirlash' %}"><i data-lucide="pencil" class="h-3 w-3"></i></a>
+              {% if row.delete_url %}<form method="post" action="{{ row.delete_url }}" data-confirm="「{{ row.title }}」 {% tr 'yozuvini butunlay o‘chirishni tasdiqlaysizmi?' %}">{% csrf_token %}<button class="dash-action !px-2 !text-red-600 dark:!text-red-300" title="{% tr 'O‘chirish' %}"><i data-lucide="trash-2" class="h-3 w-3"></i></button></form>{% endif %}
             </div>
           </td>
         </tr>
         {% empty %}
-        <tr><td colspan="6" class="!py-12 text-center"><i data-lucide="inbox" class="mx-auto h-8 w-8 text-ink-300"></i><p class="mt-3 text-sm font-semibold">Yozuvlar topilmadi</p><p class="mt-1 text-xs text-ink-400">Filtrni o‘zgartiring yoki importni ishga tushiring.</p></td></tr>
+        <tr><td colspan="6" class="!py-12 text-center"><i data-lucide="inbox" class="mx-auto h-8 w-8 text-ink-300"></i><p class="mt-3 text-sm font-semibold">{% tr "Yozuvlar topilmadi" %}</p><p class="mt-1 text-xs text-ink-400">{% tr "Filtrni o‘zgartiring yoki importni ishga tushiring." %}</p></td></tr>
         {% endfor %}
       </tbody>
     </table>
@@ -67,6 +67,5 @@
 </div>
 
 <div class="mt-4 card p-4 text-xs leading-6 text-ink-500 dark:text-ink-400">
-  <strong class="text-ink-800 dark:text-ink-200">Ish oqimi:</strong> avval fakt tekshiriladi, keyin nashrga ruxsat beriladi, shundan keyingina yozuv ommaga chiqadi. Har bir amal audit jurnaliga yoziladi.
-</div>
+  <strong class="text-ink-800 dark:text-ink-200">{% tr "Ish oqimi:" %}</strong> {% tr "avval fakt tekshiriladi, keyin nashrga ruxsat beriladi, shundan keyingina yozuv ommaga chiqadi. Har bir amal audit jurnaliga yoziladi." %}</div>
 {% endblock %}

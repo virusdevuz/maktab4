@@ -5,7 +5,7 @@
 {% block content %}
 <section class="page-hero pb-8">
   <div class="container-page">
-    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'history:index' %}">{% tr "Tarix" %}</a><span>/</span><span>{{ event.year|default:"Voqea" }}</span></nav>
+    <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'history:index' %}">{% tr "Tarix" %}</a><span>/</span><span>{{ event.year|default:"Voqea" }}</span></nav>
     <div class="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
       <div>
         <div class="flex flex-wrap items-center gap-2"><span class="chip chip-gold">{{ event.date_text|default:event.year|default:"Sana ko‘rsatilmagan" }}</span><span class="chip">{{ event.get_importance_display }}</span>{% if event.period %}<a href="{{ event.period.get_absolute_url }}" class="chip hover:border-sand-500/50">{{ event.period.title }}</a>{% endif %}</div>
@@ -20,7 +20,7 @@
           <div class="grid h-full place-items-center"><span class="font-display text-7xl text-sand-300/70">{{ event.year|default:"4" }}</span></div>
           {% endif %}
           <div class="absolute inset-0 bg-gradient-to-t from-ink-950/60 to-transparent"></div>
-          <p class="absolute inset-x-5 bottom-5 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-sand-300">Fotoarxiv</p>
+          <p class="absolute inset-x-5 bottom-5 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-sand-300">{% tr "Fotoarxiv" %}</p>
         </div>
       </div>
     </div>
@@ -31,7 +31,7 @@
   <div class="container-page grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
     <aside class="lg:sticky lg:top-28 lg:self-start">
       <div class="card p-6">
-        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">Voqea pasporti</p>
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "Voqea pasporti" %}</p>
         <dl class="mt-4 grid gap-4 text-sm">
           <div><dt class="text-xs text-ink-400">{% tr "Sana" %}</dt><dd class="mt-1 font-bold">{{ event.date_text|default:event.year|default:"Aniqlanmagan" }}</dd></div>
           {% if event.location %}<div><dt class="text-xs text-ink-400">{% tr "Joy" %}</dt><dd class="mt-1 font-bold">{{ event.location }}</dd></div>{% endif %}
@@ -48,21 +48,21 @@
 
       {% if event.related_leadership.all %}
       <div class="mt-10">
-        <p class="eyebrow">Bog‘liq shaxslar</p>
+        <p class="eyebrow">{% tr "Bog‘liq shaxslar" %}</p>
         <div class="mt-4 flex flex-wrap gap-2">{% for person in event.related_leadership.all %}<a href="{{ person.get_absolute_url }}" class="chip chip-gold hover:border-sand-500/60">{{ person.full_name }}</a>{% endfor %}</div>
       </div>
       {% endif %}
 
       {% if event.related_partnerships.all %}
       <div class="mt-8">
-        <p class="eyebrow">Bog‘liq hamkorlar</p>
+        <p class="eyebrow">{% tr "Bog‘liq hamkorlar" %}</p>
         <div class="mt-4 flex flex-wrap gap-2">{% for partner in event.related_partnerships.all %}<a href="{{ partner.get_absolute_url }}" class="chip hover:border-sand-500/60">{{ partner.name }}</a>{% endfor %}</div>
       </div>
       {% endif %}
 
       {% if related %}
       <div class="mt-14">
-        <div class="flex items-end justify-between gap-4"><h2 class="display-md">Yaqin yillar.</h2><a href="{% url 'history:timeline' %}" class="link-underline text-sm">Barchasi</a></div>
+        <div class="flex items-end justify-between gap-4"><h2 class="display-md">{% tr "Yaqin yillar." %}</h2><a href="{% url 'history:timeline' %}" class="link-underline text-sm">{% tr "Barchasi" %}</a></div>
         <div class="mt-6 grid gap-3 sm:grid-cols-2">
           {% for item in related %}
           <a href="{{ item.get_absolute_url }}" class="card card-hover p-5"><span class="font-display text-2xl font-semibold text-sand-700 dark:text-sand-400">{{ item.year|default:"—" }}</span><p class="mt-2 text-sm font-bold">{{ item.title }}</p><p class="mt-1 line-clamp-2 text-xs text-ink-500 dark:text-ink-400">{{ item.summary }}</p></a>

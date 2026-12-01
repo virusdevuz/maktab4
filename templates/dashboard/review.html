@@ -1,18 +1,18 @@
 {% extends "dashboard/base.html" %}
 
 {% block title %}{% tr "Tekshiruv navbati" %}{% endblock %}
-{% block page_title %}Tekshiruv navbati{% endblock %}
+{% block page_title %}{% tr "Tekshiruv navbati" %}{% endblock %}
 
 {% block dashboard_content %}
 <div class="grid gap-4 sm:grid-cols-3">
-  <div class="dash-kpi"><p class="dash-kpi__value">{{ total }}</p><p class="dash-kpi__label">Tekshiruv talab qiladi</p></div>
-  <div class="dash-kpi"><p class="dash-kpi__value">{{ open_conflicts|default:"—" }}</p><p class="dash-kpi__label">Ochiq ziddiyat</p></div>
-  <div class="dash-kpi"><p class="dash-kpi__value">{{ pending_images|default:"—" }}</p><p class="dash-kpi__label">Kutilayotgan surat</p></div>
+  <div class="dash-kpi"><p class="dash-kpi__value">{{ total }}</p><p class="dash-kpi__label">{% tr "Tekshiruv talab qiladi" %}</p></div>
+  <div class="dash-kpi"><p class="dash-kpi__value">{{ open_conflicts|default:"—" }}</p><p class="dash-kpi__label">{% tr "Ochiq ziddiyat" %}</p></div>
+  <div class="dash-kpi"><p class="dash-kpi__value">{{ pending_images|default:"—" }}</p><p class="dash-kpi__label">{% tr "Kutilayotgan surat" %}</p></div>
 </div>
 
 <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
-  <p class="text-sm text-ink-500 dark:text-ink-400">Quyidagi yozuvlar tekshirilmagan, ruxsat kutilmoqda yoki import holatida.</p>
-  <a href="{% url 'dashboard:content' %}" class="btn-glass !min-h-9 !px-3 !text-xs"><i data-lucide="layers" class="h-3.5 w-3.5"></i> Kontent</a>
+  <p class="text-sm text-ink-500 dark:text-ink-400">{% tr "Quyidagi yozuvlar tekshirilmagan, ruxsat kutilmoqda yoki import holatida." %}</p>
+  <a href="{% url 'dashboard:content' %}" class="btn-glass !min-h-9 !px-3 !text-xs"><i data-lucide="layers" class="h-3.5 w-3.5"></i>{% tr "Kontent" %}</a>
 </div>
 
 <div class="mt-4 grid gap-3">
@@ -20,19 +20,19 @@
   <article class="card p-5">
     <div class="flex flex-wrap items-start justify-between gap-4">
       <div class="min-w-0">
-        <div class="flex flex-wrap items-center gap-2"><span class="chip !px-2 !py-0.5 !text-[0.58rem]">{{ row.label }}</span><span class="text-[0.6rem] text-ink-400">{{ row.verification_display }} · {{ row.approval_display }}</span></div>
+        <div class="flex flex-wrap items-center gap-2"><span class="chip !px-2 !py-0.5 !text-[0.58rem]">{% tr row.label %}</span><span class="text-[0.6rem] text-ink-400">{% tr row.verification_display %} · {% tr row.approval_display %}</span></div>
         <h2 class="mt-2 text-sm font-bold text-ink-950 dark:text-white">{{ row.title }}</h2>
-        <p class="mt-1 text-[0.62rem] text-ink-400">Holat: {{ row.status_display }}</p>
+        <p class="mt-1 text-[0.62rem] text-ink-400">{% tr "Holat:" %} {% tr row.status_display %}</p>
       </div>
       <div class="flex flex-wrap gap-1.5">
-        {% if row.obj.verification_status != 'verified' %}<form method="post" action="{% url 'dashboard:workflow_action' row.key row.obj.pk 'verify' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="dash-action">Tekshirish</button></form>{% endif %}
-        {% if row.obj.verification_status == 'verified' and row.obj.approval_status != 'approved' %}<form method="post" action="{% url 'dashboard:workflow_action' row.key row.obj.pk 'approve' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="dash-action">Ruxsat</button></form>{% endif %}
-        <a href="{{ row.admin_url }}" class="dash-action"><i data-lucide="pencil" class="h-3 w-3"></i> Tahrir</a>
+        {% if row.obj.verification_status != 'verified' %}<form method="post" action="{% url 'dashboard:workflow_action' row.key row.obj.pk 'verify' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="dash-action">{% tr "Tekshirish" %}</button></form>{% endif %}
+        {% if row.obj.verification_status == 'verified' and row.obj.approval_status != 'approved' %}<form method="post" action="{% url 'dashboard:workflow_action' row.key row.obj.pk 'approve' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="dash-action">{% tr "Ruxsat" %}</button></form>{% endif %}
+        <a href="{{ row.admin_url }}" class="dash-action"><i data-lucide="pencil" class="h-3 w-3"></i>{% tr "Tahrir" %}</a>
       </div>
     </div>
   </article>
   {% empty %}
-  <div class="card p-12 text-center"><i data-lucide="check-check" class="mx-auto h-10 w-10 text-jade-600 dark:text-jade-300"></i><h2 class="display-sm mt-4">Navbat bo‘sh</h2><p class="mt-2 text-sm text-ink-500 dark:text-ink-400">Barcha yozuvlar tekshirilgan yoki arxivlangan.</p></div>
+  <div class="card p-12 text-center"><i data-lucide="check-check" class="mx-auto h-10 w-10 text-jade-600 dark:text-jade-300"></i><h2 class="display-sm mt-4">{% tr "Navbat bo‘sh" %}</h2><p class="mt-2 text-sm text-ink-500 dark:text-ink-400">{% tr "Barcha yozuvlar tekshirilgan yoki arxivlangan." %}</p></div>
   {% endfor %}
 </div>
 {% endblock %}

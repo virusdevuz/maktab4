@@ -5,7 +5,7 @@
 {% block content %}
 <section class="page-hero">
   <div class="container-page">
-    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'school:index' %}">{% tr "Maktab haqida" %}</a><span>/</span><span>{% tr "Ta’lim" %}</span></nav>
+    <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'school:index' %}">{% tr "Maktab haqida" %}</a><span>/</span><span>{% tr "Ta’lim" %}</span></nav>
     <div class="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
       <div>
         <p class="eyebrow">{% tr "Ta’lim modeli" %}</p>
@@ -102,8 +102,8 @@
     <div class="card relative overflow-hidden bg-ink-950 p-8 text-white sm:p-12">
       <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sand-500/15 blur-3xl"></div>
       <div class="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
-        <div><p class="eyebrow !text-sand-400">Davom etish</p><h2 class="display-md mt-4 text-white">Maktab tarixi va xalqaro yo‘l bilan tanishing.</h2></div>
-        <div class="flex flex-wrap gap-3"><a href="{% url 'history:timeline' %}" class="btn-gold">Vaqt chizig‘i <i data-lucide="arrow-right" class="h-4 w-4"></i></a><a href="{% url 'partnerships:index' %}" class="btn-glass !border-white/15 !bg-white/5 !text-white">Hamkorlik</a></div>
+        <div><p class="eyebrow !text-sand-400">{% tr "Davom etish" %}</p><h2 class="display-md mt-4 text-white">{% tr "Maktab tarixi va xalqaro yo‘l bilan tanishing." %}</h2></div>
+        <div class="flex flex-wrap gap-3"><a href="{% url 'history:timeline' %}" class="btn-gold">{% tr "Vaqt chizig‘i" %}<i data-lucide="arrow-right" class="h-4 w-4"></i></a><a href="{% url 'partnerships:index' %}" class="btn-glass !border-white/15 !bg-white/5 !text-white">{% tr "Hamkorlik" %}</a></div>
       </div>
     </div>
   </div>

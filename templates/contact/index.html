@@ -5,7 +5,7 @@
 {% block content %}
 <section class="page-hero pb-10">
   <div class="container-page">
-    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Bog‘lanish" %}</span></nav>
+    <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Bog‘lanish" %}</span></nav>
     <div class="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
       <div><p class="eyebrow">{% tr "Murojaat" %}</p><h1 class="display-xl mt-5 max-w-4xl">{% tr "Savolingizni" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "yuboring." %}</em></h1><p class="lead mt-6 max-w-2xl">{% tr "Maktab boshqaruviga savol, taklif yoki arxiv materiali bo‘yicha murojaat yuborishingiz mumkin. Shaxsiy ma’lumotlar maxfiy saqlanadi." %}</p></div>
       <div class="card p-6"><p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "Aloqa ma’lumotlari" %}</p><ul class="mt-4 space-y-4 text-sm text-ink-600 dark:text-ink-300"><li class="flex items-start gap-3"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-jade-700 dark:text-jade-300"></i><span>{% if site.address %}<a href="{{ site.maps_url|default:'https://maps.app.goo.gl/G1kdgYHMTkZwdRJZA' }}" target="_blank" rel="noopener noreferrer" class="transition hover:text-jade-700 dark:hover:text-jade-300">{{ site.address }}</a>{% else %}{% tr "Ko‘rsatilmagan" %}{% endif %}</span></li><li class="flex items-start gap-3"><i data-lucide="instagram" class="mt-0.5 h-4 w-4 shrink-0 text-jade-700 dark:text-jade-300"></i><span>{% if site.instagram_url %}<a href="{{ site.instagram_url }}" target="_blank" rel="noopener noreferrer" class="transition hover:text-jade-700 dark:hover:text-jade-300">{% tr "Instagram sahifasi" %}</a>{% else %}{% tr "Ko‘rsatilmagan" %}{% endif %}</span></li><li class="flex items-start gap-3"><i data-lucide="send" class="mt-0.5 h-4 w-4 shrink-0 text-jade-700 dark:text-jade-300"></i><span>{% if site.telegram_url %}<a href="{{ site.telegram_url }}" target="_blank" rel="noopener noreferrer" class="transition hover:text-jade-700 dark:hover:text-jade-300">{% tr "Telegram sahifasi" %}</a>{% else %}{% tr "Ko‘rsatilmagan" %}{% endif %}</span></li></ul><p class="mt-4 text-xs leading-5 text-ink-400">{% tr "Aloqa ma’lumotlari maktab tomonidan taqdim etilgan." %}</p></div>
@@ -32,7 +32,7 @@
         </div>
         <div><label class="field-label" for="{{ form.message.id_for_label }}">{% tr form.message.label %} <span class="text-red-500">*</span></label>{{ form.message }}{% for error in form.message.errors %}<p class="mt-1 text-xs text-red-600 dark:text-red-300">{{ error }}</p>{% endfor %}</div>
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p class="max-w-md text-xs leading-5 text-ink-400">Yuborish orqali siz <a href="{% url 'core:privacy' %}" class="link-underline">maxfiylik siyosati</a> bilan tanishganingizni tasdiqlaysiz.</p>
+          <p class="max-w-md text-xs leading-5 text-ink-400">{% tr "Yuborish orqali siz" %} <a href="{% url 'core:privacy' %}" class="link-underline">{% tr "maxfiylik siyosati" %}</a> {% tr "bilan tanishganingizni tasdiqlaysiz." %}</p>
           <button type="submit" class="btn-gold shrink-0">{% tr "Murojaat yuborish" %} <i data-lucide="send" class="h-4 w-4"></i></button>
         </div>
       </form>
@@ -50,9 +50,9 @@
     </div>
     {% endif %}
     <aside class="grid gap-4">
-      <div class="card p-6"><i data-lucide="clock-3" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-base font-bold">Javob muddati</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">Murojaatlar 3 ish kuni ichida ko‘rib chiqiladi. Surat yoki shaxsiy ma’lumotni olib tashlash so‘rovi ustuvor.</p></div>
-      <div class="card p-6"><i data-lucide="shield-check" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-base font-bold">Maxfiylik</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">Murojaatda bolalar haqidagi ortiqcha ma’lumotni yubormang. Forma IP manzilni saqlamaydi, faqat xavfsizlik uchun xesh.</p></div>
-      <div class="card p-6"><i data-lucide="archive" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-base font-bold">Arxiv materiali</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">Tarixiy surat yoki hujjatni taklif qilsangiz, qisqacha izoh qoldiring.</p></div>
+      <div class="card p-6"><i data-lucide="clock-3" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-base font-bold">{% tr "Javob muddati" %}</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Murojaatlar 3 ish kuni ichida ko‘rib chiqiladi. Surat yoki shaxsiy ma’lumotni olib tashlash so‘rovi ustuvor." %}</p></div>
+      <div class="card p-6"><i data-lucide="shield-check" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-base font-bold">{% tr "Maxfiylik" %}</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Murojaatda bolalar haqidagi ortiqcha ma’lumotni yubormang. Forma IP manzilni saqlamaydi, faqat xavfsizlik uchun xesh." %}</p></div>
+      <div class="card p-6"><i data-lucide="archive" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i><h2 class="mt-4 text-base font-bold">{% tr "Arxiv materiali" %}</h2><p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Tarixiy surat yoki hujjatni taklif qilsangiz, qisqacha izoh qoldiring." %}</p></div>
     </aside>
   </div>
 </section>

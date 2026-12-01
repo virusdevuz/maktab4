@@ -6,12 +6,12 @@
   <div class="pointer-events-none absolute inset-0 -z-10"><div class="absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sand-300/20 blur-3xl dark:bg-sand-500/10"></div></div>
   <div class="container-narrow text-center">
     <p class="font-display text-[clamp(7rem,22vw,16rem)] font-semibold leading-none text-ink-900/10 dark:text-white/10">404</p>
-    <p class="eyebrow justify-center">Sahifa topilmadi</p>
-    <h1 class="display-lg mt-5">Bu sahifa <em class="font-normal italic text-sand-700 dark:text-sand-400">arxivda yo‘q.</em></h1>
-    <p class="lead mx-auto mt-5 max-w-xl">Havola o‘zgargan, o‘chirilgan yoki hali nashr etilmagan bo‘lishi mumkin. Bosh sahifadan yoki qidiruv orqali davom eting.</p>
+    <p class="eyebrow justify-center">{% tr "Sahifa topilmadi" %}</p>
+    <h1 class="display-lg mt-5">{% tr "Bu sahifa" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "arxivda yo‘q." %}</em></h1>
+    <p class="lead mx-auto mt-5 max-w-xl">{% tr "Havola o‘zgargan, o‘chirilgan yoki hali nashr etilmagan bo‘lishi mumkin. Bosh sahifadan yoki qidiruv orqali davom eting." %}</p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a href="{% url 'core:home' %}" class="btn-gold"><i data-lucide="home" class="h-4 w-4"></i> Bosh sahifa</a>
-      <a href="{% url 'search:results' %}" class="btn-glass"><i data-lucide="search" class="h-4 w-4"></i> Qidiruv</a>
+      <a href="{% url 'core:home' %}" class="btn-gold"><i data-lucide="home" class="h-4 w-4"></i>{% tr "Bosh sahifa" %}</a>
+      <a href="{% url 'search:results' %}" class="btn-glass"><i data-lucide="search" class="h-4 w-4"></i>{% tr "Qidiruv" %}</a>
       <a href="{% url 'core:site_map' %}" class="btn-ghost">{% tr "Sayt xaritasi" %}</a>
     </div>
   </div>

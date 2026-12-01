@@ -14,7 +14,7 @@
     <div class="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
       <div class="relative z-10">
         <div class="flex flex-wrap items-center gap-3">
-          <span class="chip chip-gold">Buxoro · 1954</span>
+          <span class="chip chip-gold">{% tr "Buxoro · 1954" %}</span>
           <span class="chip">{% tr "Nemis tiliga ixtisoslashgan maktab" %}</span>
         </div>
         <h1 class="display-xl mt-8 max-w-[13ch] text-balance text-ink-950 dark:text-white">
@@ -54,7 +54,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-ink-950/5 to-transparent"></div>
           <div class="absolute left-5 top-5 right-5 flex items-center justify-between">
             <span class="rounded-full border border-white/20 bg-ink-950/35 px-3 py-1.5 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-white backdrop-blur-md">{% tr "Fotoarxiv" %}</span>
-            <a href="{% url 'gallery:index' %}" class="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-ink-950/35 text-white backdrop-blur-md transition hover:bg-ink-950/60" aria-label="Galereya">
+            <a href="{% url 'gallery:index' %}" class="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-ink-950/35 text-white backdrop-blur-md transition hover:bg-ink-950/60" aria-label="{% tr 'Galereya' %}">
               <i data-lucide="images" class="h-4 w-4"></i>
             </a>
           </div>
@@ -183,9 +183,9 @@
         <p class="lead mt-6 max-w-md">{% tr "Bonn va Axen bilan hamkorlik — bu faqat sayohat emas. Bu live language, yangi metodika, ekologiya loyihalari va umrbod do‘stlik." %}</p>
         <a href="{% url 'partnerships:index' %}" class="btn-jade mt-7">{% tr "Hamkorlik tarixi" %} <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
         <div class="mt-10 grid grid-cols-3 gap-3 text-center">
-          <div class="rounded-2xl border border-ink-900/10 p-3 dark:border-white/10"><p class="font-display text-2xl font-semibold">Bonn</p><p class="mt-1 text-[0.58rem] font-bold uppercase tracking-wider text-ink-400">2000—2003</p></div>
+          <div class="rounded-2xl border border-ink-900/10 p-3 dark:border-white/10"><p class="font-display text-2xl font-semibold">{% tr "Bonn" %}</p><p class="mt-1 text-[0.58rem] font-bold uppercase tracking-wider text-ink-400">2000—2003</p></div>
           <div class="rounded-2xl border border-ink-900/10 p-3 dark:border-white/10"><p class="font-display text-2xl font-semibold">PASCH</p><p class="mt-1 text-[0.58rem] font-bold uppercase tracking-wider text-ink-400">2018—</p></div>
-          <div class="rounded-2xl border border-ink-900/10 p-3 dark:border-white/10"><p class="font-display text-2xl font-semibold">Axen</p><p class="mt-1 text-[0.58rem] font-bold uppercase tracking-wider text-ink-400">2023—</p></div>
+          <div class="rounded-2xl border border-ink-900/10 p-3 dark:border-white/10"><p class="font-display text-2xl font-semibold">{% tr "Axen" %}</p><p class="mt-1 text-[0.58rem] font-bold uppercase tracking-wider text-ink-400">2023—</p></div>
         </div>
       </div>
       <div class="grid gap-3 sm:grid-cols-2">

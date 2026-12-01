@@ -5,7 +5,7 @@
 {% block content %}
 <section class="page-hero pb-8">
   <div class="container-page">
-    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'achievements:index' %}">{% tr "Yutuqlar" %}</a><span>/</span><span>{{ achievement.title|truncatechars:48 }}</span></nav>
+    <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'achievements:index' %}">{% tr "Yutuqlar" %}</a><span>/</span><span>{{ achievement.title|truncatechars:48 }}</span></nav>
     <div class="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
       <div>
         <div class="flex flex-wrap gap-2"><span class="chip chip-gold">{{ achievement.get_level_display }}</span>{% if achievement.category %}<span class="chip">{{ achievement.category.name }}</span>{% endif %}<span class="chip">{{ achievement.date_text|default:achievement.year|default:"Sana ko‘rsatilmagan" }}</span></div>
@@ -21,7 +21,7 @@
           <div class="grid h-full place-items-center"><i data-lucide="trophy" class="h-16 w-16 text-sand-300/70"></i></div>
           {% endif %}
           <div class="absolute inset-0 bg-gradient-to-t from-ink-950/60 to-transparent"></div>
-          <p class="absolute inset-x-5 bottom-5 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-sand-300">Natija</p>
+          <p class="absolute inset-x-5 bottom-5 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-sand-300">{% tr "Natija" %}</p>
         </div>
       </div>
     </div>
@@ -32,16 +32,16 @@
   <div class="container-page grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
     <aside class="lg:sticky lg:top-28 lg:self-start">
       <div class="card p-6">
-        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">Natija pasporti</p>
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "Natija pasporti" %}</p>
         <dl class="mt-4 grid gap-4 text-sm">
           <div><dt class="text-xs text-ink-400">{% tr "Daraja" %}</dt><dd class="mt-1 font-bold">{{ achievement.get_level_display }}</dd></div>
           {% if achievement.year %}<div><dt class="text-xs text-ink-400">{% tr "Yil" %}</dt><dd class="mt-1 font-bold">{{ achievement.year }}</dd></div>{% endif %}
           {% if achievement.award %}<div><dt class="text-xs text-ink-400">{% tr "Mukofot" %}</dt><dd class="mt-1 font-bold">{{ achievement.award }}</dd></div>{% endif %}
           <div><dt class="text-xs text-ink-400">{% tr "Ishtirokchi" %}</dt><dd class="mt-1 font-bold">{{ achievement.participant_display|default:"Anonim tavsif" }}</dd></div>
-          <div><dt class="text-xs text-ink-400">{% tr "Holat" %}</dt><dd class="mt-1"><span class="chip chip-jade">Tasdiqlangan</span></dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Holat" %}</dt><dd class="mt-1"><span class="chip chip-jade">{% tr "Tasdiqlangan" %}</span></dd></div>
         </dl>
         <div class="rule my-5"></div>
-        <a href="{% url 'achievements:index' %}" class="link-underline text-sm">Barcha yutuqlar <i data-lucide="arrow-left" class="h-4 w-4"></i></a>
+        <a href="{% url 'achievements:index' %}" class="link-underline text-sm">{% tr "Barcha yutuqlar" %}<i data-lucide="arrow-left" class="h-4 w-4"></i></a>
       </div>
     </aside>
     <article>
@@ -50,10 +50,10 @@
       </div>
       <div class="card mt-8 flex items-start gap-3 p-5">
         <i data-lucide="shield" class="mt-0.5 h-5 w-5 shrink-0 text-jade-700 dark:text-jade-300"></i>
-        <p class="text-sm leading-6 text-ink-500 dark:text-ink-400">O‘quvchining to‘liq ismi, sinfi va bahosi maxfiylik siyosatiga ko‘ra ommaviy ko‘rsatilmaydi. Natija maktab jamoasi nomidan e’lon qilinadi.</p>
+        <p class="text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "O‘quvchining to‘liq ismi, sinfi va bahosi maxfiylik siyosatiga ko‘ra ommaviy ko‘rsatilmaydi. Natija maktab jamoasi nomidan e’lon qilinadi." %}</p>
       </div>
       {% if related %}
-      <div class="mt-14"><div class="flex items-end justify-between gap-4"><h2 class="display-md">Shu turkumda.</h2><a href="{% url 'achievements:index' %}" class="link-underline text-sm">Barchasi</a></div><div class="mt-6 grid gap-3 sm:grid-cols-2">{% for item in related %}<a href="{{ item.get_absolute_url }}" class="card card-hover p-5"><span class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{{ item.get_level_display }}</span><p class="mt-2 text-sm font-bold">{{ item.title }}</p><p class="mt-1 line-clamp-2 text-xs text-ink-500 dark:text-ink-400">{{ item.result }}</p></a>{% endfor %}</div></div>
+      <div class="mt-14"><div class="flex items-end justify-between gap-4"><h2 class="display-md">{% tr "Shu turkumda." %}</h2><a href="{% url 'achievements:index' %}" class="link-underline text-sm">{% tr "Barchasi" %}</a></div><div class="mt-6 grid gap-3 sm:grid-cols-2">{% for item in related %}<a href="{{ item.get_absolute_url }}" class="card card-hover p-5"><span class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{{ item.get_level_display }}</span><p class="mt-2 text-sm font-bold">{{ item.title }}</p><p class="mt-1 line-clamp-2 text-xs text-ink-500 dark:text-ink-400">{{ item.result }}</p></a>{% endfor %}</div></div>
       {% endif %}
     </article>
   </div>

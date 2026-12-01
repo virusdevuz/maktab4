@@ -5,7 +5,7 @@
 {% block content %}
 <section class="page-hero pb-8">
   <div class="container-page">
-    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'partnerships:index' %}">{% tr "Xalqaro hamkorlik" %}</a><span>/</span><a href="{% url 'partnerships:projects' %}">Loyihalar</a><span>/</span><span>{{ project.title|truncatechars:40 }}</span></nav>
+    <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'partnerships:index' %}">{% tr "Xalqaro hamkorlik" %}</a><span>/</span><a href="{% url 'partnerships:projects' %}">{% tr "Loyihalar" %}</a><span>/</span><span>{{ project.title|truncatechars:40 }}</span></nav>
     <div class="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
       <div>
         <div class="flex flex-wrap gap-2"><span class="chip chip-gold">{{ project.period_text|default:project.start_year|default:"Loyiha" }}</span>{% if project.partner %}<a href="{{ project.partner.get_absolute_url }}" class="chip">{{ project.partner.name }}</a>{% endif %}</div>
@@ -20,7 +20,7 @@
           <div class="grid h-full place-items-center"><i data-lucide="sparkles" class="h-16 w-16 text-sand-300/70"></i></div>
           {% endif %}
           <div class="absolute inset-0 bg-gradient-to-t from-ink-950/60 to-transparent"></div>
-          <p class="absolute inset-x-5 bottom-5 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-sand-300">Xalqaro loyiha</p>
+          <p class="absolute inset-x-5 bottom-5 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-sand-300">{% tr "Xalqaro loyiha" %}</p>
         </div>
       </div>
     </div>
@@ -32,19 +32,19 @@
     <article>
       <div class="prose-school">
         {% if project.description %}{{ project.description|linebreaks }}{% else %}<p>{{ project.summary }}</p>{% endif %}
-        {% if project.outcomes %}<h2>Natijalar</h2>{{ project.outcomes|linebreaks }}{% endif %}
+        {% if project.outcomes %}<h2>{% tr "Natijalar" %}</h2>{{ project.outcomes|linebreaks }}{% endif %}
       </div>
     </article>
     <aside>
       <div class="card p-6 lg:sticky lg:top-28">
-        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">Loyiha pasporti</p>
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "Loyiha pasporti" %}</p>
         <dl class="mt-4 grid gap-4 text-sm">
           <div><dt class="text-xs text-ink-400">{% tr "Davr" %}</dt><dd class="mt-1 font-bold">{{ project.period_text|default:"Ko‘rsatilmagan" }}</dd></div>
           {% if project.partner %}<div><dt class="text-xs text-ink-400">{% tr "Hamkor" %}</dt><dd class="mt-1 font-bold"><a href="{{ project.partner.get_absolute_url }}" class="link-underline">{{ project.partner.name }}</a></dd></div>{% endif %}
-          <div><dt class="text-xs text-ink-400">{% tr "Holat" %}</dt><dd class="mt-1"><span class="chip chip-jade">Tasdiqlangan</span></dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Holat" %}</dt><dd class="mt-1"><span class="chip chip-jade">{% tr "Tasdiqlangan" %}</span></dd></div>
         </dl>
         <div class="rule my-5"></div>
-        <a href="{% url 'partnerships:projects' %}" class="link-underline text-sm">Barcha loyihalar <i data-lucide="arrow-left" class="h-4 w-4"></i></a>
+        <a href="{% url 'partnerships:projects' %}" class="link-underline text-sm">{% tr "Barcha loyihalar" %}<i data-lucide="arrow-left" class="h-4 w-4"></i></a>
       </div>
     </aside>
   </div>

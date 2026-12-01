@@ -1,0 +1,15 @@
+{% load i18n ui %}{% get_current_language as CURRENT_LANGUAGE %}
+<form action="{% url 'set_language' %}" method="post" class="language-switcher" data-language-switcher>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path|default:'/' }}">
+  <span class="language-switcher__icon" aria-hidden="true"><i data-lucide="languages" class="h-4 w-4"></i></span>
+  <label class="sr-only" for="language-switcher-select">{% tr "Tilni tanlang" %}</label>
+  <select id="language-switcher-select" name="language" class="language-switcher__select" onchange="this.form.submit()" aria-label="{% tr 'Tilni tanlang' %}">
+    <option value="uz"{% if CURRENT_LANGUAGE == 'uz' %} selected{% endif %}>O‘zbekcha</option>
+    <option value="ru"{% if CURRENT_LANGUAGE == 'ru' %} selected{% endif %}>Русский</option>
+    <option value="en"{% if CURRENT_LANGUAGE == 'en' %} selected{% endif %}>English</option>
+    <option value="de"{% if CURRENT_LANGUAGE == 'de' %} selected{% endif %}>Deutsch</option>
+  </select>
+  <i data-lucide="chevron-down" class="language-switcher__chevron h-3 w-3" aria-hidden="true"></i>
+  <noscript><button type="submit" class="language-switcher__submit">{% tr "O‘zgartirish" %}</button></noscript>
+</form>

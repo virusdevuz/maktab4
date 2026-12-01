@@ -1,0 +1,41 @@
+"""Accessibility labels used in navigation, galleries and pagination."""
+
+ARIA_LABELS_EXTRA = {
+    "uz": {},
+    "ru": {
+        "Sayt bo‘ylab qidiruv": "Поиск по сайту",
+        "Qidiruvni yopish": "Закрыть поиск",
+        "Suratni kattalashtirish": "Увеличить фотографию",
+        "Sahifalar": "Страницы",
+        "Yuklab olish mumkin": "Можно скачать",
+        "Xotira": "Память",
+        "Sarlavha yoki matn bo‘yicha izlash": "Поиск по заголовку или тексту",
+        "Sahifa mundarijasi": "Содержание страницы",
+        "Yillar bo‘yicha o‘tish": "Переход по годам",
+        "Yo‘l": "Путь",
+    },
+    "en": {
+        "Sayt bo‘ylab qidiruv": "Search the site",
+        "Qidiruvni yopish": "Close search",
+        "Suratni kattalashtirish": "Enlarge photo",
+        "Sahifalar": "Pages",
+        "Yuklab olish mumkin": "Downloadable",
+        "Xotira": "Memory",
+        "Sarlavha yoki matn bo‘yicha izlash": "Search by title or text",
+        "Sahifa mundarijasi": "Page contents",
+        "Yillar bo‘yicha o‘tish": "Jump by year",
+        "Yo‘l": "Breadcrumb",
+    },
+    "de": {
+        "Sayt bo‘ylab qidiruv": "Website durchsuchen",
+        "Qidiruvni yopish": "Suche schließen",
+        "Suratni kattalashtirish": "Foto vergrößern",
+        "Sahifalar": "Seiten",
+        "Yuklab olish mumkin": "Herunterladbar",
+        "Xotira": "Erinnerung",
+        "Sarlavha yoki matn bo‘yicha izlash": "Nach Titel oder Text suchen",
+        "Sahifa mundarijasi": "Seiteninhalt",
+        "Yillar bo‘yicha o‘tish": "Nach Jahren springen",
+        "Yo‘l": "Pfad",
+    },
+}

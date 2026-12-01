@@ -5,7 +5,7 @@
 {% block content %}
 <section class="page-hero pb-8">
   <div class="container-page">
-    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'partnerships:index' %}">{% tr "Xalqaro hamkorlik" %}</a><span>/</span><span>{{ partner.name }}</span></nav>
+    <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'partnerships:index' %}">{% tr "Xalqaro hamkorlik" %}</a><span>/</span><span>{{ partner.name }}</span></nav>
     <div class="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
       <div>
         <div class="flex flex-wrap gap-2"><span class="chip chip-gold">{{ partner.country|default:"Xalqaro" }}</span><span class="chip">{{ partner.get_kind_display }}</span><span class="chip">{{ partner.period_text }}</span></div>
@@ -33,25 +33,25 @@
     <article>
       <div class="prose-school">
         {% if partner.description %}{{ partner.description|linebreaks }}{% else %}<p>{{ partner.summary }}</p>{% endif %}
-        {% if partner.projects_summary %}<h2>Loyihalar</h2><p>{{ partner.projects_summary }}</p>{% endif %}
+        {% if partner.projects_summary %}<h2>{% tr "Loyihalar" %}</h2><p>{{ partner.projects_summary }}</p>{% endif %}
       </div>
       {% if projects %}
-      <div class="mt-12"><h2 class="display-md">Bog‘liq loyihalar.</h2><div class="mt-6 grid gap-3 sm:grid-cols-2">{% for project in projects %}<a href="{{ project.get_absolute_url }}" class="card card-hover p-5"><span class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{{ project.period_text|default:project.start_year }}</span><p class="mt-2 text-sm font-bold">{{ project.title }}</p><p class="mt-1 line-clamp-2 text-xs text-ink-500 dark:text-ink-400">{{ project.summary }}</p></a>{% endfor %}</div></div>
+      <div class="mt-12"><h2 class="display-md">{% tr "Bog‘liq loyihalar." %}</h2><div class="mt-6 grid gap-3 sm:grid-cols-2">{% for project in projects %}<a href="{{ project.get_absolute_url }}" class="card card-hover p-5"><span class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{{ project.period_text|default:project.start_year }}</span><p class="mt-2 text-sm font-bold">{{ project.title }}</p><p class="mt-1 line-clamp-2 text-xs text-ink-500 dark:text-ink-400">{{ project.summary }}</p></a>{% endfor %}</div></div>
       {% endif %}
     </article>
     <aside>
       <div class="card p-6 lg:sticky lg:top-28">
-        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">Hamkorlik pasporti</p>
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "Hamkorlik pasporti" %}</p>
         <dl class="mt-4 grid gap-4 text-sm">
           <div><dt class="text-xs text-ink-400">{% tr "Davlat" %}</dt><dd class="mt-1 font-bold">{{ partner.country|default:"Ko‘rsatilmagan" }}</dd></div>
           <div><dt class="text-xs text-ink-400">{% tr "Shahar" %}</dt><dd class="mt-1 font-bold">{{ partner.city|default:"Ko‘rsatilmagan" }}</dd></div>
           <div><dt class="text-xs text-ink-400">{% tr "Turi" %}</dt><dd class="mt-1 font-bold">{{ partner.get_kind_display }}</dd></div>
           <div><dt class="text-xs text-ink-400">{% tr "Davr" %}</dt><dd class="mt-1 font-bold">{{ partner.period_text }}</dd></div>
-          <div><dt class="text-xs text-ink-400">{% tr "Holat" %}</dt><dd class="mt-1"><span class="chip chip-jade">Tasdiqlangan</span></dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Holat" %}</dt><dd class="mt-1"><span class="chip chip-jade">{% tr "Tasdiqlangan" %}</span></dd></div>
         </dl>
         {% if partner.status_note %}<div class="rule my-5"></div><p class="text-xs leading-6 text-ink-500 dark:text-ink-400">{{ partner.status_note }}</p>{% endif %}
         <div class="rule my-5"></div>
-        <a href="{% url 'partnerships:index' %}" class="link-underline text-sm">Barcha hamkorlar <i data-lucide="arrow-left" class="h-4 w-4"></i></a>
+        <a href="{% url 'partnerships:index' %}" class="link-underline text-sm">{% tr "Barcha hamkorlar" %}<i data-lucide="arrow-left" class="h-4 w-4"></i></a>
       </div>
     </aside>
   </div>

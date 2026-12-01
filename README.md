@@ -99,9 +99,11 @@ Bitiruvchilar, ommaviy hujjatlar va manbalar auditi ommaviy menyudan olib
 tashlangan; ular faqat boshqaruv paneli va admin orqali yuritiladi. Bu
 ma'lumotlar o'chirilmagan, lekin sayt tashrif buyuruvchisiga ko'rsatilmaydi.
 
-Til almashtirilganda interfeys (menyu, sarlavhalar, tugmalar, breadcrumbs,
-bo'sh holatlar, asosiy ko'rsatkichlar) o'zbek, rus, ingliz va nemis tillarida
-ko'rsatiladi. Tarixiy matnlar va shaxs ismlari asl manba tilida saqlanadi.
+Til almashtirgichi har bir ommaviy sahifada menyu tepasida, boshqaruv panelida
+va Django admin sarlavhasida ko'rinadi. Tanlangan til interfeysning barcha
+qismlariga (menyu, sarlavhalar, tugmalar, breadcrumbs, bo'sh holatlar,
+admin panel) qo'llanadi. Tarixiy matnlar, shaxs ismlari va bazadagi tahririy
+kontent asl manba tilida saqlanadi.
 
 ## Foydalanuvchilar
 
@@ -125,9 +127,9 @@ ko'rsatiladi. Tarixiy matnlar va shaxs ismlari asl manba tilida saqlanadi.
 
 ## Testlar
 
-Joriy natija: **57 test OK**. Testlar nashr workflow'i, ustoz holati, seed
+Joriy natija: **60 test OK**. Testlar nashr workflow'i, ustoz holati, seed
 natijalari, manba havolalari, o'quvchi ismlarining ommaviy sahifalarda yo'qligi,
-qidiruv, til, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
+qidiruv, til almashtirgichi va dashboard tarjimasi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
 tiklash, brendlangan HTML email va inline logotip, parol kuchi indikatori, email havolasi, profil va avatar, admin belgisi,
 sitemap/robots/favicon, bazadagi media saqlash, bog'lanish formasi
 autentifikatsiyasi, maxfiy fayl yo'lidan chiqishning bloklanishi, ro'yxatdan

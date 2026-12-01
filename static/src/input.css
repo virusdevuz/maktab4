@@ -270,6 +270,24 @@
   .password-requirement.is-met .password-requirement__check {
     @apply border-jade-600 bg-jade-600 text-white dark:border-jade-400 dark:bg-jade-400 dark:text-ink-950;
   }
+  .language-switcher {
+    @apply relative inline-flex h-8 items-center gap-1.5 rounded-full border border-ink-900/10 bg-white/55 py-1 pl-2.5 pr-7 text-ink-700 transition hover:bg-white/80 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:bg-white/10;
+  }
+  .language-switcher__icon {
+    @apply text-jade-700 dark:text-jade-300;
+  }
+  .language-switcher__select {
+    @apply cursor-pointer appearance-none bg-transparent pr-1 text-[0.66rem] font-bold uppercase tracking-[0.12em] outline-none;
+  }
+  .language-switcher__select option {
+    @apply bg-white text-ink-900 dark:bg-ink-900 dark:text-ink-100;
+  }
+  .language-switcher__chevron {
+    @apply pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-400 dark:text-ink-500;
+  }
+  .language-switcher__submit {
+    @apply rounded-full bg-jade-700 px-2 py-1 text-[0.6rem] font-bold text-white;
+  }
   .nav-link {
     @apply relative rounded-full px-3 py-2 text-[0.83rem] font-semibold text-ink-700 transition hover:text-jade-800 dark:text-ink-200 dark:hover:text-jade-200;
   }

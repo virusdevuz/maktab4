@@ -5,19 +5,19 @@
 {% block content %}
 <section class="page-hero">
   <div class="container-page">
-    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Yangiliklar" %}</span></nav>
+    <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Yangiliklar" %}</span></nav>
     <div class="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
       <div><p class="eyebrow">{% tr "Maktab hayoti" %}</p><h1 class="display-xl mt-5 max-w-4xl">{% tr "Yangilik emas —" %}<br><em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "haqiqat." %}</em></h1><p class="lead mt-6 max-w-2xl">{% tr "Bu bo‘limda maktab hayotidagi yangiliklar va e’lonlar chop etiladi. Tasdiqlanmagan yangilik, sana yoki natija to‘qib chiqarilmaydi." %}</p></div>
-      <div class="card p-6"><p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">E’lon qilingan</p><p class="mt-3 font-display text-4xl font-semibold">{{ page_obj.paginator.count }}</p><p class="mt-2 text-xs leading-5 text-ink-500 dark:text-ink-400">Yangiliklar soni real vaqtda hisoblanadi.</p></div>
+      <div class="card p-6"><p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "E’lon qilingan" %}</p><p class="mt-3 font-display text-4xl font-semibold">{{ page_obj.paginator.count }}</p><p class="mt-2 text-xs leading-5 text-ink-500 dark:text-ink-400">{% tr "Yangiliklar soni real vaqtda hisoblanadi." %}</p></div>
     </div>
-    <form method="get" class="mt-8 flex max-w-xl gap-2"><label class="sr-only" for="news-search">Yangiliklar bo‘yicha qidiruv</label><input id="news-search" type="search" name="q" value="{{ q }}" placeholder="Sarlavha yoki matn bo‘yicha izlash" class="field"><button type="submit" class="btn-jade shrink-0"><i data-lucide="search" class="h-4 w-4"></i> Izlash</button></form>
+    <form method="get" class="mt-8 flex max-w-xl gap-2"><label class="sr-only" for="news-search">{% tr "Yangiliklar bo‘yicha qidiruv" %}</label><input id="news-search" type="search" name="q" value="{{ q }}" placeholder="{% tr 'Sarlavha yoki matn bo‘yicha izlash' %}" class="field"><button type="submit" class="btn-jade shrink-0"><i data-lucide="search" class="h-4 w-4"></i>{% tr "Izlash" %}</button></form>
   </div>
 </section>
 
 {% if featured %}
 <section class="section pt-2">
   <div class="container-page">
-    <p class="eyebrow">Muhim</p>
+    <p class="eyebrow">{% tr "Muhim" %}</p>
     <div class="mt-6 grid gap-4 lg:grid-cols-3">
       {% for article in featured %}
       <a href="{{ article.get_absolute_url }}" class="card card-hover group flex flex-col overflow-hidden p-0">
@@ -36,9 +36,9 @@
 <section class="section {% if featured %}border-t border-ink-900/10 pt-12 dark:border-white/10{% else %}pt-4{% endif %}">
   <div class="container-page">
     <div class="flex flex-wrap gap-2">
-      <a href="{% url 'news:index' %}" class="chip {% if not active_category %}chip-gold{% endif %}">Barchasi</a>
+      <a href="{% url 'news:index' %}" class="chip {% if not active_category %}chip-gold{% endif %}">{% tr "Barchasi" %}</a>
       {% for category in categories %}<a href="?kategoriya={{ category.slug }}" class="chip {% if active_category == category.slug %}chip-gold{% endif %}">{{ category.name }}</a>{% endfor %}
-      <a href="{% url 'news:archive' %}" class="chip">Arxiv</a>
+      <a href="{% url 'news:archive' %}" class="chip">{% tr "Arxiv" %}</a>
     </div>
     <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {% for article in articles %}
@@ -50,7 +50,7 @@
           <div class="flex flex-wrap items-center gap-2">{% if article.category %}<span class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{{ article.category.name }}</span>{% endif %}<span class="text-[0.62rem] text-ink-400">{{ article.published_at|date:"d.m.Y" }}</span></div>
           <h2 class="display-sm mt-3">{{ article.title }}</h2>
           <p class="mt-3 line-clamp-3 text-sm leading-6 text-ink-500 dark:text-ink-400">{{ article.excerpt }}</p>
-          <span class="mt-auto pt-5 inline-flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">O‘qish <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+          <span class="mt-auto pt-5 inline-flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{% tr "O‘qish" %}<i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
         </div>
       </a>
       {% empty %}

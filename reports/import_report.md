@@ -73,8 +73,10 @@ paragraf soni va hajmi, Excel maxfiyligi.
 
 Ommaviy menyudan **Bitiruvchilar**, **Ommaviy hujjatlar** va **Manbalar /
 Manba. Paragraf. Tekshiruv** sahifalari olib tashlandi. Ular endi 404
-qaytaradi; ma'lumotlar admin va boshqaruv panelida saqlanadi. Interfeys
-o'zbek, rus, ingliz va nemis tillarida; tarixiy matnlar asl manba tilida.
+qaytaradi; ma'lumotlar admin va boshqaruv panelida saqlanadi. Til
+almashtirgichi har bir ommaviy sahifada menyu tepasida, boshqaruv panelida va
+Django admin sarlavhasida ko'rinadi. Interfeys o'zbek, rus, ingliz va nemis
+tillarida; tarixiy matnlar va bazadagi tahririy kontent asl manba tilida.
 
 ## Baza va foydalanuvchilar
 
@@ -140,11 +142,11 @@ python manage.py check
 System check identified no issues (0 silenced).
 
 python manage.py test tests
-Ran 57 tests - OK
+Ran 60 tests - OK
 ```
 
 Testlar workflow, ustoz holati, seed natijalari, manba havolalari, maxfiylik,
-qidiruv, til, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
+qidiruv, til almashtirgichi va dashboard tarjimasi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
 avatar, admin belgisi, sitemap/robots/favicon, bazadagi media saqlash,
 parol tiklash, brendlangan HTML email va inline logotip, parol kuchi indikatori, bog'lanish formasi
 autentifikatsiyasi, fayl traversal, ro‘yxatdan o‘tish va email/nikname bilan

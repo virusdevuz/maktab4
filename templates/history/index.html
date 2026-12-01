@@ -5,10 +5,10 @@
 {% block content %}
 <section class="page-hero">
   <div class="container-page">
-    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Tarix" %}</span></nav>
+    <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Tarix" %}</span></nav>
     <div class="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
       <div>
-        <p class="eyebrow">1954 — bugun</p>
+        <p class="eyebrow">{% tr "1954 — bugun" %}</p>
         <h1 class="display-xl mt-5 max-w-4xl text-balance">{% tr "Yetmish yil." %}<br><em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "Bitta xotira." %}</em></h1>
         <p class="lead mt-6 max-w-2xl">{% tr "Maktab tarixi — binolar, darslar va avlodlar tarixi. Har bir davr maktab arxivi asosida ajratilgan." %}</p>
         <div class="mt-8 flex flex-wrap gap-3">

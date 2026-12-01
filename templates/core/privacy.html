@@ -5,20 +5,20 @@
 {% block content %}
 <section class="page-hero">
   <div class="container-page">
-    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Maxfiylik" %}</span></nav>
+    <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Maxfiylik" %}</span></nav>
     <div class="mt-8 grid gap-10 lg:grid-cols-[1fr_0.55fr] lg:items-end">
       <div>
-        <p class="eyebrow">Ochiq va mas’uliyatli</p>
-        <h1 class="display-xl mt-5 max-w-4xl">Maxfiylik<br><em class="font-normal italic text-sand-700 dark:text-sand-400">birinchi o‘rinda.</em></h1>
-        <p class="lead mt-6 max-w-2xl">Maktab arxivi qimmatli, lekin undan ham qimmatlisi — insonlar. Shu sabab sayt shaxsiy ma’lumotlarni, bolalar ismlari va natijalarini, ruxsatsiz suratlarni ommaga chiqarmaydi.</p>
+        <p class="eyebrow">{% tr "Ochiq va mas’uliyatli" %}</p>
+        <h1 class="display-xl mt-5 max-w-4xl">{% tr "Maxfiylik" %}<br><em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "birinchi o‘rinda." %}</em></h1>
+        <p class="lead mt-6 max-w-2xl">{% tr "Maktab arxivi qimmatli, lekin undan ham qimmatlisi — insonlar. Shu sabab sayt shaxsiy ma’lumotlarni, bolalar ismlari va natijalarini, ruxsatsiz suratlarni ommaga chiqarmaydi." %}</p>
       </div>
       <div class="card p-6">
-        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-jade-700 dark:text-jade-300">Qisqa qoida</p>
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-jade-700 dark:text-jade-300">{% tr "Qisqa qoida" %}</p>
         <ul class="mt-4 space-y-3 text-sm leading-6 text-ink-600 dark:text-ink-300">
-          <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>Institutsional tarix — ochiq.</li>
-          <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>Voyaga yetmagan o‘quvchi ismi — yopiq.</li>
-          <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>Baholar va attestatsiya — faqat admin.</li>
-          <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>Surat — ruxsat va kontekst bilan.</li>
+          <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>{% tr "Institutsional tarix — ochiq." %}</li>
+          <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>{% tr "Voyaga yetmagan o‘quvchi ismi — yopiq." %}</li>
+          <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>{% tr "Baholar va attestatsiya — faqat admin." %}</li>
+          <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>{% tr "Surat — ruxsat va kontekst bilan." %}</li>
         </ul>
       </div>
     </div>
@@ -29,50 +29,50 @@
   <div class="container-page grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
     <aside class="lg:sticky lg:top-28 lg:self-start">
       <div class="card p-6">
-        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">Mundarija</p>
-        <nav class="mt-4 grid gap-2 text-sm font-semibold" aria-label="Sahifa mundarijasi">
-          <a href="#tamoyillar" class="hover:text-jade-700 dark:hover:text-jade-300">1. Asosiy tamoyillar</a>
-          <a href="#shaxsiy" class="hover:text-jade-700 dark:hover:text-jade-300">2. Shaxsiy ma’lumotlar</a>
-          <a href="#suratlar" class="hover:text-jade-700 dark:hover:text-jade-300">3. Suratlar va ruxsat</a>
-          <a href="#aloqa" class="hover:text-jade-700 dark:hover:text-jade-300">4. Murojaat va huquqlar</a>
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "Mundarija" %}</p>
+        <nav class="mt-4 grid gap-2 text-sm font-semibold" aria-label="{% tr 'Sahifa mundarijasi' %}">
+          <a href="#tamoyillar" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "1. Asosiy tamoyillar" %}</a>
+          <a href="#shaxsiy" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "2. Shaxsiy ma’lumotlar" %}</a>
+          <a href="#suratlar" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "3. Suratlar va ruxsat" %}</a>
+          <a href="#aloqa" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "4. Murojaat va huquqlar" %}</a>
         </nav>
       </div>
     </aside>
     <div class="prose-school max-w-none">
       <section id="tamoyillar">
-        <h2 class="!mt-0">1. Asosiy tamoyillar</h2>
-        <p>Platforma maktab hayoti haqidagi ma’lumotni uch toifaga ajratadi:</p>
+        <h2 class="!mt-0">{% tr "1. Asosiy tamoyillar" %}</h2>
+        <p>{% tr "Platforma maktab hayoti haqidagi ma’lumotni uch toifaga ajratadi:" %}</p>
         <ul>
-          <li><strong>Ommaviy:</strong> maktab tarixi, binosi, ta’lim yo‘nalishlari, institutsional yutuqlar va xalqaro loyihalar.</li>
-          <li><strong>Ichki:</strong> tahririy qoralamalar va surat nomzodlari. Faqat vakolatli foydalanuvchilarga ko‘rinadi.</li>
-          <li><strong>Maxfiy:</strong> o‘quvchilarning shaxsiy ismlari, baholari, attestatsiya jadvallari, telefon raqamlari va ruxsatsiz fotosuratlar. Ommaviy shablonlarda chiqarilmaydi.</li>
+          <li><strong>{% tr "Ommaviy:" %}</strong> {% tr "maktab tarixi, binosi, ta’lim yo‘nalishlari, institutsional yutuqlar va xalqaro loyihalar." %}</li>
+          <li><strong>{% tr "Ichki:" %}</strong> {% tr "tahririy qoralamalar va surat nomzodlari. Faqat vakolatli foydalanuvchilarga ko‘rinadi." %}</li>
+          <li><strong>{% tr "Maxfiy:" %}</strong> {% tr "o‘quvchilarning shaxsiy ismlari, baholari, attestatsiya jadvallari, telefon raqamlari va ruxsatsiz fotosuratlar. Ommaviy shablonlarda chiqarilmaydi." %}</li>
         </ul>
-        <p>Tasdiqlanmagan ma’lumot to‘qib chiqarilmaydi. Aloqa manzili, telefon yoki email bo‘lmasa, saytda “Ko‘rsatilmagan” deb yoziladi.</p>
+        <p>{% tr "Tasdiqlanmagan ma’lumot to‘qib chiqarilmaydi. Aloqa manzili, telefon yoki email bo‘lmasa, saytda “Ko‘rsatilmagan” deb yoziladi." %}</p>
       </section>
       <section id="shaxsiy">
-        <h2>2. Shaxsiy ma’lumotlar</h2>
-        <p>Maktabning maxfiy Excel jadvali — “Navbatdagi Majburiy Attestatsiya” — faqat ichki audit uchun saqlanadi. Undagi o‘qituvchilar ro‘yxati, toifalar va natijalar ommaviy saytga chiqarilmaydi. Hozirgi ustozlar ro‘yxati ushbu jadvaldan xulosa qilinmaydi.</p>
-        <p>Tarixiy rahbarlar va faxriy ustozlar haqidagi ma’lumotlar xotira kitobida ochiq bayon etilgan. Bunday materiallar nashr etilganda ham shaxsiy aloqa ma’lumotlari va oilaviy tafsilotlar olib tashlanadi.</p>
-        <p>Voyaga yetmagan o‘quvchilarning to‘liq ismi, sinfi, bahosi yoki musobaqa natijasi shaxs bilan bog‘lanadigan tarzda e’lon qilinmaydi. Yutuqlar “10-sinf o‘quvchisi” kabi anonim tavsif bilan beriladi.</p>
-        <p>Ro‘yxatdan o‘tgan foydalanuvchilarning email, ismi, familiyasi va nikname’i faqat akkauntni yuritish uchun saqlanadi. Parol xeshlangan holda saqlanadi va hech qachon ommaviy ko‘rsatilmaydi. Akkauntni o‘chirish bo‘yicha murojaat <a href="{% url 'contact:index' %}">bog‘lanish sahifasi</a> orqali qabul qilinadi.</p>
+        <h2>{% tr "2. Shaxsiy ma’lumotlar" %}</h2>
+        <p>{% tr "Maktabning maxfiy Excel jadvali — “Navbatdagi Majburiy Attestatsiya” — faqat ichki audit uchun saqlanadi. Undagi o‘qituvchilar ro‘yxati, toifalar va natijalar ommaviy saytga chiqarilmaydi. Hozirgi ustozlar ro‘yxati ushbu jadvaldan xulosa qilinmaydi." %}</p>
+        <p>{% tr "Tarixiy rahbarlar va faxriy ustozlar haqidagi ma’lumotlar xotira kitobida ochiq bayon etilgan. Bunday materiallar nashr etilganda ham shaxsiy aloqa ma’lumotlari va oilaviy tafsilotlar olib tashlanadi." %}</p>
+        <p>{% tr "Voyaga yetmagan o‘quvchilarning to‘liq ismi, sinfi, bahosi yoki musobaqa natijasi shaxs bilan bog‘lanadigan tarzda e’lon qilinmaydi. Yutuqlar “10-sinf o‘quvchisi” kabi anonim tavsif bilan beriladi." %}</p>
+        <p>{% tr "Ro‘yxatdan o‘tgan foydalanuvchilarning email, ismi, familiyasi va nikname’i faqat akkauntni yuritish uchun saqlanadi. Parol xeshlangan holda saqlanadi va hech qachon ommaviy ko‘rsatilmaydi. Akkauntni o‘chirish bo‘yicha murojaat" %} <a href="{% url 'contact:index' %}">{% tr "bog‘lanish sahifasi" %}</a> {% tr "orqali qabul qilinadi." %}</p>
       </section>
       <section id="suratlar">
-        <h2>3. Suratlar va ruxsat</h2>
-        <p>Fotoarxiv 777 ta noyob tasvirni o‘z ichiga oladi. Har bir surat alohida ko‘rikdan o‘tadi. Ommaviy galereyaga faqat quyidagi shartlar bajarilganda chiqadi:</p>
+        <h2>{% tr "3. Suratlar va ruxsat" %}</h2>
+        <p>{% tr "Fotoarxiv 777 ta noyob tasvirni o‘z ichiga oladi. Har bir surat alohida ko‘rikdan o‘tadi. Ommaviy galereyaga faqat quyidagi shartlar bajarilganda chiqadi:" %}</p>
         <ul>
-          <li>surat maktab arxiviga tegishli yoki nashr uchun ruxsat olingan;</li>
-          <li>alt matn va kontekst (qayerda, qaysi voqea) aniqlangan;</li>
-          <li>shaxsni aniqlash xavfi bo‘lgan bolalar surati tanlanmagan;</li>
-          <li>admin panelda <em>approved</em> va <em>public</em> holati qo‘yilgan.</li>
+          <li>{% tr "surat maktab arxiviga tegishli yoki nashr uchun ruxsat olingan;" %}</li>
+          <li>{% tr "alt matn va kontekst (qayerda, qaysi voqea) aniqlangan;" %}</li>
+          <li>{% tr "shaxsni aniqlash xavfi bo‘lgan bolalar surati tanlanmagan;" %}</li>
+          <li>{% tr "admin panelda" %} <em>{% tr "approved" %}</em> {% tr "va" %} <em>{% tr "public" %}</em> {% tr "holati qo‘yilgan." %}</li>
         </ul>
-        <p>Agar suratdagi shaxs o‘z tasvirini olib tashlashni so‘rasa, murojaat qabul qilinadi va surat ommaviy ko‘rinishdan yashiriladi.</p>
+        <p>{% tr "Agar suratdagi shaxs o‘z tasvirini olib tashlashni so‘rasa, murojaat qabul qilinadi va surat ommaviy ko‘rinishdan yashiriladi." %}</p>
       </section>
       <section id="aloqa">
-        <h2>4. Murojaat va huquqlar</h2>
-        <p>Shaxsiy ma’lumotni ko‘rish, tuzatish yoki o‘chirish bo‘yicha murojaat qilish uchun <a href="{% url 'contact:index' %}">bog‘lanish sahifasidan</a> foydalaning. Murojaatlar maxfiy tarzda ko‘rib chiqiladi. Murojaatda mavzuni aniq yozing; bolalar haqidagi ortiqcha ma’lumotni yubormang.</p>
+        <h2>{% tr "4. Murojaat va huquqlar" %}</h2>
+        <p>{% tr "Shaxsiy ma’lumotni ko‘rish, tuzatish yoki o‘chirish bo‘yicha murojaat qilish uchun" %} <a href="{% url 'contact:index' %}">{% tr "bog‘lanish sahifasidan" %}</a> {% tr "foydalaning. Murojaatlar maxfiy tarzda ko‘rib chiqiladi. Murojaatda mavzuni aniq yozing; bolalar haqidagi ortiqcha ma’lumotni yubormang." %}</p>
         <div class="card mt-8 p-6">
-          <p class="text-sm font-bold text-ink-950 dark:text-white">Javob berish tartibi</p>
-          <p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">Murojaatlar 3 ish kuni ichida ko‘rib chiqiladi. Surat yoki matnni olib tashlash so‘rovi ustuvor tarzda hal qilinadi.</p>
+          <p class="text-sm font-bold text-ink-950 dark:text-white">{% tr "Javob berish tartibi" %}</p>
+          <p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Murojaatlar 3 ish kuni ichida ko‘rib chiqiladi. Surat yoki matnni olib tashlash so‘rovi ustuvor tarzda hal qilinadi." %}</p>
         </div>
       </section>
     </div>

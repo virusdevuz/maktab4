@@ -5,7 +5,7 @@
 {% block content %}
 <section class="page-hero">
   <div class="container-page">
-    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Ustozlar" %}</span></nav>
+    <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Ustozlar" %}</span></nav>
     <div class="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
       <div>
         <p class="eyebrow">{% tr "Xotira va minnatdorchilik" %}</p>
@@ -36,14 +36,14 @@
           <div class="grid h-full place-items-center"><span class="font-display text-5xl font-semibold text-jade-900/40 dark:text-sand-200/30">{{ teacher.full_name|initials }}</span></div>
           {% endif %}
           <span class="absolute left-4 top-4 chip !border-white/25 !bg-ink-950/45 !text-white">{% tr teacher.get_teacher_status_display %}</span>
-          {% if teacher.memorial %}<span class="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-ink-950/45 text-sand-300" title="Xotira"><i data-lucide="flower-2" class="h-4 w-4"></i></span>{% endif %}
+          {% if teacher.memorial %}<span class="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-ink-950/45 text-sand-300" title="{% tr 'Xotira' %}"><i data-lucide="flower-2" class="h-4 w-4"></i></span>{% endif %}
         </div>
         <div class="flex flex-1 flex-col p-6">
           <h3 class="display-sm">{{ teacher.full_name }}</h3>
           <p class="mt-2 text-sm font-semibold text-jade-700 dark:text-jade-300">{% if teacher.position %}{{ teacher.position }}{% elif teacher.subject %}{% tr teacher.subject.name %}{% else %}Ko‘rsatilmagan{% endif %}</p>
           {% if teacher.years_text %}<p class="mt-1 text-xs text-ink-400">{{ teacher.years_text }}</p>{% endif %}
           <p class="mt-3 line-clamp-3 text-sm leading-6 text-ink-500 dark:text-ink-400">{{ teacher.biography|default:teacher.contribution }}</p>
-          <span class="mt-auto pt-5 inline-flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">Xotira <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
+          <span class="mt-auto pt-5 inline-flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-jade-700 dark:text-jade-300">{% tr "Xotira" %}<i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></span>
         </div>
       </a>
       {% empty %}
@@ -57,7 +57,7 @@
   <div class="container-page">
     <div class="card flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
       <p class="max-w-3xl text-sm leading-6 text-ink-500 dark:text-ink-400"><strong class="text-ink-950 dark:text-white">{% tr "Maxfiylik:" %}</strong> {% tr "o‘qituvchilarning shaxsiy aloqa ma’lumotlari va maxfiy attestatsiya natijalari ommaviy sahifalarda ko‘rsatilmaydi." %}</p>
-      <a href="{% url 'core:privacy' %}" class="btn-glass shrink-0">Siyosat <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+      <a href="{% url 'core:privacy' %}" class="btn-glass shrink-0">{% tr "Siyosat" %}<i data-lucide="arrow-right" class="h-4 w-4"></i></a>
     </div>
   </div>
 </section>

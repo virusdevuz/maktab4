@@ -5,10 +5,10 @@
 {% block content %}
 <section class="page-hero pb-8">
   <div class="container-page">
-    <nav class="breadcrumbs" aria-label="Yo‘l"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Sayt xaritasi" %}</span></nav>
-    <p class="eyebrow mt-8">Navigatsiya</p>
-    <h1 class="display-xl mt-5">Sayt <em class="font-normal italic text-sand-700 dark:text-sand-400">xaritasi.</em></h1>
-    <p class="lead mt-5 max-w-2xl">Barcha ochiq bo‘limlar bir joyda.</p>
+    <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Sayt xaritasi" %}</span></nav>
+    <p class="eyebrow mt-8">{% tr "Navigatsiya" %}</p>
+    <h1 class="display-xl mt-5">{% tr "Sayt" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "xaritasi." %}</em></h1>
+    <p class="lead mt-5 max-w-2xl">{% tr "Barcha ochiq bo‘limlar bir joyda." %}</p>
   </div>
 </section>
 <section class="section pt-0">

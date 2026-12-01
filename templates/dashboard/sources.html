@@ -2,33 +2,33 @@
 {% load humanize %}
 
 {% block title %}{% tr "Manbalar auditi" %}{% endblock %}
-{% block page_title %}Manbalar auditi{% endblock %}
+{% block page_title %}{% tr "Manbalar auditi" %}{% endblock %}
 
 {% block dashboard_content %}
 <div class="grid gap-4 sm:grid-cols-3">
-  <div class="dash-kpi"><p class="dash-kpi__value">{{ documents|length }}</p><p class="dash-kpi__label">Manba hujjati</p></div>
-  <div class="dash-kpi"><p class="dash-kpi__value">{{ batches|length }}</p><p class="dash-kpi__label">Import to‘plami</p></div>
-  <div class="dash-kpi"><p class="dash-kpi__value">{{ open_conflicts }}</p><p class="dash-kpi__label">Ochiq ziddiyat</p></div>
+  <div class="dash-kpi"><p class="dash-kpi__value">{{ documents|length }}</p><p class="dash-kpi__label">{% tr "Manba hujjati" %}</p></div>
+  <div class="dash-kpi"><p class="dash-kpi__value">{{ batches|length }}</p><p class="dash-kpi__label">{% tr "Import to‘plami" %}</p></div>
+  <div class="dash-kpi"><p class="dash-kpi__value">{{ open_conflicts }}</p><p class="dash-kpi__label">{% tr "Ochiq ziddiyat" %}</p></div>
 </div>
 
 <section class="mt-6">
-  <div class="flex items-center justify-between gap-4"><div><h2 class="text-sm font-bold">Manba hujjatlari</h2><p class="mt-0.5 text-xs text-ink-400">Asl fayllar o‘zgartirilmagan. Maxfiy nusxalar media papkasidan tashqarida.</p></div><span class="chip">{{ documents|length }}</span></div>
+  <div class="flex items-center justify-between gap-4"><div><h2 class="text-sm font-bold">{% tr "Manba hujjatlari" %}</h2><p class="mt-0.5 text-xs text-ink-400">{% tr "Asl fayllar o‘zgartirilmagan. Maxfiy nusxalar media papkasidan tashqarida." %}</p></div><span class="chip">{{ documents|length }}</span></div>
   <div class="card mt-4 overflow-hidden p-0">
     <div class="overflow-x-auto">
       <table class="dash-table">
-        <thead><tr><th>Hujjat</th><th>Turi</th><th>Hajm</th><th>Paragraf</th><th>Havola</th><th>Maxfiylik</th></tr></thead>
+        <thead><tr><th>{% tr "Hujjat" %}</th><th>{% tr "Turi" %}</th><th>{% tr "Hajm" %}</th><th>{% tr "Paragraf" %}</th><th>{% tr "Havola" %}</th><th>{% tr "Maxfiylik" %}</th></tr></thead>
         <tbody>
           {% for doc in documents %}
           <tr>
             <td class="max-w-[20rem]"><p class="truncate font-semibold" title="{{ doc.title }}">{{ doc.title }}</p><p class="truncate text-[0.6rem] text-ink-400">{{ doc.original_filename }}</p></td>
-            <td><span class="chip !px-2 !py-0.5 !text-[0.58rem]">{{ doc.get_kind_display }}</span></td>
+            <td><span class="chip !px-2 !py-0.5 !text-[0.58rem]">{% tr doc.get_kind_display %}</span></td>
             <td class="whitespace-nowrap text-xs">{{ doc.size_bytes|filesizeformat }}</td>
             <td class="font-mono text-xs">{{ doc.paragraph_count|intcomma }}</td>
             <td class="font-mono text-xs">{{ doc.reference_count }}</td>
-            <td><span class="text-xs {% if doc.confidentiality == 'confidential' %}text-red-600 dark:text-red-300{% elif doc.confidentiality == 'public' %}text-jade-700 dark:text-jade-300{% else %}text-ink-500 dark:text-ink-400{% endif %}">{{ doc.get_confidentiality_display }}</span></td>
+            <td><span class="text-xs {% if doc.confidentiality == 'confidential' %}text-red-600 dark:text-red-300{% elif doc.confidentiality == 'public' %}text-jade-700 dark:text-jade-300{% else %}text-ink-500 dark:text-ink-400{% endif %}">{% tr doc.get_confidentiality_display %}</span></td>
           </tr>
           {% empty %}
-          <tr><td colspan="6" class="!py-10 text-center text-xs text-ink-400">Manba hujjatlari hali ro‘yxatga olinmagan.</td></tr>
+          <tr><td colspan="6" class="!py-10 text-center text-xs text-ink-400">{% tr "Manba hujjatlari hali ro‘yxatga olinmagan." %}</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -38,36 +38,36 @@
 
 <section class="mt-8 grid gap-6 xl:grid-cols-2">
   <div class="card overflow-hidden p-0">
-    <div class="border-b border-ink-900/10 px-5 py-4 dark:border-white/10"><h2 class="text-sm font-bold">Import tarixi</h2><p class="mt-0.5 text-xs text-ink-400">Buyruq, vaqt va natija statistikasi.</p></div>
+    <div class="border-b border-ink-900/10 px-5 py-4 dark:border-white/10"><h2 class="text-sm font-bold">{% tr "Import tarixi" %}</h2><p class="mt-0.5 text-xs text-ink-400">{% tr "Buyruq, vaqt va natija statistikasi." %}</p></div>
     <div class="divide-y divide-ink-900/5 dark:divide-white/5">
       {% for batch in batches %}
       <div class="px-5 py-3">
-        <div class="flex items-center justify-between gap-3"><p class="font-mono text-xs font-semibold">{{ batch.command }}</p>{% if batch.dry_run %}<span class="chip !px-2 !py-0.5 !text-[0.55rem]">Sinov</span>{% endif %}</div>
+        <div class="flex items-center justify-between gap-3"><p class="font-mono text-xs font-semibold">{{ batch.command }}</p>{% if batch.dry_run %}<span class="chip !px-2 !py-0.5 !text-[0.55rem]">{% tr "Sinov" %}</span>{% endif %}</div>
         <p class="mt-1 text-[0.6rem] text-ink-400">{{ batch.started_at|date:"d.m.Y H:i" }}{% if batch.finished_at %} — {{ batch.finished_at|date:"H:i" }}{% endif %}</p>
         {% if batch.stats %}<p class="mt-1 text-[0.62rem] text-ink-500 dark:text-ink-400">{{ batch.stats }}</p>{% endif %}
       </div>
       {% empty %}
-      <p class="px-5 py-8 text-xs text-ink-400">Import hali ishga tushirilmagan.</p>
+      <p class="px-5 py-8 text-xs text-ink-400">{% tr "Import hali ishga tushirilmagan." %}</p>
       {% endfor %}
     </div>
   </div>
 
   <div class="card overflow-hidden p-0">
-    <div class="border-b border-ink-900/10 px-5 py-4 dark:border-white/10"><h2 class="text-sm font-bold">Ma’lumot ziddiyatlari</h2><p class="mt-0.5 text-xs text-ink-400">Manba variantlari orasidagi farqlar. Yashirilmaydi.</p></div>
+    <div class="border-b border-ink-900/10 px-5 py-4 dark:border-white/10"><h2 class="text-sm font-bold">{% tr "Ma’lumot ziddiyatlari" %}</h2><p class="mt-0.5 text-xs text-ink-400">{% tr "Manba variantlari orasidagi farqlar. Yashirilmaydi." %}</p></div>
     <div class="divide-y divide-ink-900/5 dark:divide-white/5">
       {% for conflict in conflicts %}
       <div class="px-5 py-3">
-        <div class="flex items-center justify-between gap-3"><p class="text-xs font-semibold">{{ conflict.field_name }}</p><span class="chip !px-2 !py-0.5 !text-[0.55rem]">{{ conflict.get_status_display }}</span></div>
+        <div class="flex items-center justify-between gap-3"><p class="text-xs font-semibold">{{ conflict.field_name }}</p><span class="chip !px-2 !py-0.5 !text-[0.55rem]">{% tr conflict.get_status_display %}</span></div>
         <p class="mt-1 text-[0.62rem] text-ink-500 dark:text-ink-400">{{ conflict.entity_title|default:conflict.entity_slug }}</p>
-        <div class="mt-2 grid gap-1 text-[0.62rem] leading-5"><p><span class="font-bold text-ink-700 dark:text-ink-200">A:</span> {{ conflict.value_a|truncatechars:140 }}</p><p><span class="font-bold text-ink-700 dark:text-ink-200">B:</span> {{ conflict.value_b|truncatechars:140 }}</p></div>
-        {% if conflict.resolution %}<p class="mt-1 text-[0.6rem] text-jade-700 dark:text-jade-300">Qaror: {{ conflict.resolution|truncatechars:120 }}</p>{% endif %}
+        <div class="mt-2 grid gap-1 text-[0.62rem] leading-5"><p><span class="font-bold text-ink-700 dark:text-ink-200">{% tr "A:" %}</span> {{ conflict.value_a|truncatechars:140 }}</p><p><span class="font-bold text-ink-700 dark:text-ink-200">{% tr "B:" %}</span> {{ conflict.value_b|truncatechars:140 }}</p></div>
+        {% if conflict.resolution %}<p class="mt-1 text-[0.6rem] text-jade-700 dark:text-jade-300">{% tr "Qaror:" %} {{ conflict.resolution|truncatechars:120 }}</p>{% endif %}
       </div>
       {% empty %}
-      <p class="px-5 py-8 text-xs text-ink-400">Ziddiyatlar qayd etilmagan.</p>
+      <p class="px-5 py-8 text-xs text-ink-400">{% tr "Ziddiyatlar qayd etilmagan." %}</p>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<div class="card mt-6 p-4 text-xs leading-6 text-ink-500 dark:text-ink-400"><strong class="text-ink-800 dark:text-ink-200">Ochiq siyosat:</strong> manba fayllari sayt orqali tarqatilmaydi; faqat tasdiqlangan faktlar va ularning paragraf havolalari ommaviy sahifalarda ko‘rsatiladi.</div>
+<div class="card mt-6 p-4 text-xs leading-6 text-ink-500 dark:text-ink-400"><strong class="text-ink-800 dark:text-ink-200">{% tr "Ochiq siyosat:" %}</strong> {% tr "manba fayllari sayt orqali tarqatilmaydi; faqat tasdiqlangan faktlar va ularning paragraf havolalari ommaviy sahifalarda ko‘rsatiladi." %}</div>
 {% endblock %}

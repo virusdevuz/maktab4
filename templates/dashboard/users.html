@@ -1,66 +1,69 @@
 {% extends "dashboard/base.html" %}
 
 {% block title %}{% tr "Foydalanuvchilar" %}{% endblock %}
-{% block page_title %}Foydalanuvchilar{% endblock %}
+{% block page_title %}{% tr "Foydalanuvchilar" %}{% endblock %}
 
 {% block dashboard_content %}
 <div class="grid gap-4 sm:grid-cols-3">
-  <div class="dash-kpi"><p class="dash-kpi__value">{{ total }}</p><p class="dash-kpi__label">Jami foydalanuvchi</p></div>
-  <div class="dash-kpi"><p class="dash-kpi__value">{{ admin_count }}</p><p class="dash-kpi__label">Administratorlar</p></div>
-  <div class="dash-kpi"><p class="dash-kpi__value">{{ member_count }}</p><p class="dash-kpi__label">Foydalanuvchilar</p></div>
+  <div class="dash-kpi"><p class="dash-kpi__value">{{ total }}</p><p class="dash-kpi__label">{% tr "Jami foydalanuvchi" %}</p></div>
+  <div class="dash-kpi"><p class="dash-kpi__value">{{ admin_count }}</p><p class="dash-kpi__label">{% tr "Administratorlar" %}</p></div>
+  <div class="dash-kpi"><p class="dash-kpi__value">{{ member_count }}</p><p class="dash-kpi__label">{% tr "Foydalanuvchilar" %}</p></div>
 </div>
 
 <form method="get" class="card mt-4 grid gap-3 p-4 md:grid-cols-[1fr_auto_auto] md:items-end">
-  <div><label class="field-label" for="user-q">Qidiruv</label><input id="user-q" type="search" name="q" value="{{ q }}" placeholder="Email, nikname, ism yoki familiya" class="field"></div>
-  <div><label class="field-label" for="user-role">Huquq</label><select id="user-role" name="role" class="field min-w-[11rem]"><option value="">Barchasi</option><option value="admin" {% if active_role == 'admin' %}selected{% endif %}>Administrator</option><option value="user" {% if active_role == 'user' %}selected{% endif %}>Foydalanuvchi</option></select></div>
-  <button type="submit" class="btn-jade"><i data-lucide="filter" class="h-4 w-4"></i> Filtrlash</button>
+  <div><label class="field-label" for="user-q">{% tr "Qidiruv" %}</label><input id="user-q" type="search" name="q" value="{{ q }}" placeholder="{% tr 'Email, nikname, ism yoki familiya' %}" class="field"></div>
+  <div><label class="field-label" for="user-role">{% tr "Huquq" %}</label><select id="user-role" name="role" class="field min-w-[11rem]"><option value="">{% tr "Barchasi" %}</option><option value="admin" {% if active_role == 'admin' %}selected{% endif %}>{% tr "Administrator" %}</option><option value="user" {% if active_role == 'user' %}selected{% endif %}>{% tr "Foydalanuvchi" %}</option></select></div>
+  <button type="submit" class="btn-jade"><i data-lucide="filter" class="h-4 w-4"></i>{% tr "Filtrlash" %}</button>
 </form>
 
 <div class="card mt-4 overflow-hidden p-0">
   <div class="overflow-x-auto">
     <table class="dash-table">
-      <thead><tr><th>Foydalanuvchi</th><th>Email</th><th>Nikname</th><th>Ro‘yxatdan o‘tgan</th><th>Huquq</th><th>Parol</th><th class="text-right">Amal</th></tr></thead>
+      <thead><tr><th>{% tr "Foydalanuvchi" %}</th><th>{% tr "Email" %}</th><th>{% tr "Nikname" %}</th><th>{% tr "Ro‘yxatdan o‘tgan" %}</th><th>{% tr "Huquq" %}</th><th>{% tr "Parol" %}</th><th class="text-right">{% tr "Amal" %}</th></tr></thead>
       <tbody>
         {% for row in rows %}
         <tr>
           <td>
             <div class="flex items-center gap-3">
               <span class="avatar-initials h-9 w-9 text-xs">{{ row.obj.get_full_name|default:row.obj.username|initials }}</span>
-              <div class="min-w-0"><p class="truncate text-xs font-bold">{{ row.obj.get_full_name|default:row.obj.username }}</p><p class="text-[0.6rem] text-ink-400">{% if row.obj.is_superuser %}Superuser{% elif row.obj.is_staff %}Administrator{% else %}Foydalanuvchi{% endif %}</p></div>
+              <div class="min-w-0"><p class="truncate text-xs font-bold">{{ row.obj.get_full_name|default:row.obj.username }}</p><p class="text-[0.6rem] text-ink-400">{% if row.obj.is_superuser %}{% tr "Superuser" %}{% elif row.obj.is_staff %}{% tr "Administrator" %}{% else %}{% tr "Foydalanuvchi" %}{% endif %}</p></div>
             </div>
           </td>
           <td class="text-xs text-ink-500 dark:text-ink-400">{{ row.obj.email|default:"—" }}</td>
           <td class="text-xs font-semibold">{{ row.obj.username }}</td>
           <td class="whitespace-nowrap text-[0.65rem] text-ink-400">{{ row.obj.date_joined|date:"d.m.Y H:i" }}</td>
-          <td>{% if row.obj.is_staff %}<span class="chip chip-jade !px-2 !py-0.5 !text-[0.58rem]">Administrator</span>{% else %}<span class="chip !px-2 !py-0.5 !text-[0.58rem]">Foydalanuvchi</span>{% endif %}</td>
+          <td>{% if row.obj.is_staff %}<span class="chip chip-jade !px-2 !py-0.5 !text-[0.58rem]">{% tr "Administrator" %}</span>{% else %}<span class="chip !px-2 !py-0.5 !text-[0.58rem]">{% tr "Foydalanuvchi" %}</span>{% endif %}</td>
           <td>
             {% if row.obj == request.user %}
-            <span class="text-[0.62rem] text-ink-400">O‘zingiz</span>
+            <span class="text-[0.62rem] text-ink-400">{% tr "O‘zingiz" %}</span>
             {% elif row.obj.is_superuser and not request.user.is_superuser %}
-            <span class="text-[0.62rem] text-ink-400">Superuser</span>
+            <span class="text-[0.62rem] text-ink-400">{% tr "Superuser" %}</span>
             {% else %}
-            <form method="post" action="{% url 'dashboard:user_password_reset' row.obj.pk %}" data-confirm="{{ row.obj.get_full_name|default:row.obj.username }} uchun yangi vaqtinchalik parol yaratilsinmi?">
+            <form method="post" action="{% url 'dashboard:user_password_reset' row.obj.pk %}" data-confirm="{{ row.obj.get_full_name|default:row.obj.username }} {% tr 'uchun yangi vaqtinchalik parol yaratilsinmi?' %}">
               {% csrf_token %}
-              <button type="submit" class="dash-action"><i data-lucide="key-round" class="h-3 w-3"></i> Yangi parol</button>
+              <button type="submit" class="dash-action"><i data-lucide="key-round" class="h-3 w-3"></i>{% tr "Yangi parol" %}</button>
             </form>
             {% endif %}
           </td>
           <td>
             {% if row.obj == request.user %}
-            <span class="block text-right text-[0.62rem] text-ink-400">O‘z huquqingiz</span>
+            <span class="block text-right text-[0.62rem] text-ink-400">{% tr "O‘z huquqingiz" %}</span>
             {% elif row.obj.is_superuser %}
-            <span class="block text-right text-[0.62rem] text-ink-400">Superuser</span>
+            <span class="block text-right text-[0.62rem] text-ink-400">{% tr "Superuser" %}</span>
             {% else %}
             <form method="post" action="{% url 'dashboard:user_role' row.obj.pk %}" class="flex justify-end gap-1.5">
               {% csrf_token %}
-              {{ row.form.role }}
-              <button type="submit" class="dash-action dash-action--primary">Saqlash</button>
+              <select name="role" class="field !min-h-8 !w-auto !py-1 !text-xs">
+                <option value="user" {% if row.form.role.value == 'user' %}selected{% endif %}>{% tr "Foydalanuvchi" %}</option>
+                <option value="admin" {% if row.form.role.value == 'admin' %}selected{% endif %}>{% tr "Administrator" %}</option>
+              </select>
+              <button type="submit" class="dash-action dash-action--primary">{% tr "Saqlash" %}</button>
             </form>
             {% endif %}
           </td>
         </tr>
         {% empty %}
-        <tr><td colspan="7" class="!py-12 text-center"><i data-lucide="users" class="mx-auto h-8 w-8 text-ink-300"></i><p class="mt-3 text-sm font-semibold">Foydalanuvchilar topilmadi</p><p class="mt-1 text-xs text-ink-400">Qidiruv yoki filtrni o‘zgartiring.</p></td></tr>
+        <tr><td colspan="7" class="!py-12 text-center"><i data-lucide="users" class="mx-auto h-8 w-8 text-ink-300"></i><p class="mt-3 text-sm font-semibold">{% tr "Foydalanuvchilar topilmadi" %}</p><p class="mt-1 text-xs text-ink-400">{% tr "Qidiruv yoki filtrni o‘zgartiring." %}</p></td></tr>
         {% endfor %}
       </tbody>
     </table>
@@ -68,10 +71,8 @@
 </div>
 
 <div class="card mt-4 p-4 text-xs leading-6 text-ink-500 dark:text-ink-400">
-  <strong class="text-ink-800 dark:text-ink-200">Huquqlar:</strong> saytda ro‘yxatdan o‘tgan har bir foydalanuvchi avtomatik <strong>Foydalanuvchi</strong> bo‘ladi. Bu yerda <strong>Administrator</strong> tanlansa, foydalanuvchi admin panelga kira oladi va kontentni tahrirlay oladi. O‘z huquqingizni o‘zingiz o‘zgartira olmaysiz.
-</div>
+  <strong class="text-ink-800 dark:text-ink-200">{% tr "Huquqlar:" %}</strong> {% tr "saytda ro‘yxatdan o‘tgan har bir foydalanuvchi avtomatik" %} <strong>{% tr "Foydalanuvchi" %}</strong> {% tr "bo‘ladi. Bu yerda" %} <strong>{% tr "Administrator" %}</strong> {% tr "tanlansa, foydalanuvchi admin panelga kira oladi va kontentni tahrirlay oladi. O‘z huquqingizni o‘zingiz o‘zgartira olmaysiz." %}</div>
 
 <div class="card mt-4 p-4 text-xs leading-6 text-ink-500 dark:text-ink-400">
-  <strong class="text-ink-800 dark:text-ink-200">Parollar:</strong> Django parollarni bir tomonlama xesh bilan saqlaydi, shuning uchun admin eski parolni ko‘ra olmaydi. <strong>Yangi parol</strong> tugmasi foydalanuvchi uchun vaqtinchalik parol yaratadi va uni bir marta ko‘rsatadi — uni foydalanuvchiga yuboring, u kirgach parolni o‘zgartirsin.
-</div>
+  <strong class="text-ink-800 dark:text-ink-200">{% tr "Parollar:" %}</strong> {% tr "Django parollarni bir tomonlama xesh bilan saqlaydi, shuning uchun admin eski parolni ko‘ra olmaydi." %} <strong>{% tr "Yangi parol" %}</strong> {% tr "tugmasi foydalanuvchi uchun vaqtinchalik parol yaratadi va uni bir marta ko‘rsatadi — uni foydalanuvchiga yuboring, u kirgach parolni o‘zgartirsin." %}</div>
 {% endblock %}

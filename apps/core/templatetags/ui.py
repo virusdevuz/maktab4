@@ -7,6 +7,17 @@ single, reviewable source of truth. Historical content is never auto-translated.
 from django import template
 from django.utils.translation import get_language
 
+from .translations_aria import ARIA_LABELS_EXTRA
+from .translations_auth import AUTH_LABELS_EXTRA
+from .translations_dashboard import DASHBOARD_LABELS_EXTRA
+from .translations_empty import EMPTY_LABELS_EXTRA
+from .translations_extra import PAGE_LABELS_EXTRA
+from .translations_forms import FORM_LABELS_EXTRA
+from .translations_fragments import FRAGMENT_LABELS_EXTRA
+from .translations_policy import POLICY_LABELS_EXTRA
+from .translations_public import PUBLIC_LABELS_EXTRA
+from .translations_public_long import PUBLIC_LONG_LABELS_EXTRA
+
 register = template.Library()
 
 LABELS = {
@@ -1501,6 +1512,28 @@ PAGE_LABELS = {
 }
 
 
+for _lang, _extra_labels in PAGE_LABELS_EXTRA.items():
+    PAGE_LABELS.setdefault(_lang, {}).update(_extra_labels)
+for _lang, _public_labels in PUBLIC_LABELS_EXTRA.items():
+    PAGE_LABELS.setdefault(_lang, {}).update(_public_labels)
+for _lang, _dashboard_labels in DASHBOARD_LABELS_EXTRA.items():
+    PAGE_LABELS.setdefault(_lang, {}).update(_dashboard_labels)
+for _lang, _auth_labels in AUTH_LABELS_EXTRA.items():
+    PAGE_LABELS.setdefault(_lang, {}).update(_auth_labels)
+for _lang, _fragment_labels in FRAGMENT_LABELS_EXTRA.items():
+    PAGE_LABELS.setdefault(_lang, {}).update(_fragment_labels)
+for _lang, _long_labels in PUBLIC_LONG_LABELS_EXTRA.items():
+    PAGE_LABELS.setdefault(_lang, {}).update(_long_labels)
+for _lang, _policy_labels in POLICY_LABELS_EXTRA.items():
+    PAGE_LABELS.setdefault(_lang, {}).update(_policy_labels)
+for _lang, _empty_labels in EMPTY_LABELS_EXTRA.items():
+    PAGE_LABELS.setdefault(_lang, {}).update(_empty_labels)
+for _lang, _aria_labels in ARIA_LABELS_EXTRA.items():
+    PAGE_LABELS.setdefault(_lang, {}).update(_aria_labels)
+for _lang, _form_labels in FORM_LABELS_EXTRA.items():
+    PAGE_LABELS.setdefault(_lang, {}).update(_form_labels)
+
+
 def _normalize_label(value):
     return (
         str(value)
@@ -1521,15 +1554,23 @@ _NORMALIZED_LABELS = {
 }
 
 
-@register.simple_tag(takes_context=True)
-def tr(context, text):
+def translate_label(text):
+    if text is None:
+        return ""
     lang = get_language() or "uz"
+    if lang == "uz":
+        return text
     key = _normalize_label(text)
     return (
         _NORMALIZED_PAGE_LABELS.get(lang, {}).get(key)
         or _NORMALIZED_LABELS.get(lang, {}).get(key)
         or text
     )
+
+
+@register.simple_tag(takes_context=True)
+def tr(context, text):
+    return translate_label(text)
 
 
 @register.filter
