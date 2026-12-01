@@ -74,9 +74,10 @@ paragraf soni va hajmi, Excel maxfiyligi.
 Ommaviy menyudan **Bitiruvchilar**, **Ommaviy hujjatlar** va **Manbalar /
 Manba. Paragraf. Tekshiruv** sahifalari olib tashlandi. Ular endi 404
 qaytaradi; ma'lumotlar admin va boshqaruv panelida saqlanadi. Til
-almashtirgichi har bir ommaviy sahifada menyu tepasida, boshqaruv panelida va
-Django admin sarlavhasida ko'rinadi. Interfeys o'zbek, rus, ingliz va nemis
-tillarida; tarixiy matnlar va bazadagi tahririy kontent asl manba tilida.
+almashtirgichi har bir ommaviy sahifa va boshqaruv paneli menyusining o'ng
+tomonida, oq/qora mavzu tugmasi yonida turadi; Django admin sarlavhasida ham
+alohida joy bor. Interfeys o'zbek, rus, ingliz va nemis tillarida; tarixiy
+matnlar va bazadagi tahririy kontent asl manba tilida.
 
 ## Baza va foydalanuvchilar
 

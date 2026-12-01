@@ -79,10 +79,10 @@
           <div><p class="text-[0.58rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "Boshqaruv paneli" %}</p><h1 class="mt-0.5 font-display text-2xl font-semibold leading-none">{% block page_title %}{% tr meta_title|default:"Umumiy" %}{% endblock %}</h1></div>
         </div>
         <div class="flex items-center gap-2">
-          {% include "partials/language_switcher.html" %}
           <a href="{% url 'core:home' %}" class="hidden items-center gap-2 rounded-full border border-ink-900/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] text-ink-600 transition hover:bg-white/60 sm:flex dark:border-white/10 dark:text-ink-300 dark:hover:bg-white/10"><i data-lucide="external-link" class="h-3.5 w-3.5"></i>{% tr "Sayt" %}</a>
+          <a href="{% url 'dashboard:review' %}" class="hidden h-10 w-10 place-items-center rounded-full border border-ink-900/10 bg-white/40 text-ink-600 sm:grid dark:border-white/10 dark:bg-white/5 dark:text-ink-300" aria-label="{% tr 'Tekshiruv navbati' %}"><i data-lucide="bell" class="h-4 w-4"></i></a>
+          {% include "partials/language_switcher.html" %}
           <button type="button" data-theme-toggle class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 bg-white/40 text-ink-600 dark:border-white/10 dark:bg-white/5 dark:text-ink-300" aria-label="{% tr 'Mavzuni almashtirish' %}"><i data-lucide="sun" class="h-4 w-4" data-theme-icon></i><i data-lucide="moon" class="hidden h-4 w-4" data-theme-icon-dark></i></button>
-          <a href="{% url 'dashboard:review' %}" class="grid h-10 w-10 place-items-center rounded-full border border-ink-900/10 bg-white/40 text-ink-600 dark:border-white/10 dark:bg-white/5 dark:text-ink-300" aria-label="{% tr 'Tekshiruv navbati' %}"><i data-lucide="bell" class="h-4 w-4"></i></a>
         </div>
       </header>
 

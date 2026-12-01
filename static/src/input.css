@@ -271,7 +271,7 @@
     @apply border-jade-600 bg-jade-600 text-white dark:border-jade-400 dark:bg-jade-400 dark:text-ink-950;
   }
   .language-switcher {
-    @apply relative inline-flex h-8 items-center gap-1.5 rounded-full border border-ink-900/10 bg-white/55 py-1 pl-2.5 pr-7 text-ink-700 transition hover:bg-white/80 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:bg-white/10;
+    @apply relative inline-flex h-10 items-center gap-1.5 rounded-full border border-ink-900/10 bg-white/55 pl-3 pr-7 text-ink-700 transition hover:bg-white/80 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:bg-white/10;
   }
   .language-switcher__icon {
     @apply text-jade-700 dark:text-jade-300;

@@ -2,7 +2,7 @@
 <form action="{% url 'set_language' %}" method="post" class="language-switcher" data-language-switcher>
   {% csrf_token %}
   <input type="hidden" name="next" value="{{ request.get_full_path|default:'/' }}">
-  <span class="language-switcher__icon" aria-hidden="true"><i data-lucide="languages" class="h-4 w-4"></i></span>
+  <span class="language-switcher__icon hidden sm:inline" aria-hidden="true"><i data-lucide="languages" class="h-4 w-4"></i></span>
   <label class="sr-only" for="language-switcher-select">{% tr "Tilni tanlang" %}</label>
   <select id="language-switcher-select" name="language" class="language-switcher__select" onchange="this.form.submit()" aria-label="{% tr 'Tilni tanlang' %}">
     <option value="uz"{% if CURRENT_LANGUAGE == 'uz' %} selected{% endif %}>O‘zbekcha</option>

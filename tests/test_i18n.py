@@ -7,7 +7,7 @@ User = get_user_model()
 
 
 class LanguageSwitcherTests(TestCase):
-    def test_public_header_shows_language_switcher_before_navigation(self):
+    def test_public_header_shows_language_switcher_next_to_theme_toggle(self):
         response = self.client.get(reverse("core:home"))
 
         self.assertEqual(response.status_code, 200)
@@ -16,9 +16,12 @@ class LanguageSwitcherTests(TestCase):
         self.assertContains(response, 'value="ru"')
         self.assertContains(response, 'value="en"')
         self.assertContains(response, 'value="de"')
+        html = response.content.decode("utf-8")
+        header = html.split("<header", 1)[1].split("</header>", 1)[0]
+        self.assertIn("data-language-switcher", header)
         self.assertLess(
-            response.content.find(b"data-language-switcher"),
-            response.content.find(b"<nav"),
+            header.find("data-language-switcher"),
+            header.find("data-theme-toggle"),
         )
 
     def test_dashboard_uses_selected_language(self):

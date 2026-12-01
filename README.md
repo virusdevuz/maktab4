@@ -99,11 +99,12 @@ Bitiruvchilar, ommaviy hujjatlar va manbalar auditi ommaviy menyudan olib
 tashlangan; ular faqat boshqaruv paneli va admin orqali yuritiladi. Bu
 ma'lumotlar o'chirilmagan, lekin sayt tashrif buyuruvchisiga ko'rsatilmaydi.
 
-Til almashtirgichi har bir ommaviy sahifada menyu tepasida, boshqaruv panelida
-va Django admin sarlavhasida ko'rinadi. Tanlangan til interfeysning barcha
-qismlariga (menyu, sarlavhalar, tugmalar, breadcrumbs, bo'sh holatlar,
-admin panel) qo'llanadi. Tarixiy matnlar, shaxs ismlari va bazadagi tahririy
-kontent asl manba tilida saqlanadi.
+Til almashtirgichi har bir ommaviy sahifa va boshqaruv paneli menyusining
+o'ng tomonida, oq/qora mavzu tugmasi yonida turadi. Django admin sarlavhasida
+ham alohida til tanlash joyi bor. Tanlangan til interfeysning barcha qismlariga
+(menyu, sarlavhalar, tugmalar, breadcrumbs, bo'sh holatlar, admin panel)
+qo'llanadi. Tarixiy matnlar, shaxs ismlari va bazadagi tahririy kontent asl
+manba tilida saqlanadi.
 
 ## Foydalanuvchilar
 
