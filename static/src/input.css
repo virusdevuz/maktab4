@@ -228,6 +228,48 @@
   .field-label {
     @apply mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-ink-600 dark:text-ink-300;
   }
+  .password-meter {
+    @apply mt-3 rounded-2xl border border-ink-900/10 bg-white/60 p-4 dark:border-white/10 dark:bg-white/5;
+  }
+  .password-meter__bars {
+    @apply grid grid-cols-3 gap-1.5;
+  }
+  .password-meter__bar {
+    @apply h-1.5 rounded-full bg-ink-900/10 transition-colors duration-300 dark:bg-white/10;
+  }
+  .password-meter__bar.is-weak {
+    @apply bg-red-500 dark:bg-red-400;
+  }
+  .password-meter__bar.is-medium {
+    @apply bg-sand-500 dark:bg-sand-400;
+  }
+  .password-meter__bar.is-strong {
+    @apply bg-jade-600 dark:bg-jade-400;
+  }
+  .password-meter__label {
+    @apply text-[0.64rem] font-bold uppercase tracking-[0.14em] text-ink-400 transition-colors dark:text-ink-500;
+  }
+  .password-meter__label.is-weak {
+    @apply text-red-600 dark:text-red-300;
+  }
+  .password-meter__label.is-medium {
+    @apply text-sand-700 dark:text-sand-300;
+  }
+  .password-meter__label.is-strong {
+    @apply text-jade-700 dark:text-jade-300;
+  }
+  .password-requirement {
+    @apply flex items-center gap-2 text-xs font-medium text-ink-500 transition-colors dark:text-ink-400;
+  }
+  .password-requirement__check {
+    @apply grid h-4 w-4 shrink-0 place-items-center rounded-full border border-ink-900/20 text-[9px] font-bold leading-none text-transparent transition-colors duration-200 dark:border-white/20;
+  }
+  .password-requirement.is-met {
+    @apply text-ink-700 dark:text-ink-200;
+  }
+  .password-requirement.is-met .password-requirement__check {
+    @apply border-jade-600 bg-jade-600 text-white dark:border-jade-400 dark:bg-jade-400 dark:text-ink-950;
+  }
   .nav-link {
     @apply relative rounded-full px-3 py-2 text-[0.83rem] font-semibold text-ink-700 transition hover:text-jade-800 dark:text-ink-200 dark:hover:text-jade-200;
   }

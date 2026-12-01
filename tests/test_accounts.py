@@ -34,6 +34,15 @@ class AccountFlowTests(TestCase):
         self.assertTrue(user.check_password(self.password))
         self.assertEqual(int(self.client.session["_auth_user_id"]), user.pk)
 
+    def test_registration_has_password_strength_meter(self):
+        response = self.client.get(reverse("accounts:register"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "data-password-meter")
+        self.assertContains(response, "data-password-input")
+        self.assertContains(response, "data-password-rule=\"special\"")
+        self.assertContains(response, "password-meter.js")
+
     def test_login_with_email(self):
         user = User.objects.create_user(
             username="ali",

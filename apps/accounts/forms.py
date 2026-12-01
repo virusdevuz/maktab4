@@ -129,7 +129,13 @@ class RegistrationForm(UserCreationForm):
             ["first_name", "last_name", "email", "username", "password1", "password2"]
         )
         self.fields["password1"].widget.attrs.update(
-            {"class": "field", "autocomplete": "new-password", "placeholder": "parol"}
+            {
+                "class": "field",
+                "autocomplete": "new-password",
+                "placeholder": "parol",
+                "data-password-input": "",
+                "aria-describedby": "password-requirements",
+            }
         )
         self.fields["password2"].widget.attrs.update(
             {

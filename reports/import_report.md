@@ -140,13 +140,13 @@ python manage.py check
 System check identified no issues (0 silenced).
 
 python manage.py test tests
-Ran 56 tests — OK
+Ran 57 tests - OK
 ```
 
 Testlar workflow, ustoz holati, seed natijalari, manba havolalari, maxfiylik,
 qidiruv, til, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
 avatar, admin belgisi, sitemap/robots/favicon, bazadagi media saqlash,
-parol tiklash, brendlangan HTML email va inline logotip, bog‘lanish formasi
+parol tiklash, brendlangan HTML email va inline logotip, parol kuchi indikatori, bog'lanish formasi
 autentifikatsiyasi, fayl traversal, ro‘yxatdan o‘tish va email/nikname bilan
 kirishni qamrab oladi.
 

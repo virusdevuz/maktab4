@@ -111,6 +111,7 @@ ko'rsatiladi. Tarixiy matnlar va shaxs ismlari asl manba tilida saqlanadi.
 - Parol xato bo'lsa: “Parol noto'g'ri. Qayta urinib ko'ring.”
 - Oddiy foydalanuvchi bosh sahifaga, staff foydalanuvchi dashboardga yo'naltiriladi.
 - Parollar Django tomonidan xeshlangan holda saqlanadi.
+- Ro‘yxatdan o‘tishda parol maydoni fokuslanganda 3 bosqichli xavfsizlik indikatori va talablar ro‘yxati ko‘rsatiladi; maydondan chiqilganda panel yig‘iladi. Bajarilgan talablar yashil ✓ bilan belgilanadi.
 - **Parolni unutish:** login ostidagi havola orqali emailga bir martalik tiklash havolasi yuboriladi. Email yetib kelmasa, administrator: `virusdev.uz@gmail.com`.
 - Tiklash xati sayt brendiga mos HTML ko‘rinishida (loyiha logotipi inline `cid:` rasmi bilan), matnli zaxira nusxasi bilan yuboriladi. Havola bir marta ishlaydi.
 - Parol tiklash emaili uchun `.env` da `EMAIL_URL=smtp://...` sozlangan bo‘lishi kerak. Lokalda `console://` havolani terminalga chiqaradi.
@@ -124,10 +125,10 @@ ko'rsatiladi. Tarixiy matnlar va shaxs ismlari asl manba tilida saqlanadi.
 
 ## Testlar
 
-Joriy natija: **56 test OK**. Testlar nashr workflow'i, ustoz holati, seed
+Joriy natija: **57 test OK**. Testlar nashr workflow'i, ustoz holati, seed
 natijalari, manba havolalari, o'quvchi ismlarining ommaviy sahifalarda yo'qligi,
 qidiruv, til, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
-tiklash, brendlangan HTML email va inline logotip, email havolasi, profil va avatar, admin belgisi,
+tiklash, brendlangan HTML email va inline logotip, parol kuchi indikatori, email havolasi, profil va avatar, admin belgisi,
 sitemap/robots/favicon, bazadagi media saqlash, bog'lanish formasi
 autentifikatsiyasi, maxfiy fayl yo'lidan chiqishning bloklanishi, ro'yxatdan
 o'tish va email/nikname bilan kirishni qamrab oladi.
