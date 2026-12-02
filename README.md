@@ -151,7 +151,9 @@ Muhim qoidalar:
   yoki o‘qituvchi huquqi avtomatik berilmaydi.
 - Mavjud email/password akkaunti Google emailiga avtomatik bog‘lanmaydi.
   Bunday foydalanuvchi avval parol bilan kiradi, so‘ng profil sahifasidagi
-  **“Google akkauntni ulash”** tugmasi orqali Google’ni ulaydi.
+  **“Google akkauntni ulash”** tugmasi orqali Google’ni ulaydi. Ulangan
+  akkauntni xuddi shu sahifadagi **“Google akkauntni uzish”** tugmasi bilan
+  uzish mumkin.
 - Client Secret faqat `.env` da saqlanadi; `.gitignore` `.env` va `.env.*`
   fayllarini istisno qiladi. Secret’ni kodga yoki GitHub’ga yozmang.
 - Migratsiyadan keyin `django.contrib.sites` yozuvi `SITE_URL` asosida
@@ -159,6 +161,10 @@ Muhim qoidalar:
 - CSP `form-action` Google’ning OAuth sahifasiga yo‘naltirishga ruxsat beradi
   (`https://accounts.google.com`). Bu ruxsat faqat Google kalitlari
   sozlanganida qo‘shiladi; aks holda forma faqat saytning o‘ziga yuboriladi.
+- Google OAuth branding verifikatsiyasi uchun ochiq huquqiy sahifalar:
+  `https://4-school.uz/privacy/` va `https://4-school.uz/terms/`. Ular
+  autentifikatsiyasiz, cookie talab qilmasdan ochiladi; eski `/maxfiylik/`
+  va `/shartlar/` manzillari 301 bilan yangi sahifalarga yo‘naltiriladi.
 
 Lokal sinov uchun Google Cloud Console’da alohida OAuth client yarating va
 redirect URI sifatida `http://127.0.0.1:8000/accounts/google/login/callback/`
@@ -173,9 +179,9 @@ qo‘shing; `.env` dagi `SITE_URL` ham shu manzilga mos bo‘lsin.
 
 ## Testlar
 
-Joriy natija: **70 test OK**. Testlar nashr workflow'i, ustoz holati, seed
+Joriy natija: **80 test OK**. Testlar nashr workflow'i, ustoz holati, seed
 natijalari, manba havolalari, o'quvchi ismlarining ommaviy sahifalarda yo'qligi,
-qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, email to‘qnashuvi xavfsizligi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
+qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, email to‘qnashuvi xavfsizligi, ochiq maxfiylik va foydalanish shartlari sahifalari, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
 tiklash, brendlangan HTML email va inline logotip, parol kuchi indikatori, email havolasi, profil va avatar, admin belgisi,
 sitemap/robots/favicon, bazadagi media saqlash, bog'lanish formasi
 autentifikatsiyasi, maxfiy fayl yo'lidan chiqishning bloklanishi, ro'yxatdan

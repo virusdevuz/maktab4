@@ -14,6 +14,7 @@ from .translations_empty import EMPTY_LABELS_EXTRA
 from .translations_extra import PAGE_LABELS_EXTRA
 from .translations_forms import FORM_LABELS_EXTRA
 from .translations_fragments import FRAGMENT_LABELS_EXTRA
+from .translations_legal import LEGAL_LABELS_EXTRA
 from .translations_policy import POLICY_LABELS_EXTRA
 from .translations_public import PUBLIC_LABELS_EXTRA
 from .translations_public_long import PUBLIC_LONG_LABELS_EXTRA
@@ -1535,6 +1536,8 @@ for _lang, _form_labels in FORM_LABELS_EXTRA.items():
     PAGE_LABELS.setdefault(_lang, {}).update(_form_labels)
 for _lang, _social_labels in SOCIAL_LABELS_EXTRA.items():
     PAGE_LABELS.setdefault(_lang, {}).update(_social_labels)
+for _lang, _legal_labels in LEGAL_LABELS_EXTRA.items():
+    PAGE_LABELS.setdefault(_lang, {}).update(_legal_labels)
 
 
 def _normalize_label(value):

@@ -80,10 +80,19 @@ def home(request):
 def privacy(request):
     context = {
         "meta_title": "Maxfiylik va ma'lumotlar siyosati",
-        "meta_description": "Shaxsiy ma'lumotlar, o'quvchilar maxfiyligi va arxiv materiallarini nashr etish qoidalari.",
+        "meta_description": "Shaxsiy ma'lumotlar, Google orqali kirish, cookie fayllar va arxiv materiallarini nashr etish qoidalari.",
         "canonical_path": request.path,
     }
     return render(request, "core/privacy.html", context)
+
+
+def terms(request):
+    context = {
+        "meta_title": "Foydalanish shartlari",
+        "meta_description": "4-maktab saytidan foydalanish qoidalari, akkaunt xavfsizligi va Google orqali kirish shartlari.",
+        "canonical_path": request.path,
+    }
+    return render(request, "core/terms.html", context)
 
 
 def accessibility(request):
@@ -104,7 +113,14 @@ def site_map(request):
         ("Jamoa", [("leadership:index", "Rahbariyat arxivi"), ("teachers:index", "Ustozlar")]),
         ("Natijalar", [("achievements:index", "Yutuqlar"), ("partnerships:index", "Xalqaro hamkorlik"), ("partnerships:projects", "Xalqaro loyihalar")]),
         ("Hayot", [("news:index", "Yangiliklar"), ("events:index", "Tadbirlar"), ("gallery:index", "Galereya")]),
-        ("Resurslar", [("library:index", "Kutubxona"), ("core:privacy", "Maxfiylik")]),
+        (
+            "Resurslar",
+            [
+                ("library:index", "Kutubxona"),
+                ("core:privacy", "Maxfiylik"),
+                ("core:terms", "Foydalanish shartlari"),
+            ],
+        ),
     ]
     context = {
         "sections": sections,

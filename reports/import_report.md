@@ -93,11 +93,20 @@ sahifalarida Google tugmasi bor; u faqat `.env` dagi `GOOGLE_CLIENT_ID` va
 `GOOGLE_CLIENT_SECRET` to‘ldirilganda ko‘rinadi. Google’dan ism, familiya va
 tasdiqlangan email olinadi. Yangi Google foydalanuvchisi oddiy foydalanuvchi
 bo‘ladi. Mavjud email bilan akkaunt avtomatik bog‘lanmaydi: foydalanuvchi
-parol bilan kirib, profil sahifasidan Google’ni ulaydi. Production callback
-manzili: `https://4-school.uz/accounts/google/login/callback/`. CSP
+parol bilan kirib, profil sahifasidan Google’ni ulaydi; ulangan akkauntni
+o‘sha sahifadan uzish ham mumkin. Production callback manzili:
+`https://4-school.uz/accounts/google/login/callback/`. CSP
 `form-action` Google OAuth sahifasiga yo‘naltirishga ruxsat beradi; bu ruxsat
 faqat Google kalitlari sozlanganida qo‘shiladi. Aks holda Chrome formani
 bloklab, tugma bosilganda hech narsa sodir bo‘lmagandek ko‘rinadi.
+
+Google branding verifikatsiyasi uchun ikkita ommaviy huquqiy sahifa qo‘shildi:
+`/privacy/` va `/terms/`. Ular autentifikatsiyasiz va cookie talab qilmasdan
+HTTP 200 qaytaradi; Googlebot uchun ham ochiq. Eski `/maxfiylik/` va
+`/shartlar/` manzillari 301 bilan yangi sahifalarga yo‘naltiriladi. Maxfiylik
+siyosatida Google orqali kirishda olinadigan ism, familiya, email va akkaunt
+identifikatori, ulardan foydalanish maqsadi hamda akkauntni o‘chirish tartibi
+bayon etilgan.
 
 ## Admin panel va huquqlar
 
@@ -154,11 +163,11 @@ python manage.py check
 System check identified no issues (0 silenced).
 
 python manage.py test tests
-Ran 70 tests - OK
+Ran 80 tests - OK
 ```
 
 Testlar workflow, ustoz holati, seed natijalari, manba havolalari, maxfiylik,
-qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, email to‘qnashuvi xavfsizligi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
+qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, email to‘qnashuvi xavfsizligi, ochiq maxfiylik va foydalanish shartlari sahifalari, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
 avatar, admin belgisi, sitemap/robots/favicon, bazadagi media saqlash,
 parol tiklash, brendlangan HTML email va inline logotip, parol kuchi indikatori, bog'lanish formasi
 autentifikatsiyasi, fayl traversal, ro‘yxatdan o‘tish va email/nikname bilan

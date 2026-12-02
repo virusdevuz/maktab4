@@ -149,6 +149,33 @@ class GoogleOAuthTests(TestCase):
         )
         error.assert_called_once()
 
+    @override_settings(**GOOGLE_TEST_SETTINGS)
+    def test_connected_google_account_can_be_disconnected_from_profile(self):
+        user = User.objects.create_user(
+            username="connected-user",
+            email="connected@example.com",
+            password="StrongPass-123!",
+        )
+        SocialAccount.objects.create(user=user, provider="google", uid="google-uid")
+        self.client.force_login(user)
+
+        response = self.client.get(reverse("accounts:profile"))
+
+        self.assertContains(response, "Google akkauntni uzish")
+        self.assertContains(
+            response,
+            f'action="{reverse("socialaccount_connections")}"',
+        )
+
+        account = SocialAccount.objects.get(user=user, provider="google")
+        response = self.client.post(
+            reverse("socialaccount_connections"),
+            {"account": account.pk},
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(SocialAccount.objects.filter(pk=account.pk).exists())
+
     def test_new_google_user_is_a_regular_user_with_profile(self):
         social_user = User(
             username="",

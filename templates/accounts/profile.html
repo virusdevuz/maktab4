@@ -85,6 +85,13 @@
         {% if social_accounts.google %}
         <p class="mt-3 flex items-center gap-2 text-sm font-semibold text-jade-700 dark:text-jade-300"><i data-lucide="badge-check" class="h-4 w-4"></i>{% tr "Google akkaunti ulangan." %}</p>
         <p class="mt-2 text-xs leading-6 text-ink-500 dark:text-ink-400">{% tr "Keyingi safar Google orqali bir bosishda kirishingiz mumkin." %}</p>
+        {% for account in social_accounts.google %}
+        <form method="post" action="{% url 'socialaccount_connections' %}" class="mt-4">
+          {% csrf_token %}
+          <input type="hidden" name="account" value="{{ account.pk }}">
+          <button type="submit" class="btn-ghost">{% tr "Google akkauntni uzish" %}</button>
+        </form>
+        {% endfor %}
         {% else %}
         <p class="mt-2 text-xs leading-6 text-ink-500 dark:text-ink-400">{% tr "Parol bilan kirgach, Google akkauntni ulashingiz mumkin." %}</p>
         <div class="mt-4">

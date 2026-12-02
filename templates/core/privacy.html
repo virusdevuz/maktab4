@@ -34,7 +34,9 @@
           <a href="#tamoyillar" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "1. Asosiy tamoyillar" %}</a>
           <a href="#shaxsiy" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "2. Shaxsiy ma’lumotlar" %}</a>
           <a href="#suratlar" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "3. Suratlar va ruxsat" %}</a>
-          <a href="#aloqa" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "4. Murojaat va huquqlar" %}</a>
+          <a href="#google" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "4. Google orqali kirish" %}</a>
+          <a href="#cookies" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "5. Cookie fayllar" %}</a>
+          <a href="#aloqa" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "6. Murojaat va huquqlar" %}</a>
         </nav>
       </div>
     </aside>
@@ -67,9 +69,25 @@
         </ul>
         <p>{% tr "Agar suratdagi shaxs o‘z tasvirini olib tashlashni so‘rasa, murojaat qabul qilinadi va surat ommaviy ko‘rinishdan yashiriladi." %}</p>
       </section>
+      <section id="google">
+        <h2>{% tr "4. Google orqali kirish" %}</h2>
+        <p>{% tr "Sayt ixtiyoriy ravishda Google akkaunti bilan kirish imkonini beradi. Bu funksiya faqat foydalanuvchi o‘zi tanlaganda ishlatiladi." %}</p>
+        <p>{% tr "Google’dan faqat ism, familiya, tasdiqlangan email manzili va akkauntning Google identifikatori olinadi. Google paroli va boshqa maxfiy ma’lumotlar saytga uzatilmaydi." %}</p>
+        <p>{% tr "Bu ma’lumotlar faqat akkaunt yaratish, kirishni tasdiqlash va akkauntni yuritish uchun ishlatiladi. Ular uchinchi tomonlarga sotilmaydi va reklama maqsadida ulashilmaydi." %}</p>
+        <p>{% tr "Google’dan olingan ma’lumotlar quyidagi siyosatga, shu jumladan Limited Use talablariga muvofiq ishlatiladi:" %} <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>.</p>
+        <p>{% tr "Google akkauntni profil sahifasidan uzish mumkin." %} {% tr "Akkauntni butunlay o‘chirish uchun murojaat qiling:" %} <a href="{% url 'contact:index' %}">{% tr "Bog‘lanish sahifasi" %}</a>.</p>
+        <p>{% tr "Google xizmatlaridan foydalanganda Google’ning o‘z maxfiylik siyosati ham amal qiladi:" %} <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">{% tr "Google maxfiylik siyosati" %}</a>.</p>
+      </section>
+      <section id="cookies">
+        <h2>{% tr "5. Cookie fayllar" %}</h2>
+        <p>{% tr "Sayt sessiyani saqlash, CSRF xavfsizligi va til tanlovini eslab qolish uchun zarur cookie fayllardan foydalanadi." %}</p>
+        <p>{% tr "Reklama yoki kuzatuv cookie fayllari ishlatilmaydi." %}</p>
+        <p>{% tr "Brauzeringizda cookie fayllarni o‘chirishingiz mumkin, ammo bunda kirish va tilni almashtirish kabi funksiyalar cheklanishi mumkin." %}</p>
+      </section>
       <section id="aloqa">
-        <h2>{% tr "4. Murojaat va huquqlar" %}</h2>
-        <p>{% tr "Shaxsiy ma’lumotni ko‘rish, tuzatish yoki o‘chirish bo‘yicha murojaat qilish uchun" %} <a href="{% url 'contact:index' %}">{% tr "bog‘lanish sahifasidan" %}</a> {% tr "foydalaning. Murojaatlar maxfiy tarzda ko‘rib chiqiladi. Murojaatda mavzuni aniq yozing; bolalar haqidagi ortiqcha ma’lumotni yubormang." %}</p>
+        <h2>{% tr "6. Murojaat va huquqlar" %}</h2>
+        <p>{% tr "Shaxsiy ma’lumotni ko‘rish, tuzatish yoki o‘chirish bo‘yicha murojaat qilish uchun quyidagi sahifadan foydalaning:" %} <a href="{% url 'contact:index' %}">{% tr "Bog‘lanish sahifasi" %}</a>.</p>
+        <p>{% tr "Murojaatlar maxfiy tarzda ko‘rib chiqiladi. Murojaatda mavzuni aniq yozing; bolalar haqidagi ortiqcha ma’lumotni yubormang." %}</p>
         <div class="card mt-8 p-6">
           <p class="text-sm font-bold text-ink-950 dark:text-white">{% tr "Javob berish tartibi" %}</p>
           <p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Murojaatlar 3 ish kuni ichida ko‘rib chiqiladi. Surat yoki matnni olib tashlash so‘rovi ustuvor tarzda hal qilinadi." %}</p>

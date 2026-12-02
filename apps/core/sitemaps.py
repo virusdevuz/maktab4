@@ -39,6 +39,7 @@ class StaticSitemap(Sitemap):
             "library:index",
             "contact:index",
             "core:privacy",
+            "core:terms",
             "core:accessibility",
             "core:site_map",
         ]

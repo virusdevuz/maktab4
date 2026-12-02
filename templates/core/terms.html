@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr "Foydalanish shartlari" %}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><span>{% tr "Foydalanish shartlari" %}</span></nav>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1fr_0.55fr] lg:items-end">
+      <div>
+        <p class="eyebrow">{% tr "Ochiq va adolatli" %}</p>
+        <h1 class="display-xl mt-5 max-w-4xl">{% tr "Foydalanish" %}<br><em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "shartlari." %}</em></h1>
+        <p class="lead mt-6 max-w-2xl">{% tr "Ushbu sahifa 4-maktab saytidan foydalanish qoidalarini, akkaunt xavfsizligini va Google orqali kirish shartlarini tushuntiradi." %}</p>
+      </div>
+      <div class="card p-6">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-jade-700 dark:text-jade-300">{% tr "Qisqa qoida" %}</p>
+        <ul class="mt-4 space-y-3 text-sm leading-6 text-ink-600 dark:text-ink-300">
+          <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>{% tr "Sayt maktab haqidagi tasdiqlangan ma’lumotni taqdim etadi." %}</li>
+          <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>{% tr "Akkaunt ma’lumotlarini himoyalang." %}</li>
+          <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>{% tr "Google orqali kirish ixtiyoriy." %}</li>
+          <li class="flex gap-3"><i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-300"></i>{% tr "Kontentdan faqat qonuniy maqsadda foydalaning." %}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-4">
+  <div class="container-page grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
+    <aside class="lg:sticky lg:top-28 lg:self-start">
+      <div class="card p-6">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "Mundarija" %}</p>
+        <nav class="mt-4 grid gap-2 text-sm font-semibold" aria-label="{% tr 'Sahifa mundarijasi' %}">
+          <a href="#qoidalar" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "1. Umumiy qoidalar" %}</a>
+          <a href="#akkaunt" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "2. Akkaunt va xavfsizlik" %}</a>
+          <a href="#google" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "3. Google orqali kirish" %}</a>
+          <a href="#foydalanish" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "4. Saytdan foydalanish" %}</a>
+          <a href="#mulk" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "5. Intellektual mulk" %}</a>
+          <a href="#aniqlik" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "6. Ma’lumotlarning aniqligi" %}</a>
+          <a href="#havolalar" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "7. Uchinchi tomon havolalari" %}</a>
+          <a href="#maxfiylik" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "8. Maxfiylik va o‘zgarishlar" %}</a>
+          <a href="#aloqa" class="hover:text-jade-700 dark:hover:text-jade-300">{% tr "9. Aloqa" %}</a>
+        </nav>
+        <p class="mt-6 border-t border-ink-900/10 pt-4 text-xs leading-5 text-ink-400 dark:border-white/10">{% tr "Amaldagi versiya: 2026-yil 2-dekabr." %}</p>
+      </div>
+    </aside>
+    <div class="prose-school max-w-none">
+      <section id="qoidalar">
+        <h2 class="!mt-0">{% tr "1. Umumiy qoidalar" %}</h2>
+        <p>{% tr "Sayt Buxoro shahridagi 4-son umumta’lim maktabining rasmiy axborot platformasi. Saytdan foydalanish orqali siz ushbu shartlarga rozilik bildirasiz." %}</p>
+        <p>{% tr "Agar shartlarga rozi bo‘lmasangiz, saytdan foydalanmang. Maktab shartlarni va sayt funksiyalarini yangilash huquqini saqlaydi." %}</p>
+      </section>
+      <section id="akkaunt">
+        <h2>{% tr "2. Akkaunt va xavfsizlik" %}</h2>
+        <p>{% tr "Akkaunt yaratishda to‘g‘ri va dolzarb ma’lumot kiriting. Parolingizni boshqalarga bermang. Akkauntingiz orqali qilingan harakatlar uchun siz javobgarsiz." %}</p>
+        <p>{% tr "Akkauntda ruxsatsiz faoliyatni sezsangiz, darhol parolni almashtiring va maktab administratoriga murojaat qiling." %}</p>
+      </section>
+      <section id="google">
+        <h2>{% tr "3. Google orqali kirish" %}</h2>
+        <p>{% tr "Google orqali kirish ixtiyoriy. Google’dan ism, familiya va tasdiqlangan email olinadi. Sayt Google parolini ko‘rmaydi va saqlamaydi. Google akkauntni profilingizdan uzishingiz mumkin." %}</p>
+        <p>{% tr "Google akkaunt bilan kirishda Google’ning o‘z foydalanish shartlari va maxfiylik siyosati ham amal qiladi." %}</p>
+      </section>
+      <section id="foydalanish">
+        <h2>{% tr "4. Saytdan foydalanish" %}</h2>
+        <p>{% tr "Saytdan faqat qonuniy maqsadlarda foydalaning. Boshqa foydalanuvchilarga zarar yetkazish, tizimga ruxsatsiz kirish, kontentni avtomatik yuklab olish yoki sayt ishini buzish taqiqlanadi." %}</p>
+        <p>{% tr "Maktab qoidalarni buzgan foydalanuvchining akkauntini vaqtincha yoki butunlay cheklash huquqini saqlaydi." %}</p>
+      </section>
+      <section id="mulk">
+        <h2>{% tr "5. Intellektual mulk" %}</h2>
+        <p>{% tr "Sayt materiallari maktabga tegishli yoki ruxsat bilan joylashtirilgan. Iqtibos keltirganda manbani ko‘rsating. Tijoriy maqsadda ko‘paytirish uchun yozma ruxsat kerak." %}</p>
+        <p>{% tr "Shaxsiy suratlar va voyaga yetmagan o‘quvchilarga oid materiallar faqat tegishli ruxsat bilan ishlatiladi." %}</p>
+      </section>
+      <section id="aniqlik">
+        <h2>{% tr "6. Ma’lumotlarning aniqligi" %}</h2>
+        <p>{% tr "Maktab ma’lumotlarni tasdiqlangan manbalarga asoslanib joylashtiradi, lekin xatolik ehtimoli saqlanadi. Muhim qarorlar uchun maktab bilan bevosita bog‘laning." %}</p>
+        <p>{% tr "Xatolikni aniqlasangiz, manbani ko‘rsatib murojaat qiling; tuzatish tekshirilgandan keyin kiritiladi." %}</p>
+      </section>
+      <section id="havolalar">
+        <h2>{% tr "7. Uchinchi tomon havolalari" %}</h2>
+        <p>{% tr "Sayt Google va boshqa tashqi xizmatlarga havola qilishi mumkin. Bunday xizmatlar uchun ularning o‘z foydalanish shartlari va maxfiylik siyosati amal qiladi." %}</p>
+      </section>
+      <section id="maxfiylik">
+        <h2>{% tr "8. Maxfiylik va o‘zgarishlar" %}</h2>
+        <p>{% tr "Shaxsiy ma’lumotlar quyidagi hujjat asosida qayta ishlanadi:" %} <a href="{% url 'core:privacy' %}">{% tr "Maxfiylik siyosati" %}</a>. {% tr "Shartlar o‘zgarsa, yangilangan matn shu sahifada e’lon qilinadi." %}</p>
+        <p>{% tr "Yangilangan shartlar e’lon qilingandan keyin saytdan foydalanish ularga rozilik hisoblanadi." %}</p>
+      </section>
+      <section id="aloqa">
+        <h2>{% tr "9. Aloqa" %}</h2>
+        <p>{% tr "Savollar, takliflar va akkauntni o‘chirish bo‘yicha murojaatlar uchun quyidagi sahifadan foydalaning:" %} <a href="{% url 'contact:index' %}">{% tr "Bog‘lanish sahifasi" %}</a>.</p>
+        <div class="card mt-8 p-6">
+          <p class="text-sm font-bold text-ink-950 dark:text-white">{% tr "Hujjatlar birgalikda" %}</p>
+          <p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Foydalanish shartlari va maxfiylik siyosati birgalikda saytdan foydalanish tartibini belgilaydi." %}</p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a href="{% url 'core:privacy' %}" class="btn-glass">{% tr "Maxfiylik siyosati" %}</a>
+            <a href="{% url 'contact:index' %}" class="btn-ghost">{% tr "Bog‘lanish" %}</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+{% endblock %}
