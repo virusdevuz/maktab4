@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static socialaccount %}
 
 {% block title %}{% tr "Mening profilim" %}{% endblock %}
 {% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
@@ -78,6 +78,21 @@
           <div><dt class="text-xs text-ink-400">{% tr "Ro‘yxatdan o‘tgan" %}</dt><dd class="mt-1 font-bold">{{ user.date_joined|date:"d.m.Y" }}</dd></div>
         </dl>
       </div>
+      {% if google_oauth_enabled %}
+      {% get_social_accounts user as social_accounts %}
+      <div class="card p-6">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "Google akkaunt" %}</p>
+        {% if social_accounts.google %}
+        <p class="mt-3 flex items-center gap-2 text-sm font-semibold text-jade-700 dark:text-jade-300"><i data-lucide="badge-check" class="h-4 w-4"></i>{% tr "Google akkaunti ulangan." %}</p>
+        <p class="mt-2 text-xs leading-6 text-ink-500 dark:text-ink-400">{% tr "Keyingi safar Google orqali bir bosishda kirishingiz mumkin." %}</p>
+        {% else %}
+        <p class="mt-2 text-xs leading-6 text-ink-500 dark:text-ink-400">{% tr "Parol bilan kirgach, Google akkauntni ulashingiz mumkin." %}</p>
+        <div class="mt-4">
+          {% include "partials/google_auth_button.html" with process="connect" next=request.path label="Google akkauntni ulash" %}
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
       <div class="card p-6 text-xs leading-6 text-ink-500 dark:text-ink-400">
         <i data-lucide="shield-check" class="h-6 w-6 text-jade-700 dark:text-jade-300"></i>
         <p class="mt-3"><strong class="text-ink-800 dark:text-ink-200">{% tr "Maxfiylik:" %}</strong> {% tr "avatar va profil ma’lumotlari faqat sizga va administratorga ko‘rinadi." %}</p>

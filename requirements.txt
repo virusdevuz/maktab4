@@ -1,4 +1,5 @@
 Django>=5.2,<6.2
+django-allauth[socialaccount]>=65.23,<66
 django-environ>=0.11,<1.0
 django-filter>=24.2
 Pillow>=10.4

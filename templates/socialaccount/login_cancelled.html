@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load ui %}
+
+{% block title %}{% tr "Google orqali kirish bekor qilindi" %}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+<section class="relative flex min-h-[70vh] items-center py-24">
+  <div class="container-narrow">
+    <div class="card mx-auto max-w-lg p-7 text-center sm:p-10">
+      <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-sand-500/15 text-sand-700 dark:text-sand-300">
+        <i data-lucide="circle-x" class="h-8 w-8"></i>
+      </span>
+      <h1 class="display-md mt-6">{% tr "Google orqali kirish bekor qilindi" %}</h1>
+      <p class="mt-3 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Google oynasi yopildi. Qayta urinib ko‘ring yoki parol bilan kiring." %}</p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a href="{% url 'accounts:login' %}" class="btn-gold">{% tr "Kirish sahifasiga qaytish" %}</a>
+        <a href="{% url 'core:home' %}" class="btn-glass">{% tr "Bosh sahifa" %}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

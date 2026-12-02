@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db.models import Count, Q
 
 from .models import SiteSettings
@@ -13,6 +14,16 @@ def site_context(request):
         "current_language": getattr(request, "LANGUAGE_CODE", "uz"),
         "is_authenticated": request.user.is_authenticated,
         "user_profile": user_profile,
+    }
+
+
+def oauth_context(request):
+    """Expose OAuth availability to the templates without hardcoding keys."""
+    return {
+        "google_oauth_enabled": bool(
+            getattr(settings, "GOOGLE_CLIENT_ID", "")
+            and getattr(settings, "GOOGLE_CLIENT_SECRET", "")
+        ),
     }
 
 

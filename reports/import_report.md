@@ -88,6 +88,14 @@ SQLite’da ishlaydi. Neon IPv6 marshruti ishlamaydigan tarmoqlarda `.env` dagi
 o‘tishda email, ism, familiya, nikname va parol saqlanadi; parol Django
 tomonidan xeshlanadi. Kirish email yoki nikname bilan amalga oshiriladi.
 
+Google OAuth 2.0 `django-allauth` orqali ulangan. Login va ro‘yxatdan o‘tish
+sahifalarida Google tugmasi bor; u faqat `.env` dagi `GOOGLE_CLIENT_ID` va
+`GOOGLE_CLIENT_SECRET` to‘ldirilganda ko‘rinadi. Google’dan ism, familiya va
+tasdiqlangan email olinadi. Yangi Google foydalanuvchisi oddiy foydalanuvchi
+bo‘ladi. Mavjud email bilan akkaunt avtomatik bog‘lanmaydi: foydalanuvchi
+parol bilan kirib, profil sahifasidan Google’ni ulaydi. Production callback
+manzili: `https://4-school.uz/accounts/google/login/callback/`.
+
 ## Admin panel va huquqlar
 
 Sayt menyusidagi **Admin** havolasi faqat `is_staff=True` foydalanuvchilarga
@@ -143,11 +151,11 @@ python manage.py check
 System check identified no issues (0 silenced).
 
 python manage.py test tests
-Ran 60 tests - OK
+Ran 68 tests - OK
 ```
 
 Testlar workflow, ustoz holati, seed natijalari, manba havolalari, maxfiylik,
-qidiruv, til almashtirgichi va dashboard tarjimasi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
+qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, email to‘qnashuvi xavfsizligi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
 avatar, admin belgisi, sitemap/robots/favicon, bazadagi media saqlash,
 parol tiklash, brendlangan HTML email va inline logotip, parol kuchi indikatori, bog'lanish formasi
 autentifikatsiyasi, fayl traversal, ro‘yxatdan o‘tish va email/nikname bilan

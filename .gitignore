@@ -6,6 +6,9 @@ __pycache__/
 .env.*
 !.env.example
 !deploy/.env.production.example
+# Google OAuth downloaded credentials (never commit these)
+client_secret*.json
+*.pem
 
 node_modules/
 staticfiles/

@@ -23,6 +23,12 @@
       <span class="mt-6 grid h-12 w-12 place-items-center rounded-2xl bg-jade-700/10 text-jade-700 dark:bg-jade-400/10 dark:text-jade-300"><i data-lucide="lock-keyhole" class="h-5 w-5"></i></span>
       <h2 class="display-md mt-5">{% tr "Kirish" %}</h2>
       <p class="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{% tr "Email yoki nikname va parolingizni kiriting." %}</p>
+      {% if google_oauth_enabled %}
+      <div class="mt-6">
+        {% include "partials/google_auth_button.html" with process="login" next=next %}
+        <div class="auth-divider">{% tr "yoki" %}</div>
+      </div>
+      {% endif %}
       {% if form.non_field_errors %}<div class="mt-5 rounded-2xl border border-red-400/30 bg-red-50/70 p-4 text-sm text-red-800 dark:bg-red-500/10 dark:text-red-200">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
       <form method="post" class="mt-6 grid gap-5">
         {% csrf_token %}

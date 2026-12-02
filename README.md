@@ -119,6 +119,48 @@ manba tilida saqlanadi.
 - Tiklash xati sayt brendiga mos HTML ko‘rinishida (loyiha logotipi inline `cid:` rasmi bilan), matnli zaxira nusxasi bilan yuboriladi. Havola bir marta ishlaydi.
 - Parol tiklash emaili uchun `.env` da `EMAIL_URL=smtp://...` sozlangan bo‘lishi kerak. Lokalda `console://` havolani terminalga chiqaradi.
 
+## Google OAuth 2.0
+
+Google orqali kirish `django-allauth` orqali ishlaydi. Login va ro‘yxatdan
+o‘tish sahifalarida Google logotipi bilan **“Google orqali davom etish”**
+tugmasi ko‘rinadi. Tugma faqat quyidagi ikki qiymat `.env` da to‘ldirilganda
+ko‘rsatiladi:
+
+```env
+GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-client-secret
+```
+
+Google Cloud Console’dagi Web application OAuth client uchun:
+
+- **Authorized JavaScript origins:** `https://4-school.uz`
+- **Authorized redirect URIs:** `https://4-school.uz/accounts/google/login/callback/`
+
+Production `.env` da qo‘shimcha ravishda:
+
+```env
+SITE_URL=https://4-school.uz
+ALLOWED_HOSTS=4-school.uz,www.4-school.uz
+CSRF_TRUSTED_ORIGINS=https://4-school.uz,https://www.4-school.uz
+```
+
+Muhim qoidalar:
+
+- Google’dan kelgan ism, familiya va tasdiqlangan email saqlanadi.
+- Yangi Google foydalanuvchisi oddiy **Foydalanuvchi** bo‘ladi; administrator
+  yoki o‘qituvchi huquqi avtomatik berilmaydi.
+- Mavjud email/password akkaunti Google emailiga avtomatik bog‘lanmaydi.
+  Bunday foydalanuvchi avval parol bilan kiradi, so‘ng profil sahifasidagi
+  **“Google akkauntni ulash”** tugmasi orqali Google’ni ulaydi.
+- Client Secret faqat `.env` da saqlanadi; `.gitignore` `.env` va `.env.*`
+  fayllarini istisno qiladi. Secret’ni kodga yoki GitHub’ga yozmang.
+- Migratsiyadan keyin `django.contrib.sites` yozuvi `SITE_URL` asosida
+  yangilanadi. Productionda avval `python manage.py migrate` ishlating.
+
+Lokal sinov uchun Google Cloud Console’da alohida OAuth client yarating va
+redirect URI sifatida `http://127.0.0.1:8000/accounts/google/login/callback/`
+qo‘shing; `.env` dagi `SITE_URL` ham shu manzilga mos bo‘lsin.
+
 ## Aloqa
 
 - **Manzil:** Улица Низомий, 1, Bukhara, Узбекистан — <https://maps.app.goo.gl/G1kdgYHMTkZwdRJZA>
@@ -128,9 +170,9 @@ manba tilida saqlanadi.
 
 ## Testlar
 
-Joriy natija: **60 test OK**. Testlar nashr workflow'i, ustoz holati, seed
+Joriy natija: **68 test OK**. Testlar nashr workflow'i, ustoz holati, seed
 natijalari, manba havolalari, o'quvchi ismlarining ommaviy sahifalarda yo'qligi,
-qidiruv, til almashtirgichi va dashboard tarjimasi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
+qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, email to‘qnashuvi xavfsizligi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
 tiklash, brendlangan HTML email va inline logotip, parol kuchi indikatori, email havolasi, profil va avatar, admin belgisi,
 sitemap/robots/favicon, bazadagi media saqlash, bog'lanish formasi
 autentifikatsiyasi, maxfiy fayl yo'lidan chiqishning bloklanishi, ro'yxatdan

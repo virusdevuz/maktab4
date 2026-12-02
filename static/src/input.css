@@ -228,6 +228,20 @@
   .field-label {
     @apply mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-ink-600 dark:text-ink-300;
   }
+  .google-auth-button {
+    @apply flex min-h-11 w-full items-center justify-center gap-3 rounded-2xl border border-ink-900/10 bg-white/75 px-4 py-3 text-sm font-bold text-ink-800 shadow-glass-sm transition hover:-translate-y-0.5 hover:border-sand-500/40 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10;
+  }
+  .google-auth-button__icon {
+    @apply h-5 w-5 shrink-0;
+  }
+  .auth-divider {
+    @apply my-5 flex items-center gap-3 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400 dark:text-ink-500;
+  }
+  .auth-divider::before,
+  .auth-divider::after {
+    content: "";
+    @apply h-px flex-1 bg-ink-900/10 dark:bg-white/10;
+  }
   .password-meter {
     @apply mt-3 rounded-2xl border border-ink-900/10 bg-white/60 p-4 dark:border-white/10 dark:bg-white/5;
   }

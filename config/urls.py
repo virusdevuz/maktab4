@@ -20,6 +20,17 @@ urlpatterns = [
     ),
     path("admin/", admin.site.urls),
     path("i18n/", include("django.conf.urls.i18n")),
+    # allauth's own entry pages live under /accounts/.  Keep the project's
+    # existing Uzbek login/register pages as the public entry points.
+    path(
+        "accounts/login/",
+        RedirectView.as_view(pattern_name="accounts:login", permanent=False),
+    ),
+    path(
+        "accounts/signup/",
+        RedirectView.as_view(pattern_name="accounts:register", permanent=False),
+    ),
+    path("accounts/", include("allauth.urls")),
     path("accounts/", include("apps.accounts.urls")),
     path("dashboard/", include("apps.dashboard.urls")),
     path("", include("apps.core.urls")),

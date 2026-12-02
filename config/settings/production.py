@@ -18,6 +18,12 @@ if not ALLOWED_HOSTS:
     raise RuntimeError("Set ALLOWED_HOSTS for production.")
 
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
+if not SITE_URL.startswith("https://"):
+    raise RuntimeError("SITE_URL must use https:// in production.")
+if bool(GOOGLE_CLIENT_ID) != bool(GOOGLE_CLIENT_SECRET):
+    raise RuntimeError(
+        "Set both GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, or neither."
+    )
 SECURE_SSL_REDIRECT = env.bool("SECURE_SSL_REDIRECT", default=True)
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SESSION_COOKIE_SECURE = env.bool("SESSION_COOKIE_SECURE", default=True)

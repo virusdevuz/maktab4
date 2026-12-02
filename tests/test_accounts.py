@@ -196,7 +196,7 @@ class PasswordResetTests(TestCase):
         self.assertIn("cid:4maktab-logo", html_body)
         self.assertRegex(
             html_body,
-            r'href="http://testserver/accounts/parol-tiklash/[^"]+"',
+            r'href="https?://[^/]+/accounts/parol-tiklash/[^"]+"',
         )
 
         logo_parts = [
@@ -225,7 +225,7 @@ class PasswordResetTests(TestCase):
         self.assertRedirects(response, reverse("accounts:password_reset_done"))
         self.assertEqual(len(mail.outbox), 1)
         match = re.search(
-            r"http://testserver(/accounts/parol-tiklash/[^\s]+)",
+            r"https?://[^/\s]+(/accounts/parol-tiklash/[^\s]+)",
             mail.outbox[0].body,
         )
         self.assertIsNotNone(match)

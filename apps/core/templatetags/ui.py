@@ -17,6 +17,7 @@ from .translations_fragments import FRAGMENT_LABELS_EXTRA
 from .translations_policy import POLICY_LABELS_EXTRA
 from .translations_public import PUBLIC_LABELS_EXTRA
 from .translations_public_long import PUBLIC_LONG_LABELS_EXTRA
+from .translations_social import SOCIAL_LABELS_EXTRA
 
 register = template.Library()
 
@@ -1532,6 +1533,8 @@ for _lang, _aria_labels in ARIA_LABELS_EXTRA.items():
     PAGE_LABELS.setdefault(_lang, {}).update(_aria_labels)
 for _lang, _form_labels in FORM_LABELS_EXTRA.items():
     PAGE_LABELS.setdefault(_lang, {}).update(_form_labels)
+for _lang, _social_labels in SOCIAL_LABELS_EXTRA.items():
+    PAGE_LABELS.setdefault(_lang, {}).update(_social_labels)
 
 
 def _normalize_label(value):

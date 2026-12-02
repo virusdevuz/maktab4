@@ -1,3 +1,4 @@
+from django.contrib.sites.models import Site
 from django.test import TestCase
 
 
@@ -7,7 +8,7 @@ class PublicDiscoveryTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         text = response.content.decode()
-        self.assertIn("http://testserver/", text)
+        self.assertIn(f"http://{Site.objects.get_current().domain}/", text)
         self.assertNotIn("/dashboard/", text)
         self.assertNotIn("/bitiruvchilar/", text)
         self.assertNotIn("/hujjatlar/", text)

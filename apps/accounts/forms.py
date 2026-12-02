@@ -14,6 +14,8 @@ from django.db.models import Q
 from django.template import loader
 from django.utils import timezone
 
+from allauth.socialaccount.forms import SignupForm as SocialSignupForm
+
 from apps.core.templatetags.ui import translate_label
 
 from .emails import LOGO_CID, BrandedEmailMultiAlternatives, email_logo_attachment
@@ -234,6 +236,29 @@ class SchoolSetPasswordForm(SetPasswordForm):
         super().__init__(*args, **kwargs)
         for field in self.fields.values():
             field.widget.attrs.setdefault("class", "field")
+
+
+class SchoolSocialSignupForm(SocialSignupForm):
+    """Extra guard for the rare case where allauth shows its signup form."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if "email" in self.fields:
+            self.fields["email"].disabled = True
+        for field in self.fields.values():
+            if not isinstance(field.widget, forms.CheckboxInput):
+                field.widget.attrs.setdefault("class", "field")
+
+    def clean_email(self):
+        email = super().clean_email().strip().lower()
+        if User.objects.filter(email__iexact=email).exists():
+            raise ValidationError(
+                translate_label(
+                    "Bu email allaqachon ro‘yxatdan o‘tgan. Parol bilan kiring "
+                    "va profilingizdan Google akkauntni ulang."
+                )
+            )
+        return email
 
 
 class ProfileForm(forms.ModelForm):
