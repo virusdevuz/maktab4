@@ -21,6 +21,7 @@ from django.views.decorators.http import require_POST
 
 from apps.achievements.models import Achievement
 from apps.analytics.models import PageViewCounter
+from apps.announcements.models import Announcement
 from apps.contact.models import ContactMessage
 from apps.core.models import (
     ApprovalStatus,
@@ -45,6 +46,7 @@ from apps.teachers.models import TeacherProfile
 
 from .forms import (
     AchievementForm,
+    AnnouncementForm,
     EventForm,
     GalleryAlbumForm,
     GalleryImageForm,
@@ -85,6 +87,7 @@ CONTENT_MODELS = {
     "partnerships": ("Hamkorlar", Partnership),
     "projects": ("Xalqaro loyihalar", InternationalProject),
     "news": ("Yangiliklar", NewsArticle),
+    "announcements": ("E'lonlar", Announcement),
     "events": ("Tadbirlar", Event),
     "gallery": ("Galereya albomlari", GalleryAlbum),
     "library": ("Kutubxona", ArchiveDocument),
@@ -97,6 +100,7 @@ CONTENT_FORMS = {
     "teachers": TeacherForm,
     "achievements": AchievementForm,
     "news": NewsForm,
+    "announcements": AnnouncementForm,
     "events": EventForm,
     "gallery": GalleryAlbumForm,
     "library": LibraryForm,

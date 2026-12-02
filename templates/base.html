@@ -93,6 +93,7 @@
             </button>
             <div x-show="open" x-cloak x-transition.opacity.duration.200ms class="glass-strong absolute right-0 top-full mt-3 w-64 rounded-3xl p-3 shadow-glass" @click.outside="open = false">
               <a href="{% url 'news:index' %}" class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold hover:bg-white/50 dark:hover:bg-white/5"><i data-lucide="newspaper" class="h-4 w-4 text-jade-700 dark:text-jade-300"></i>{% tr "Yangiliklar" %}</a>
+              <a href="{% url 'announcements:index' %}" class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold hover:bg-white/50 dark:hover:bg-white/5"><i data-lucide="megaphone" class="h-4 w-4 text-jade-700 dark:text-jade-300"></i>{% tr "E'lonlar" %}</a>
               <a href="{% url 'events:index' %}" class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold hover:bg-white/50 dark:hover:bg-white/5"><i data-lucide="calendar-days" class="h-4 w-4 text-jade-700 dark:text-jade-300"></i>{% tr "Tadbirlar" %}</a>
               <a href="{% url 'gallery:index' %}" class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold hover:bg-white/50 dark:hover:bg-white/5"><i data-lucide="images" class="h-4 w-4 text-jade-700 dark:text-jade-300"></i>{% tr "Galereya" %}</a>
               <a href="{% url 'library:index' %}" class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold hover:bg-white/50 dark:hover:bg-white/5"><i data-lucide="library" class="h-4 w-4 text-jade-700 dark:text-jade-300"></i>{% tr "Kutubxona" %}</a>
@@ -165,6 +166,7 @@
         {% include "partials/mobile_nav_link.html" with url_name="achievements:index" label="Yutuqlar" icon="trophy" %}
         {% include "partials/mobile_nav_link.html" with url_name="partnerships:index" label="Xalqaro hamkorlik" icon="globe-2" %}
         {% include "partials/mobile_nav_link.html" with url_name="news:index" label="Yangiliklar" icon="newspaper" %}
+        {% include "partials/mobile_nav_link.html" with url_name="announcements:index" label="E'lonlar" icon="megaphone" %}
         {% include "partials/mobile_nav_link.html" with url_name="events:index" label="Tadbirlar" icon="calendar-days" %}
         {% include "partials/mobile_nav_link.html" with url_name="gallery:index" label="Galereya" icon="images" %}
         {% include "partials/mobile_nav_link.html" with url_name="library:index" label="Kutubxona" icon="library" %}
@@ -288,6 +290,7 @@
           <ul class="mt-5 space-y-3 text-sm text-ink-300">
             <li><a href="{% url 'partnerships:index' %}" class="transition hover:text-sand-300">{% tr "Xalqaro hamkorlik" %}</a></li>
             <li><a href="{% url 'news:index' %}" class="transition hover:text-sand-300">{% tr "Yangiliklar" %}</a></li>
+            <li><a href="{% url 'announcements:index' %}" class="transition hover:text-sand-300">{% tr "E'lonlar" %}</a></li>
             <li><a href="{% url 'events:index' %}" class="transition hover:text-sand-300">{% tr "Tadbirlar" %}</a></li>
             <li><a href="{% url 'gallery:index' %}" class="transition hover:text-sand-300">{% tr "Galereya" %}</a></li>
             <li><a href="{% url 'library:index' %}" class="transition hover:text-sand-300">{% tr "Kutubxona" %}</a></li>

@@ -3,6 +3,7 @@ from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
 from apps.achievements.models import Achievement
+from apps.announcements.models import Announcement
 from apps.events.models import Event
 from apps.gallery.models import GalleryAlbum
 from apps.history.models import HistoricalEvent, HistoricalPeriod
@@ -34,6 +35,7 @@ class StaticSitemap(Sitemap):
             "partnerships:index",
             "partnerships:projects",
             "news:index",
+            "announcements:index",
             "events:index",
             "gallery:index",
             "library:index",
@@ -97,6 +99,11 @@ class NewsSitemap(_PublishedSitemap):
         return NewsArticle.objects.public()
 
 
+class AnnouncementSitemap(_PublishedSitemap):
+    def items(self):
+        return Announcement.objects.public()
+
+
 class EventSitemap(_PublishedSitemap):
     def items(self):
         return Event.objects.public()
@@ -127,6 +134,7 @@ SITEMAPS = {
     "partnerships": PartnershipSitemap,
     "projects": ProjectSitemap,
     "news": NewsSitemap,
+    "announcements": AnnouncementSitemap,
     "events": EventSitemap,
     "gallery": GallerySitemap,
     "library": LibrarySitemap,

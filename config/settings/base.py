@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     "apps.achievements",
     "apps.partnerships",
     "apps.news",
+    "apps.announcements",
     "apps.events",
     "apps.gallery",
     "apps.library",

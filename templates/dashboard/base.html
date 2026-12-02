@@ -40,7 +40,8 @@
       <nav class="flex-1 overflow-y-auto p-3" aria-label="{% tr 'Boshqaruv navigatsiyasi' %}">
         <p class="px-3 pb-2 pt-3 text-[0.58rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "Asosiy" %}</p>
         <a href="{% url 'dashboard:home' %}" class="dash-link {% if request.resolver_match.url_name == 'home' %}is-active{% endif %}"><i data-lucide="layout-dashboard" class="h-4 w-4"></i>{% tr "Umumiy ko‘rinish" %}</a>
-        <a href="{% url 'dashboard:content' %}" class="dash-link {% if request.resolver_match.url_name == 'content' %}is-active{% endif %}"><i data-lucide="layers" class="h-4 w-4"></i>{% tr "Kontent" %}</a>
+        <a href="{% url 'dashboard:content' %}" class="dash-link {% if request.resolver_match.url_name == 'content' and request.GET.model != 'announcements' %}is-active{% endif %}"><i data-lucide="layers" class="h-4 w-4"></i>{% tr "Kontent" %}</a>
+        <a href="{% url 'dashboard:content' %}?model=announcements" class="dash-link {% if request.resolver_match.url_name == 'content' and request.GET.model == 'announcements' %}is-active{% endif %}"><i data-lucide="megaphone" class="h-4 w-4"></i>{% tr "E'lonlar" %}</a>
         <a href="{% url 'dashboard:review' %}" class="dash-link {% if request.resolver_match.url_name == 'review' %}is-active{% endif %}"><i data-lucide="clipboard-check" class="h-4 w-4"></i>{% tr "Tekshiruv navbati" %}</a>
         <a href="{% url 'dashboard:media' %}" class="dash-link {% if request.resolver_match.url_name == 'media' %}is-active{% endif %}"><i data-lucide="images" class="h-4 w-4"></i>{% tr "Suratlar" %}</a>
         <a href="{% url 'dashboard:sources' %}" class="dash-link {% if request.resolver_match.url_name == 'sources' %}is-active{% endif %}"><i data-lucide="database" class="h-4 w-4"></i>{% tr "Manbalar" %}</a>

@@ -7,6 +7,7 @@ single, reviewable source of truth. Historical content is never auto-translated.
 from django import template
 from django.utils.translation import get_language
 
+from .translations_announcements import ANNOUNCEMENT_LABELS_EXTRA
 from .translations_aria import ARIA_LABELS_EXTRA
 from .translations_auth import AUTH_LABELS_EXTRA
 from .translations_dashboard import DASHBOARD_LABELS_EXTRA
@@ -1538,6 +1539,8 @@ for _lang, _social_labels in SOCIAL_LABELS_EXTRA.items():
     PAGE_LABELS.setdefault(_lang, {}).update(_social_labels)
 for _lang, _legal_labels in LEGAL_LABELS_EXTRA.items():
     PAGE_LABELS.setdefault(_lang, {}).update(_legal_labels)
+for _lang, _announcement_labels in ANNOUNCEMENT_LABELS_EXTRA.items():
+    PAGE_LABELS.setdefault(_lang, {}).update(_announcement_labels)
 
 
 def _normalize_label(value):

@@ -92,8 +92,15 @@ IPv4 manzilni qo‘shing.
 ## Ommaviy bo'limlar
 
 Asosiy menyu: Bosh sahifa, Maktab, Tarix, Rahbariyat, Ustozlar, Yutuqlar,
-Xalqaro hamkorlik, Yangiliklar, Tadbirlar, Galereya, Kutubxona, Bog'lanish.
-Qidiruv butun sayt bo'ylab ishlaydi.
+Xalqaro hamkorlik, Yangiliklar, E'lonlar, Tadbirlar, Galereya, Kutubxona,
+Bog'lanish. Qidiruv butun sayt bo'ylab ishlaydi.
+
+**E'lonlar** bo'limi `/elonlar/` manzilida. E'lonlar bazada `Announcement`
+modelida saqlanadi; Django admin va boshqaruv panelining **Kontent** bo'limida
+qo'shiladi, tahrirlanadi va o'chiriladi. Har bir e'lon toifasi, muhimlik
+belgisi, amal qilish muddati va ixtiyoriy tashqi havolaga ega. Nashr qilingan,
+tekshirilgan va ruxsat berilgan e'lonlargina ommaviy sahifada ko'rinadi;
+muddati o'tgan e'lonlar avtomatik yashiriladi.
 
 Bitiruvchilar, ommaviy hujjatlar va manbalar auditi ommaviy menyudan olib
 tashlangan; ular faqat boshqaruv paneli va admin orqali yuritiladi. Bu
@@ -186,9 +193,9 @@ qo‘shing; `.env` dagi `SITE_URL` ham shu manzilga mos bo‘lsin.
 
 ## Testlar
 
-Joriy natija: **81 test OK**. Testlar nashr workflow'i, ustoz holati, seed
+Joriy natija: **88 test OK**. Testlar nashr workflow'i, ustoz holati, seed
 natijalari, manba havolalari, o'quvchi ismlarining ommaviy sahifalarda yo'qligi,
-qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, Google’ni tasdiqlangan email bo‘yicha avtomatik ulash, email to‘qnashuvi xavfsizligi, ochiq maxfiylik va foydalanish shartlari sahifalari, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
+qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, Google’ni tasdiqlangan email bo‘yicha avtomatik ulash, email to‘qnashuvi xavfsizligi, ochiq maxfiylik va foydalanish shartlari sahifalari, E'lonlar sahifasi va uning boshqaruvi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
 tiklash, brendlangan HTML email va inline logotip, parol kuchi indikatori, email havolasi, profil va avatar, admin belgisi,
 sitemap/robots/favicon, bazadagi media saqlash, bog'lanish formasi
 autentifikatsiyasi, maxfiy fayl yo'lidan chiqishning bloklanishi, ro'yxatdan
@@ -198,7 +205,8 @@ o'tish va email/nikname bilan kirishni qamrab oladi.
 
 ```
 apps/            Django ilovalari (core, school, history, leadership, teachers,
-                 achievements, partnerships, gallery, library, dashboard, ...)
+                 achievements, partnerships, news, announcements, gallery,
+                 library, dashboard, ...)
 config/          sozlamalar, URL va WSGI/ASGI
 templates/       barcha ommaviy va dashboard shablonlari
 static/          design system, vendor, shriftlar, Tailwind build

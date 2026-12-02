@@ -6,6 +6,7 @@ from django.utils import timezone
 from django.utils.text import slugify
 
 from apps.achievements.models import Achievement
+from apps.announcements.models import Announcement
 from apps.core.models import (
     ApprovalStatus,
     MediaAsset,
@@ -246,6 +247,45 @@ class NewsForm(ContentAdminForm):
             "body": "Matn",
             "author_name": "Muallif",
             "is_featured": "Tanlangan",
+            "published_at": "E'lon sanasi",
+            "source_note": "Manba / tahririy izoh",
+        }
+
+
+class AnnouncementForm(ContentAdminForm):
+    media_field = "cover"
+
+    class Meta:
+        model = Announcement
+        fields = [
+            "title",
+            "category",
+            "excerpt",
+            "body",
+            "is_pinned",
+            "expires_at",
+            "link_url",
+            "link_label",
+            "published_at",
+            "source_note",
+        ]
+        widgets = {
+            "excerpt": forms.Textarea(attrs={"rows": 3}),
+            "body": forms.Textarea(attrs={"rows": 9}),
+            "expires_at": forms.DateInput(attrs={"type": "date"}),
+            "published_at": forms.DateTimeInput(
+                attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"
+            ),
+        }
+        labels = {
+            "title": "Sarlavha",
+            "category": "Toifa",
+            "excerpt": "Qisqa izoh",
+            "body": "Matn",
+            "is_pinned": "Muhim (yuqorida)",
+            "expires_at": "Amal qilish muddati",
+            "link_url": "Batafsil havola",
+            "link_label": "Havola matni",
             "published_at": "E'lon sanasi",
             "source_note": "Manba / tahririy izoh",
         }

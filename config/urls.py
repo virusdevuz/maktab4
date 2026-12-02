@@ -41,6 +41,7 @@ urlpatterns = [
     path("yutuqlar/", include("apps.achievements.urls")),
     path("xalqaro/", include("apps.partnerships.urls")),
     path("yangiliklar/", include("apps.news.urls")),
+    path("elonlar/", include("apps.announcements.urls")),
     path("tadbirlar/", include("apps.events.urls")),
     path("galereya/", include("apps.gallery.urls")),
     path("kutubxona/", include("apps.library.urls")),

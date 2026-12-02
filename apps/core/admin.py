@@ -8,6 +8,7 @@ from django.contrib import admin
 from apps.accounts.models import UserProfile
 from apps.achievements.models import Achievement, AchievementCategory
 from apps.analytics.models import PageViewCounter, SearchQueryLog
+from apps.announcements.models import Announcement, AnnouncementCategory
 from apps.contact.models import ContactMessage
 from apps.documents.models import PublicDocument
 from apps.events.models import Event, EventCategory
@@ -184,6 +185,56 @@ class InternationalProjectAdmin(WorkflowAdmin):
     list_filter = ("status", "verification_status", "approval_status", "partner")
     search_fields = ("title", "summary", "description", "outcomes")
     prepopulated_fields = {"slug": ("title",)}
+
+
+@admin.register(AnnouncementCategory)
+class AnnouncementCategoryAdmin(admin.ModelAdmin):
+    list_display = ("name", "slug", "order")
+    prepopulated_fields = {"slug": ("name",)}
+
+
+@admin.register(Announcement)
+class AnnouncementAdmin(WorkflowAdmin):
+    list_display = (
+        "title",
+        "category",
+        "is_pinned",
+        "expires_at",
+        "status",
+        "verification_status",
+        "approval_status",
+        "published_at",
+    )
+    list_filter = (
+        "status",
+        "verification_status",
+        "approval_status",
+        "category",
+        "is_pinned",
+    )
+    search_fields = ("title", "excerpt", "body")
+    prepopulated_fields = {"slug": ("title",)}
+    fieldsets = (
+        (None, {"fields": ("title", "slug", "category", "is_pinned", "expires_at")}),
+        ("Matn", {"fields": ("excerpt", "body", "cover", "link_url", "link_label")}),
+        (
+            "Nashr",
+            {
+                "fields": (
+                    "status",
+                    "verification_status",
+                    "approval_status",
+                    "published_at",
+                    "verified_at",
+                    "approved_at",
+                    "verified_by",
+                    "approved_by",
+                    "source_note",
+                    "import_key",
+                )
+            },
+        ),
+    )
 
 
 @admin.register(NewsCategory)

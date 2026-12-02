@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}{{ announcement.title }}{% endblock %}
+
+{% block content %}
+<section class="page-hero pb-8">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'announcements:index' %}">{% tr "E'lonlar" %}</a><span>/</span><span>{{ announcement.title|truncatechars:44 }}</span></nav>
+    <div class="mt-8 max-w-4xl">
+      <div class="flex flex-wrap items-center gap-2">
+        {% if announcement.category %}<a href="{% url 'announcements:category' announcement.category.slug %}" class="chip chip-gold">{{ announcement.category.name }}</a>{% endif %}
+        <span class="chip">{% if announcement.published_at %}{{ announcement.published_at|date:"d.m.Y" }}{% else %}{% tr "Sana ko‘rsatilmagan" %}{% endif %}</span>
+        {% if announcement.is_pinned %}<span class="chip"><i data-lucide="pin" class="h-3 w-3"></i>{% tr "Muhim" %}</span>{% endif %}
+      </div>
+      <h1 class="display-xl mt-6 text-balance">{{ announcement.title }}</h1>
+      <p class="lead mt-6">{{ announcement.excerpt }}</p>
+    </div>
+  </div>
+</section>
+
+{% if announcement.cover and announcement.cover.public and announcement.cover.file %}
+<section class="container-page">
+  <figure class="overflow-hidden rounded-[2rem] border border-ink-900/10 dark:border-white/10">
+    <img src="{{ announcement.cover.file.url }}" alt="{{ announcement.cover.alt_text }}" class="max-h-[32rem] w-full object-cover">
+    {% if announcement.cover.caption %}<figcaption class="bg-white/40 px-5 py-3 text-xs text-ink-500 dark:bg-white/5 dark:text-ink-400">{{ announcement.cover.caption }}{% if announcement.cover.credit %} · {{ announcement.cover.credit }}{% endif %}</figcaption>{% endif %}
+  </figure>
+</section>
+{% endif %}
+
+<section class="section pt-10">
+  <div class="container-page grid gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-20">
+    <article>
+      <div class="prose-school">{% if announcement.body %}{{ announcement.body|linebreaks }}{% else %}<p>{{ announcement.excerpt }}</p>{% endif %}</div>
+      {% if announcement.link_url %}
+      <div class="mt-8">
+        <a href="{{ announcement.link_url }}" class="btn-gold" target="_blank" rel="noopener noreferrer">
+          {% if announcement.link_label %}{{ announcement.link_label }}{% else %}{% tr "Batafsil havola" %}{% endif %} <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+        </a>
+      </div>
+      {% endif %}
+    </article>
+    <aside>
+      <div class="card p-6 lg:sticky lg:top-28">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-ink-400">{% tr "E'lon haqida" %}</p>
+        <dl class="mt-4 grid gap-4 text-sm">
+          <div><dt class="text-xs text-ink-400">{% tr "Nashr sanasi" %}</dt><dd class="mt-1 font-bold">{% if announcement.published_at %}{{ announcement.published_at|date:"d.m.Y" }}{% else %}{% tr "Sana ko‘rsatilmagan" %}{% endif %}</dd></div>
+          <div><dt class="text-xs text-ink-400">{% tr "Amal qiladi" %}</dt><dd class="mt-1 font-bold">{% if announcement.expires_at %}{{ announcement.expires_at|date:"d.m.Y" }}{% else %}{% tr "Muddatsiz" %}{% endif %}</dd></div>
+          {% if announcement.category %}<div><dt class="text-xs text-ink-400">{% tr "Toifa" %}</dt><dd class="mt-1 font-bold">{{ announcement.category.name }}</dd></div>{% endif %}
+        </dl>
+        <a href="{% url 'announcements:index' %}" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-jade-700 hover:underline dark:text-jade-300"><i data-lucide="arrow-left" class="h-4 w-4"></i>{% tr "Barcha e'lonlar" %}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% if related %}
+<section class="section border-t border-ink-900/10 pt-12 dark:border-white/10">
+  <div class="container-page">
+    <p class="eyebrow">{% tr "Yana o‘qing" %}</p>
+    <h2 class="display-lg mt-5">{% tr "Tegishli" %} <em class="font-normal italic text-sand-700 dark:text-sand-400">{% tr "e'lonlar." %}</em></h2>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {% for item in related %}
+      <a href="{{ item.get_absolute_url }}" class="card card-hover flex flex-col p-6">
+        <p class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-ink-400">{{ item.published_at|date:"d.m.Y" }}</p>
+        <h3 class="display-sm mt-3">{{ item.title }}</h3>
+        <p class="mt-3 line-clamp-2 text-sm leading-6 text-ink-500 dark:text-ink-400">{{ item.excerpt }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

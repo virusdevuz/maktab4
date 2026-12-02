@@ -112,7 +112,7 @@ def site_map(request):
         ("Tarix", [("history:index", "Tarixiy xronika"), ("history:timeline", "Vaqt chizig'i")]),
         ("Jamoa", [("leadership:index", "Rahbariyat arxivi"), ("teachers:index", "Ustozlar")]),
         ("Natijalar", [("achievements:index", "Yutuqlar"), ("partnerships:index", "Xalqaro hamkorlik"), ("partnerships:projects", "Xalqaro loyihalar")]),
-        ("Hayot", [("news:index", "Yangiliklar"), ("events:index", "Tadbirlar"), ("gallery:index", "Galereya")]),
+        ("Hayot", [("news:index", "Yangiliklar"), ("announcements:index", "E'lonlar"), ("events:index", "Tadbirlar"), ("gallery:index", "Galereya")]),
         (
             "Resurslar",
             [

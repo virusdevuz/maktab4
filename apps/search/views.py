@@ -5,6 +5,7 @@ from django.db.models import Q
 from django.shortcuts import render
 
 from apps.achievements.models import Achievement
+from apps.announcements.models import Announcement
 from apps.events.models import Event
 from apps.gallery.models import GalleryAlbum
 from apps.history.models import HistoricalEvent, HistoricalPeriod
@@ -81,6 +82,10 @@ def search(request):
         if kind in ("all", "life"):
             for obj in NewsArticle.objects.public().filter(Q(title__icontains=q) | Q(excerpt__icontains=q) | Q(body__icontains=q))[:8]:
                 results.append(_hit("Yangilik", obj.title, obj.get_absolute_url(), obj.excerpt, ""))
+            for obj in Announcement.objects.public().filter(
+                Q(title__icontains=q) | Q(excerpt__icontains=q) | Q(body__icontains=q)
+            )[:8]:
+                results.append(_hit("E'lon", obj.title, obj.get_absolute_url(), obj.excerpt, ""))
             for obj in Event.objects.public().filter(Q(title__icontains=q) | Q(description__icontains=q) | Q(location__icontains=q))[:8]:
                 results.append(_hit("Tadbir", obj.title, obj.get_absolute_url(), obj.excerpt or obj.description, obj.date_text))
             for obj in GalleryAlbum.objects.public().filter(Q(title__icontains=q) | Q(description__icontains=q))[:6]:
