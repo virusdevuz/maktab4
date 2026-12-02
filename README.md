@@ -156,6 +156,9 @@ Muhim qoidalar:
   fayllarini istisno qiladi. Secret’ni kodga yoki GitHub’ga yozmang.
 - Migratsiyadan keyin `django.contrib.sites` yozuvi `SITE_URL` asosida
   yangilanadi. Productionda avval `python manage.py migrate` ishlating.
+- CSP `form-action` Google’ning OAuth sahifasiga yo‘naltirishga ruxsat beradi
+  (`https://accounts.google.com`). Bu ruxsat faqat Google kalitlari
+  sozlanganida qo‘shiladi; aks holda forma faqat saytning o‘ziga yuboriladi.
 
 Lokal sinov uchun Google Cloud Console’da alohida OAuth client yarating va
 redirect URI sifatida `http://127.0.0.1:8000/accounts/google/login/callback/`
@@ -170,7 +173,7 @@ qo‘shing; `.env` dagi `SITE_URL` ham shu manzilga mos bo‘lsin.
 
 ## Testlar
 
-Joriy natija: **68 test OK**. Testlar nashr workflow'i, ustoz holati, seed
+Joriy natija: **70 test OK**. Testlar nashr workflow'i, ustoz holati, seed
 natijalari, manba havolalari, o'quvchi ismlarining ommaviy sahifalarda yo'qligi,
 qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, email to‘qnashuvi xavfsizligi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
 tiklash, brendlangan HTML email va inline logotip, parol kuchi indikatori, email havolasi, profil va avatar, admin belgisi,

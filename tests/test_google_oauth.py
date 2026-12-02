@@ -66,6 +66,23 @@ class GoogleOAuthTests(TestCase):
             self.assertContains(response, "accounts/google/login/")
             self.assertContains(response, "csrfmiddlewaretoken")
 
+    @override_settings(**GOOGLE_TEST_SETTINGS)
+    def test_csp_allows_google_oauth_redirect(self):
+        response = self.client.get(reverse("accounts:login"))
+
+        self.assertIn(
+            "form-action 'self' https://accounts.google.com",
+            response["Content-Security-Policy"],
+        )
+
+    def test_csp_keeps_form_action_restricted_without_google(self):
+        with self.settings(GOOGLE_CLIENT_ID="", GOOGLE_CLIENT_SECRET=""):
+            response = self.client.get(reverse("accounts:login"))
+
+        csp = response["Content-Security-Policy"]
+        self.assertIn("form-action 'self'", csp)
+        self.assertNotIn("accounts.google.com", csp)
+
     def test_allauth_entry_pages_redirect_to_school_pages(self):
         login_response = self.client.get("/accounts/login/")
         register_response = self.client.get("/accounts/signup/")

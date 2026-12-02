@@ -94,7 +94,10 @@ sahifalarida Google tugmasi bor; u faqat `.env` dagi `GOOGLE_CLIENT_ID` va
 tasdiqlangan email olinadi. Yangi Google foydalanuvchisi oddiy foydalanuvchi
 bo‘ladi. Mavjud email bilan akkaunt avtomatik bog‘lanmaydi: foydalanuvchi
 parol bilan kirib, profil sahifasidan Google’ni ulaydi. Production callback
-manzili: `https://4-school.uz/accounts/google/login/callback/`.
+manzili: `https://4-school.uz/accounts/google/login/callback/`. CSP
+`form-action` Google OAuth sahifasiga yo‘naltirishga ruxsat beradi; bu ruxsat
+faqat Google kalitlari sozlanganida qo‘shiladi. Aks holda Chrome formani
+bloklab, tugma bosilganda hech narsa sodir bo‘lmagandek ko‘rinadi.
 
 ## Admin panel va huquqlar
 
@@ -151,7 +154,7 @@ python manage.py check
 System check identified no issues (0 silenced).
 
 python manage.py test tests
-Ran 68 tests - OK
+Ran 70 tests - OK
 ```
 
 Testlar workflow, ustoz holati, seed natijalari, manba havolalari, maxfiylik,
