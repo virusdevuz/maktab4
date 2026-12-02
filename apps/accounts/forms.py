@@ -254,8 +254,7 @@ class SchoolSocialSignupForm(SocialSignupForm):
         if User.objects.filter(email__iexact=email).exists():
             raise ValidationError(
                 translate_label(
-                    "Bu email allaqachon ro‘yxatdan o‘tgan. Parol bilan kiring "
-                    "va profilingizdan Google akkauntni ulang."
+                    "Bu email allaqachon ro‘yxatdan o‘tgan. Parol bilan kiring."
                 )
             )
         return email

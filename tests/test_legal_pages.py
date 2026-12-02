@@ -82,7 +82,14 @@ class LegalPageTests(TestCase):
         self.assertContains(response, "uchinchi tomonlarga sotilmaydi")
         self.assertContains(response, "reklama maqsadida ulashilmaydi")
         self.assertContains(response, "Google API Services User Data Policy")
-        self.assertContains(response, "Google akkauntni profil sahifasidan uzish mumkin")
+        self.assertContains(
+            response,
+            "Google akkaunt o‘sha hisobga avtomatik ulanadi",
+        )
+        self.assertContains(
+            response,
+            "Google hisobingiz sozlamalarida bekor qilishingiz mumkin",
+        )
 
     def test_legal_pages_are_available_in_english(self):
         privacy = self.client.get("/privacy/", HTTP_ACCEPT_LANGUAGE="en")

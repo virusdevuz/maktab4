@@ -5,6 +5,7 @@ from django.contrib.auth import get_user_model
 from django.test import RequestFactory, TestCase, override_settings
 from django.urls import reverse
 
+from allauth.account.models import EmailAddress
 from allauth.core.exceptions import ImmediateHttpResponse
 from allauth.socialaccount.models import SocialAccount, SocialLogin
 
@@ -98,8 +99,8 @@ class GoogleOAuthTests(TestCase):
             fetch_redirect_response=False,
         )
 
-    def test_existing_email_is_not_auto_linked(self):
-        User.objects.create_user(
+    def test_existing_email_is_auto_linked_after_verified_google_login(self):
+        user = User.objects.create_user(
             username="local-user",
             email="same@example.com",
             password="StrongPass-123!",
@@ -110,16 +111,56 @@ class GoogleOAuthTests(TestCase):
             first_name="Google",
             last_name="Person",
         )
-        sociallogin = SocialLogin(user=social_user)
+        sociallogin = SocialLogin(
+            user=social_user,
+            account=SocialAccount(provider="google", uid="google-existing-uid"),
+            email_addresses=[
+                EmailAddress(email="same@example.com", verified=True),
+            ],
+        )
+        request = RequestFactory().get("/accounts/google/login/")
+        request.session = {}
+        adapter = SchoolSocialAccountAdapter()
+
+        with patch("apps.accounts.adapters.messages.success") as success:
+            adapter.pre_social_login(request, sociallogin)
+
+        self.assertEqual(sociallogin.user, user)
+        self.assertTrue(sociallogin.is_existing)
+        self.assertTrue(user.check_password("StrongPass-123!"))
+        self.assertTrue(
+            SocialAccount.objects.filter(
+                user=user,
+                provider="google",
+                uid="google-existing-uid",
+            ).exists()
+        )
+        success.assert_called_once()
+
+    def test_unverified_google_email_is_not_auto_linked(self):
+        User.objects.create_user(
+            username="local-user",
+            email="same@example.com",
+            password="StrongPass-123!",
+        )
+        sociallogin = SocialLogin(
+            user=User(username="", email="same@example.com"),
+            account=SocialAccount(provider="google", uid="google-unverified-uid"),
+            email_addresses=[
+                EmailAddress(email="same@example.com", verified=False),
+            ],
+        )
         request = RequestFactory().get("/accounts/google/login/")
         adapter = SchoolSocialAccountAdapter()
 
-        self.assertFalse(adapter.is_auto_signup_allowed(request, sociallogin))
         with patch("apps.accounts.adapters.messages.error") as error:
             with self.assertRaises(ImmediateHttpResponse) as raised:
                 adapter.pre_social_login(request, sociallogin)
 
         self.assertEqual(raised.exception.response.url, reverse("accounts:login"))
+        self.assertFalse(
+            SocialAccount.objects.filter(uid="google-unverified-uid").exists()
+        )
         error.assert_called_once()
 
     def test_connect_does_not_steal_another_accounts_email(self):
@@ -134,7 +175,10 @@ class GoogleOAuthTests(TestCase):
             password="StrongPass-123!",
         )
         social_user = User(username="", email="other@example.com")
-        sociallogin = SocialLogin(user=social_user)
+        sociallogin = SocialLogin(
+            user=social_user,
+            account=SocialAccount(provider="google", uid="google-other-uid"),
+        )
         request = RequestFactory().get("/accounts/google/login/?process=connect")
         request.user = current_user
         adapter = SchoolSocialAccountAdapter()
@@ -150,31 +194,18 @@ class GoogleOAuthTests(TestCase):
         error.assert_called_once()
 
     @override_settings(**GOOGLE_TEST_SETTINGS)
-    def test_connected_google_account_can_be_disconnected_from_profile(self):
+    def test_profile_has_no_manual_google_connect_action(self):
         user = User.objects.create_user(
-            username="connected-user",
-            email="connected@example.com",
+            username="regular-user",
+            email="regular@example.com",
             password="StrongPass-123!",
         )
-        SocialAccount.objects.create(user=user, provider="google", uid="google-uid")
         self.client.force_login(user)
 
         response = self.client.get(reverse("accounts:profile"))
 
-        self.assertContains(response, "Google akkauntni uzish")
-        self.assertContains(
-            response,
-            f'action="{reverse("socialaccount_connections")}"',
-        )
-
-        account = SocialAccount.objects.get(user=user, provider="google")
-        response = self.client.post(
-            reverse("socialaccount_connections"),
-            {"account": account.pk},
-        )
-
-        self.assertEqual(response.status_code, 302)
-        self.assertFalse(SocialAccount.objects.filter(pk=account.pk).exists())
+        self.assertNotContains(response, "Google akkauntni ulash")
+        self.assertNotContains(response, "accounts/google/login/?process=connect")
 
     def test_new_google_user_is_a_regular_user_with_profile(self):
         social_user = User(

@@ -149,11 +149,18 @@ Muhim qoidalar:
 - Google’dan kelgan ism, familiya va tasdiqlangan email saqlanadi.
 - Yangi Google foydalanuvchisi oddiy **Foydalanuvchi** bo‘ladi; administrator
   yoki o‘qituvchi huquqi avtomatik berilmaydi.
-- Mavjud email/password akkaunti Google emailiga avtomatik bog‘lanmaydi.
-  Bunday foydalanuvchi avval parol bilan kiradi, so‘ng profil sahifasidagi
-  **“Google akkauntni ulash”** tugmasi orqali Google’ni ulaydi. Ulangan
-  akkauntni xuddi shu sahifadagi **“Google akkauntni uzish”** tugmasi bilan
-  uzish mumkin.
+- Google’dan olingan tasdiqlangan email mavjud akkaunt emailiga mos kelsa,
+  Google akkaunt o‘sha hisobga **avtomatik ulanadi** va foydalanuvchi parolsiz
+  kiradi. Profil sahifasida qo‘lda ulash talab qilinmaydi.
+- Google emaili tasdiqlanmagan bo‘lsa yoki bitta emailga bir nechta akkaunt
+  mos kelsa, xavfsizlik uchun avtomatik ulash bloklanadi.
+- Google akkauntga berilgan ruxsatni Google hisobingiz sozlamalarida bekor
+  qilish mumkin; akkauntni o‘chirish uchun bog‘lanish sahifasidan murojaat
+  qilinadi.
+- **Xavfsizlik eslatmasi:** saytda lokal email tasdiqlash o‘chirilgan
+  (`ACCOUNT_EMAIL_VERIFICATION="none"`). Shu sabab avtomatik ulash
+  Google’ning tasdiqlangan emailiga tayanadi; admin/staff akkauntlar uchun
+  qo‘shimcha himoya (masalan, email tasdiqlash) tavsiya etiladi.
 - Client Secret faqat `.env` da saqlanadi; `.gitignore` `.env` va `.env.*`
   fayllarini istisno qiladi. Secret’ni kodga yoki GitHub’ga yozmang.
 - Migratsiyadan keyin `django.contrib.sites` yozuvi `SITE_URL` asosida
@@ -179,9 +186,9 @@ qo‘shing; `.env` dagi `SITE_URL` ham shu manzilga mos bo‘lsin.
 
 ## Testlar
 
-Joriy natija: **80 test OK**. Testlar nashr workflow'i, ustoz holati, seed
+Joriy natija: **81 test OK**. Testlar nashr workflow'i, ustoz holati, seed
 natijalari, manba havolalari, o'quvchi ismlarining ommaviy sahifalarda yo'qligi,
-qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, email to‘qnashuvi xavfsizligi, ochiq maxfiylik va foydalanish shartlari sahifalari, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
+qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, Google’ni tasdiqlangan email bo‘yicha avtomatik ulash, email to‘qnashuvi xavfsizligi, ochiq maxfiylik va foydalanish shartlari sahifalari, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
 tiklash, brendlangan HTML email va inline logotip, parol kuchi indikatori, email havolasi, profil va avatar, admin belgisi,
 sitemap/robots/favicon, bazadagi media saqlash, bog'lanish formasi
 autentifikatsiyasi, maxfiy fayl yo'lidan chiqishning bloklanishi, ro'yxatdan

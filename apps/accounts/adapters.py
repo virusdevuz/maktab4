@@ -1,17 +1,20 @@
 """Social account adapter for the school's Google OAuth flow.
 
-The adapter deliberately does not auto-connect a Google identity to an
-existing local account.  A person who registered with email/password must
-sign in first and connect Google from the profile page.
+Google accounts are connected automatically when Google supplies a verified
+email address that matches an existing local account.  This keeps the normal
+email/password login working while letting people use Google without a manual
+"connect account" step.
 """
 from django.contrib import messages
 from django.contrib.auth import get_user_model
+from django.db import IntegrityError
 from django.shortcuts import redirect
 from django.urls import reverse
 
 from allauth.core.exceptions import ImmediateHttpResponse
 from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
 
+from apps.core.models import AuditLog
 from apps.core.templatetags.ui import translate_label
 
 from .models import UserProfile
@@ -27,9 +30,25 @@ class SchoolSocialAccountAdapter(DefaultSocialAccountAdapter):
         user.username = ""
         return user
 
+    @staticmethod
+    def _email_is_verified(sociallogin, email):
+        """Trust only an email that Google itself marked as verified."""
+        addresses = [
+            address
+            for address in sociallogin.email_addresses
+            if address.email and address.email.lower() == email.lower()
+        ]
+        if addresses:
+            return any(address.verified for address in addresses)
+
+        account = getattr(sociallogin, "account", None)
+        extra_data = getattr(account, "extra_data", {}) or {}
+        value = extra_data.get("email_verified", extra_data.get("verified_email"))
+        return value is True or str(value).lower() in {"true", "1", "yes"}
+
     def pre_social_login(self, request, sociallogin):
-        """Stop an email collision before allauth can create a duplicate."""
-        if sociallogin.is_existing:
+        """Connect a verified Google email to an existing local account."""
+        if sociallogin.is_existing or getattr(sociallogin, "account", None) is None:
             return
 
         email = (sociallogin.user.email or "").strip()
@@ -37,9 +56,12 @@ class SchoolSocialAccountAdapter(DefaultSocialAccountAdapter):
             return
 
         current_user = getattr(request, "user", None)
-        existing = User.objects.filter(email__iexact=email)
+        matches = list(User.objects.filter(email__iexact=email)[:2])
+
         if current_user is not None and current_user.is_authenticated:
-            if existing.exclude(pk=current_user.pk).exists():
+            # A signed-in person may connect their own Google account, but
+            # must never attach a Google identity that belongs to someone else.
+            if any(user.pk != current_user.pk for user in matches):
                 messages.error(
                     request,
                     translate_label(
@@ -50,15 +72,69 @@ class SchoolSocialAccountAdapter(DefaultSocialAccountAdapter):
                 raise ImmediateHttpResponse(redirect("accounts:profile"))
             return
 
-        if existing.exists():
+        if not matches:
+            return
+
+        if len(matches) > 1:
             messages.error(
                 request,
                 translate_label(
-                    "Bu email bilan akkaunt mavjud. Avval parol bilan kiring, "
-                    "so‘ng profilingizdan Google akkauntni ulang."
+                    "Bu email bilan bir nechta akkaunt mavjud. "
+                    "Administratorga murojaat qiling."
                 ),
             )
             raise ImmediateHttpResponse(redirect("accounts:login"))
+
+        existing = matches[0]
+        if not existing.is_active:
+            messages.error(
+                request,
+                translate_label(
+                    "Bu akkaunt faol emas. Administratorga murojaat qiling."
+                ),
+            )
+            raise ImmediateHttpResponse(redirect("accounts:login"))
+
+        if not self._email_is_verified(sociallogin, email):
+            messages.error(
+                request,
+                translate_label(
+                    "Google email manzili tasdiqlanmagan. "
+                    "Google akkauntni ulab bo‘lmadi."
+                ),
+            )
+            raise ImmediateHttpResponse(redirect("accounts:login"))
+
+        sociallogin.user = existing
+        sociallogin.account.user = existing
+        try:
+            sociallogin.account.save()
+        except IntegrityError:
+            messages.error(
+                request,
+                translate_label(
+                    "Google akkauntni ulashda xatolik yuz berdi. "
+                    "Qayta urinib ko‘ring."
+                ),
+            )
+            raise ImmediateHttpResponse(redirect("accounts:login"))
+
+        try:
+            AuditLog.log(
+                existing,
+                "google_auto_connect",
+                existing,
+                f"Google akkaunti avtomatik ulandi: {email}",
+            )
+        except Exception:
+            # An audit-log failure must never block an otherwise valid login.
+            pass
+        messages.success(
+            request,
+            translate_label(
+                "Google akkaunt mavjud hisobingizga avtomatik ulandi."
+            ),
+        )
 
     def is_auto_signup_allowed(self, request, sociallogin):
         email = (sociallogin.user.email or "").strip()
@@ -68,8 +144,8 @@ class SchoolSocialAccountAdapter(DefaultSocialAccountAdapter):
 
     def save_user(self, request, sociallogin, form=None):
         user = super().save_user(request, sociallogin, form)
-        # Google accounts are ordinary users.  Staff/superuser rights are only
-        # granted deliberately from the dashboard.
+        # New Google accounts are ordinary users.  Staff/superuser rights are
+        # only granted deliberately from the dashboard.
         user.is_staff = False
         user.is_superuser = False
         user.email = (user.email or "").strip().lower()

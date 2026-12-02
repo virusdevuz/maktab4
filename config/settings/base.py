@@ -162,9 +162,11 @@ SOCIALACCOUNT_PROVIDERS = {
 SOCIALACCOUNT_QUERY_EMAIL = True
 SOCIALACCOUNT_EMAIL_REQUIRED = True
 SOCIALACCOUNT_AUTO_SIGNUP = True
-# Never attach a Google identity to a local account just because the email
-# matches.  Existing accounts must sign in with their password first and
-# connect Google explicitly from the profile page.
+# SchoolSocialAccountAdapter connects a Google account automatically when
+# Google supplies a verified email matching an existing local account.  Keep
+# allauth's own email-authentication path disabled: it wipes the local
+# password when the local email was never verified, which would break the
+# project's normal email/password login.
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = False
 SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = False
 SOCIALACCOUNT_LOGIN_ON_GET = False
