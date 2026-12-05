@@ -17,7 +17,7 @@
       {% for image in images %}
       <figure class="card group break-inside-avoid overflow-hidden p-0">
         <button type="button" class="block w-full" data-lightbox-src="{{ image.asset.file.url }}" data-lightbox-alt="{{ image.asset.alt_text }}" data-lightbox-caption="{{ image.caption|default:image.asset.caption }}" aria-label="{% tr 'Suratni kattalashtirish' %}: {{ image.asset.alt_text }}">
-          <img src="{{ image.asset.file.url }}" alt="{{ image.asset.alt_text }}" class="w-full object-cover transition duration-700 group-hover:scale-[1.02]" loading="lazy">
+          <img src="{% image_url image.asset 800 %}" alt="{{ image.asset.alt_text }}" class="w-full object-cover transition duration-700 group-hover:scale-[1.02]" loading="lazy">
         </button>
         <figcaption class="px-4 py-3 text-[0.7rem] leading-5 text-ink-500 dark:text-ink-400">{{ image.caption|default:image.asset.caption|default:image.album.title }}</figcaption>
       </figure>

@@ -16,7 +16,7 @@
       <input type="hidden" name="turi" value="{{ active_type }}">
       <button type="submit" class="btn-gold shrink-0"><i data-lucide="search" class="h-4 w-4"></i>{% tr "Izlash" %}</button>
     </form>
-    <div class="mt-6 flex flex-wrap gap-2">{% for key, label in type_labels.items %}<a href="?q={{ q|urlencode }}&turi={{ key }}" class="chip {% if active_type == key %}chip-gold{% endif %}">{{ label }}</a>{% endfor %}</div>
+    <div class="mt-6 flex flex-wrap gap-2">{% for key, label in type_labels.items %}<a href="?q={{ q|urlencode }}&turi={{ key }}" class="chip {% if active_type == key %}chip-gold{% endif %}">{% tr label %}</a>{% endfor %}</div>
   </div>
 </section>
 

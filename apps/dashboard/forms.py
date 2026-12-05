@@ -6,7 +6,7 @@ from django.utils import timezone
 from django.utils.text import slugify
 
 from apps.achievements.models import Achievement
-from apps.announcements.models import Announcement
+from apps.announcements.models import Announcement, AnnouncementCategory
 from apps.core.models import (
     ApprovalStatus,
     MediaAsset,
@@ -272,7 +272,9 @@ class AnnouncementForm(ContentAdminForm):
         widgets = {
             "excerpt": forms.Textarea(attrs={"rows": 3}),
             "body": forms.Textarea(attrs={"rows": 9}),
-            "expires_at": forms.DateInput(attrs={"type": "date"}),
+            "expires_at": forms.DateTimeInput(
+                attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"
+            ),
             "published_at": forms.DateTimeInput(
                 attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"
             ),
@@ -289,6 +291,25 @@ class AnnouncementForm(ContentAdminForm):
             "published_at": "E'lon sanasi",
             "source_note": "Manba / tahririy izoh",
         }
+
+
+class AnnouncementCategoryForm(forms.ModelForm):
+    class Meta:
+        model = AnnouncementCategory
+        fields = ["name", "order"]
+        widgets = {
+            "name": forms.TextInput(attrs={"placeholder": "Masalan, Ota-onalar"}),
+            "order": forms.NumberInput(attrs={"min": 0}),
+        }
+        labels = {
+            "name": "Toifa nomi",
+            "order": "Tartib",
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs.setdefault("class", "field")
 
 
 class EventForm(ContentAdminForm):

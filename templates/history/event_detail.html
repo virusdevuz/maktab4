@@ -15,7 +15,7 @@
       <div class="card overflow-hidden p-0">
         <div class="relative aspect-[4/3] bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900">
           {% if event.image and event.image.public and event.image.file %}
-          <img src="{{ event.image.file.url }}" alt="{{ event.image.alt_text }}" class="h-full w-full object-cover">
+          <img src="{% image_url event.image 800 %}" alt="{{ event.image.alt_text }}" class="h-full w-full object-cover">
           {% else %}
           <div class="grid h-full place-items-center"><span class="font-display text-7xl text-sand-300/70">{{ event.year|default:"4" }}</span></div>
           {% endif %}

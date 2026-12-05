@@ -5,9 +5,9 @@ many small editorial apps. Personal-data fields stay admin-only.
 """
 from django.contrib import admin
 
-from apps.accounts.models import UserProfile
+from apps.accounts.models import UserProfile, UserSession
 from apps.achievements.models import Achievement, AchievementCategory
-from apps.analytics.models import PageViewCounter, SearchQueryLog
+from apps.analytics.models import PageViewCounter, PageViewReferrer, SearchQueryLog
 from apps.announcements.models import Announcement, AnnouncementCategory
 from apps.contact.models import ContactMessage
 from apps.documents.models import PublicDocument
@@ -431,6 +431,14 @@ class UserProfileAdmin(admin.ModelAdmin):
     )
 
 
+@admin.register(UserSession)
+class UserSessionAdmin(admin.ModelAdmin):
+    list_display = ("user", "device", "last_seen", "created_at")
+    list_filter = ("last_seen",)
+    search_fields = ("user__username", "user__email", "user_agent")
+    readonly_fields = ("user", "session_key", "user_agent", "ip_hash", "created_at", "last_seen")
+
+
 @admin.register(PageViewCounter)
 class PageViewCounterAdmin(admin.ModelAdmin):
     list_display = ("path", "day", "count")
@@ -441,3 +449,10 @@ class PageViewCounterAdmin(admin.ModelAdmin):
 @admin.register(SearchQueryLog)
 class SearchQueryLogAdmin(admin.ModelAdmin):
     list_display = ("query", "language", "results_count", "created_at")
+
+
+@admin.register(PageViewReferrer)
+class PageViewReferrerAdmin(admin.ModelAdmin):
+    list_display = ("host", "day", "count")
+    list_filter = ("day",)
+    search_fields = ("host",)

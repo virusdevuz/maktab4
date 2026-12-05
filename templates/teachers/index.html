@@ -31,7 +31,7 @@
       <a href="{{ teacher.get_absolute_url }}" class="card card-hover group flex flex-col overflow-hidden p-0" data-reveal>
         <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-sand-200 via-white/50 to-jade-100 dark:from-sand-900 dark:via-ink-800 dark:to-jade-950">
           {% if teacher.image and teacher.image.public and teacher.image.file %}
-          <img src="{{ teacher.image.file.url }}" alt="{{ teacher.image.alt_text }}" class="h-full w-full object-cover grayscale transition duration-700 group-hover:grayscale-0" loading="lazy">
+          <img src="{% image_url teacher.image 800 %}" alt="{{ teacher.image.alt_text }}" class="h-full w-full object-cover grayscale transition duration-700 group-hover:grayscale-0" loading="lazy">
           {% else %}
           <div class="grid h-full place-items-center"><span class="font-display text-5xl font-semibold text-jade-900/40 dark:text-sand-200/30">{{ teacher.full_name|initials }}</span></div>
           {% endif %}

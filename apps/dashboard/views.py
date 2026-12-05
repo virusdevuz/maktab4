@@ -1,6 +1,7 @@
 """Custom editorial dashboard. Staff-only and permission-checked."""
 from __future__ import annotations
 
+import csv
 import mimetypes
 import secrets
 from datetime import timedelta
@@ -13,15 +14,16 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.views import redirect_to_login
 from django.core.exceptions import ValidationError
 from django.db.models import Count, Q, Sum
-from django.http import FileResponse, Http404
+from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from apps.achievements.models import Achievement
-from apps.analytics.models import PageViewCounter
-from apps.announcements.models import Announcement
+from apps.analytics.models import PageViewCounter, PageViewReferrer, SearchQueryLog
+from apps.announcements.models import Announcement, AnnouncementCategory
+from apps.announcements.services import archive_expired_announcements
 from apps.contact.models import ContactMessage
 from apps.core.models import (
     ApprovalStatus,
@@ -46,6 +48,7 @@ from apps.teachers.models import TeacherProfile
 
 from .forms import (
     AchievementForm,
+    AnnouncementCategoryForm,
     AnnouncementForm,
     EventForm,
     GalleryAlbumForm,
@@ -142,7 +145,19 @@ def _workflow_models():
 
 @staff_required
 def home(request):
+    archive_expired_announcements()
     today = timezone.localdate()
+    now = timezone.now()
+    expiring_announcements = Announcement.objects.filter(
+        status=PublicationStatus.PUBLISHED,
+        expires_at__gte=now,
+        expires_at__lte=now + timedelta(days=7),
+    ).order_by("expires_at")[:5]
+    recently_expired_announcements = Announcement.objects.filter(
+        status=PublicationStatus.ARCHIVED,
+        expires_at__gte=now - timedelta(days=7),
+        expires_at__lte=now,
+    ).order_by("-expires_at")[:5]
     week_ago = timezone.now() - timedelta(days=7)
     counts = {}
     for key, (label, model) in CONTENT_MODELS.items():
@@ -170,6 +185,8 @@ def home(request):
         "recent_audit": AuditLog.objects.select_related("user")[:8],
         "recent_batches": ImportBatch.objects.all()[:3],
         "recent_messages": ContactMessage.objects.all()[:5],
+        "expiring_announcements": expiring_announcements,
+        "recently_expired_announcements": recently_expired_announcements,
         "meta_title": "Boshqaruv paneli",
         "is_dashboard": True,
     }
@@ -178,6 +195,7 @@ def home(request):
 
 @staff_required
 def content(request):
+    archive_expired_announcements()
     model_key = request.GET.get("model", "history-events")
     if model_key not in CONTENT_MODELS:
         model_key = "history-events"
@@ -346,15 +364,61 @@ def analytics(request):
     )
     total = PageViewCounter.objects.aggregate(total=Sum("count"))["total"] or 0
     period_total = sum(row["total"] for row in daily)
+    week_start = today - timedelta(days=6)
+    previous_week_start = week_start - timedelta(days=7)
+    week_total = (
+        PageViewCounter.objects.filter(day__gte=week_start)
+        .aggregate(total=Sum("count"))["total"]
+        or 0
+    )
+    previous_week_total = (
+        PageViewCounter.objects.filter(
+            day__gte=previous_week_start, day__lt=week_start
+        ).aggregate(total=Sum("count"))["total"]
+        or 0
+    )
+    week_growth = (
+        round(((week_total - previous_week_total) / previous_week_total) * 100)
+        if previous_week_total
+        else (100 if week_total else 0)
+    )
+    top_referrers = (
+        PageViewReferrer.objects.filter(day__gte=start)
+        .values("host")
+        .annotate(total=Sum("count"))
+        .order_by("-total")[:10]
+    )
+    top_searches = (
+        SearchQueryLog.objects.filter(created_at__date__gte=start)
+        .values("query")
+        .annotate(total=Count("id"))
+        .order_by("-total", "query")[:10]
+    )
     context = {
         "daily": list(daily),
         "top_pages": top_pages,
+        "top_referrers": top_referrers,
+        "top_searches": top_searches,
         "total": total,
         "period_total": period_total,
+        "week_total": week_total,
+        "previous_week_total": previous_week_total,
+        "week_growth": week_growth,
         "meta_title": "Statistika",
         "is_dashboard": True,
     }
     return render(request, "dashboard/analytics.html", context)
+
+
+@staff_required
+def analytics_export(request):
+    response = HttpResponse(content_type="text/csv; charset=utf-8")
+    response["Content-Disposition"] = 'attachment; filename="4-maktab-statistika.csv"'
+    writer = csv.writer(response)
+    writer.writerow(["sana", "sahifa", "ko'rishlar"])
+    for row in PageViewCounter.objects.order_by("-day", "path")[:5000]:
+        writer.writerow([row.day.isoformat(), row.path, row.count])
+    return response
 
 
 @staff_required
@@ -578,6 +642,93 @@ def content_delete(request, model_key, pk):
     obj.delete()
     messages.success(request, f"{label} yozuvi o'chirildi.")
     return redirect(f"{reverse('dashboard:content')}?model={model_key}")
+
+
+@staff_required
+def announcement_categories(request):
+    categories = AnnouncementCategory.objects.annotate(
+        announcement_count=Count("announcements")
+    ).order_by("order", "name")
+    context = {
+        "categories": categories,
+        "meta_title": "E'lon toifalari",
+        "is_dashboard": True,
+    }
+    return render(request, "dashboard/announcement_categories.html", context)
+
+
+@staff_required
+def announcement_category_create(request):
+    if request.method == "POST":
+        form = AnnouncementCategoryForm(request.POST)
+        if form.is_valid():
+            category = form.save()
+            AuditLog.log(
+                request.user,
+                "announcement_category_create",
+                category,
+                f"E'lon toifasi yaratildi: {category.name}",
+            )
+            messages.success(request, "E'lon toifasi qo'shildi.")
+            return redirect("dashboard:announcement_categories")
+    else:
+        form = AnnouncementCategoryForm()
+    return render(
+        request,
+        "dashboard/announcement_category_form.html",
+        {
+            "form": form,
+            "is_create": True,
+            "meta_title": "E'lon toifasi qo'shish",
+            "is_dashboard": True,
+        },
+    )
+
+
+@staff_required
+def announcement_category_edit(request, pk):
+    category = get_object_or_404(AnnouncementCategory, pk=pk)
+    if request.method == "POST":
+        form = AnnouncementCategoryForm(request.POST, instance=category)
+        if form.is_valid():
+            category = form.save()
+            AuditLog.log(
+                request.user,
+                "announcement_category_edit",
+                category,
+                f"E'lon toifasi tahrirlandi: {category.name}",
+            )
+            messages.success(request, "E'lon toifasi yangilandi.")
+            return redirect("dashboard:announcement_categories")
+    else:
+        form = AnnouncementCategoryForm(instance=category)
+    return render(
+        request,
+        "dashboard/announcement_category_form.html",
+        {
+            "form": form,
+            "object": category,
+            "is_create": False,
+            "meta_title": "E'lon toifasi tahriri",
+            "is_dashboard": True,
+        },
+    )
+
+
+@staff_required
+@require_POST
+def announcement_category_delete(request, pk):
+    category = get_object_or_404(AnnouncementCategory, pk=pk)
+    name = category.name
+    category.delete()
+    AuditLog.log(
+        request.user,
+        "announcement_category_delete",
+        None,
+        f"E'lon toifasi o'chirildi: {name}",
+    )
+    messages.success(request, "E'lon toifasi o'chirildi.")
+    return redirect("dashboard:announcement_categories")
 
 
 @staff_required

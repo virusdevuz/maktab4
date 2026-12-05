@@ -34,7 +34,7 @@
       {% for profile in current %}
       <a href="{{ profile.get_absolute_url }}" class="card card-hover grid gap-6 p-6 sm:grid-cols-[8rem_1fr_auto] sm:items-center">
         <div class="avatar-initials aspect-square w-32 overflow-hidden">
-          {% if profile.image and profile.image.public and profile.image.file %}<img src="{{ profile.image.file.url }}" alt="{{ profile.image.alt_text }}" class="h-full w-full object-cover">{% else %}{{ profile.full_name|initials }}{% endif %}
+          {% if profile.image and profile.image.public and profile.image.file %}<img src="{% image_url profile.image 800 %}" alt="{{ profile.image.alt_text }}" class="h-full w-full object-cover">{% else %}{{ profile.full_name|initials }}{% endif %}
         </div>
         <div><span class="chip chip-jade">{% tr "Hozirgi rahbar" %}</span><h2 class="display-md mt-3">{{ profile.full_name }}</h2><p class="mt-1 text-sm font-semibold text-ink-500 dark:text-ink-400">{% tr profile.role_detail|default:profile.get_role_display %} · {{ profile.tenure }}</p></div>
         <span class="grid h-11 w-11 place-items-center rounded-full border border-ink-900/10 text-jade-700 dark:border-white/10 dark:text-jade-300"><i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
@@ -53,7 +53,7 @@
       <a href="{{ profile.get_absolute_url }}" class="card card-hover group flex flex-col overflow-hidden p-0" data-reveal>
         <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-sand-200 via-white/50 to-jade-100 dark:from-sand-900 dark:via-ink-800 dark:to-jade-950">
           {% if profile.image and profile.image.public and profile.image.file %}
-          <img src="{{ profile.image.file.url }}" alt="{{ profile.image.alt_text }}" class="h-full w-full object-cover grayscale transition duration-700 group-hover:grayscale-0" loading="lazy">
+          <img src="{% image_url profile.image 800 %}" alt="{{ profile.image.alt_text }}" class="h-full w-full object-cover grayscale transition duration-700 group-hover:grayscale-0" loading="lazy">
           {% else %}
           <div class="grid h-full place-items-center"><span class="font-display text-5xl font-semibold text-jade-900/40 dark:text-sand-200/30">{{ profile.full_name|initials }}</span></div>
           {% endif %}
@@ -82,7 +82,7 @@
     <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {% for profile in deputies %}
       <a href="{{ profile.get_absolute_url }}" class="card card-hover flex items-center gap-4 p-5">
-        <div class="avatar-initials h-14 w-14 shrink-0 overflow-hidden text-xl">{% if profile.image and profile.image.public and profile.image.file %}<img src="{{ profile.image.file.url }}" alt="{{ profile.image.alt_text }}" class="h-full w-full object-cover">{% else %}{{ profile.full_name|initials }}{% endif %}</div>
+        <div class="avatar-initials h-14 w-14 shrink-0 overflow-hidden text-xl">{% if profile.image and profile.image.public and profile.image.file %}<img src="{% image_url profile.image 800 %}" alt="{{ profile.image.alt_text }}" class="h-full w-full object-cover">{% else %}{{ profile.full_name|initials }}{% endif %}</div>
         <div class="min-w-0"><p class="truncate text-sm font-bold">{{ profile.full_name }}</p><p class="mt-0.5 truncate text-xs text-ink-500 dark:text-ink-400">{% tr profile.role_detail|default:profile.get_role_display %} · {{ profile.tenure }}</p></div>
       </a>
       {% endfor %}

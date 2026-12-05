@@ -1,7 +1,7 @@
 <a href="{{ achievement.get_absolute_url }}" class="card card-hover group flex flex-col overflow-hidden p-0" data-reveal>
   {% if achievement.image and achievement.image.file %}
   <div class="relative aspect-[16/9] overflow-hidden">
-    <img src="{{ achievement.image.file.url }}" alt="{{ achievement.image.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+    <img src="{% image_url achievement.image 800 %}" alt="{{ achievement.image.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
     <span class="absolute left-3 top-3 chip !border-white/30 !bg-ink-950/45 !text-white">{% tr achievement.date_text|default:achievement.year|default:"—" %}</span>
   </div>
   {% else %}

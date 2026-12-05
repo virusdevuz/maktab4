@@ -1,10 +1,12 @@
 """Privacy-friendly aggregate page counters. No IP address or user identity is stored."""
 from __future__ import annotations
 
+from urllib.parse import urlparse
+
 from django.db.models import F
 from django.utils import timezone
 
-from .models import PageViewCounter
+from .models import PageViewCounter, PageViewReferrer
 
 SKIP_PREFIXES = (
     "/admin/",
@@ -41,4 +43,19 @@ class PageViewMiddleware:
             except Exception:
                 # Analytics must never break a public page.
                 pass
+            referrer_host = urlparse(request.META.get("HTTP_REFERER", "")).netloc.lower()
+            if referrer_host and referrer_host != request.get_host().lower():
+                try:
+                    referrer, created = PageViewReferrer.objects.get_or_create(
+                        host=referrer_host[:255],
+                        day=day,
+                        defaults={"count": 1},
+                    )
+                    if not created:
+                        PageViewReferrer.objects.filter(pk=referrer.pk).update(
+                            count=F("count") + 1
+                        )
+                except Exception:
+                    # Referrer analytics is optional and must never break a page.
+                    pass
         return response

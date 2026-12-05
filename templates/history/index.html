@@ -34,7 +34,7 @@
       <a href="{{ event.get_absolute_url }}" class="card card-hover group flex flex-col overflow-hidden p-0" data-reveal>
         <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900">
           {% if event.image and event.image.public and event.image.file %}
-          <img src="{{ event.image.file.url }}" alt="{{ event.image.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+          <img src="{% image_url event.image 800 %}" alt="{{ event.image.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
           {% else %}
           <div class="grid h-full place-items-center"><span class="font-display text-6xl text-sand-300/70">{{ event.year|default:"—" }}</span></div>
           {% endif %}

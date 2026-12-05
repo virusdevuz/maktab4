@@ -81,9 +81,16 @@ matnlar va bazadagi tahririy kontent asl manba tilida.
 
 **E'lonlar** sahifasi `/elonlar/` manzilida qo'shildi. E'lonlar
 `Announcement` modelida saqlanadi, Django admin va boshqaruv panelida
-yaratiladi/tahrirlanadi. Toifa, muhimlik belgisi, amal qilish muddati va
-ixtiyoriy tashqi havola mavjud. Ommaviy sahifada faqat nashr qilingan,
-tekshirilgan va ruxsat berilgan hamda muddati o'tmagan e'lonlar ko'rinadi.
+yaratiladi/tahrirlanadi. Toifa, muhimlik belgisi, aniq vaqtgacha amal qilish
+muddati va ixtiyoriy tashqi havola mavjud. Ommaviy sahifada faqat nashr
+qilingan, tekshirilgan va ruxsat berilgan hamda muddati o'tmagan e'lonlar
+ko'rinadi. Toifalar dashboardda boshqariladi; muddati o'tgan e'lonlar
+`archive_expired_announcements` buyrug'i yoki dashboardga kirilganda avtomatik
+arxivlanadi.
+
+Qo'shimcha ravishda tadbirlar kalendari va ICS eksporti, qidiruv statistikasi,
+statistika eksporti, JSON-LD/Open Graph/hreflang, WebP rasm variantlari,
+PWA/offline rejim va faol qurilmalar boshqaruvi qo'shildi.
 
 ## Baza va foydalanuvchilar
 
@@ -171,11 +178,11 @@ python manage.py check
 System check identified no issues (0 silenced).
 
 python manage.py test tests
-Ran 88 tests - OK
+Ran 104 tests - OK
 ```
 
 Testlar workflow, ustoz holati, seed natijalari, manba havolalari, maxfiylik,
-qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, Google’ni tasdiqlangan email bo‘yicha avtomatik ulash, email to‘qnashuvi xavfsizligi, ochiq maxfiylik va foydalanish shartlari sahifalari, E'lonlar sahifasi va uning boshqaruvi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
+qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, Google’ni tasdiqlangan email bo‘yicha avtomatik ulash, email to‘qnashuvi xavfsizligi, ochiq maxfiylik va foydalanish shartlari sahifalari, E'lonlar sahifasi, toifalari va muddati, tadbirlar kalendari/ICS, statistik eksport, WebP rasmlar, PWA/offline, sessiyalar boshqaruvi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
 avatar, admin belgisi, sitemap/robots/favicon, bazadagi media saqlash,
 parol tiklash, brendlangan HTML email va inline logotip, parol kuchi indikatori, bog'lanish formasi
 autentifikatsiyasi, fayl traversal, ro‘yxatdan o‘tish va email/nikname bilan
@@ -183,10 +190,12 @@ kirishni qamrab oladi.
 
 Qo‘shimcha tekshiruvlar:
 
-- `python manage.py migrate` — `announcements.0001_initial` qo‘llanildi; mavjud
-  yozuvlar o‘chirilmadi.
+- `python manage.py migrate` — `announcements.0001_initial`,
+  `announcements.0002_alter_announcement_expires_at`,
+  `analytics.0002_pageviewreferrer` va `accounts.0004_usersession` qo‘llanildi;
+  mavjud yozuvlar o‘chirilmadi.
 - 180 ta ommaviy URL crawler orqali tekshirildi — 0 ta kutilmagan 404/500.
-- `collectstatic` production sozlamalarida 183 faylni yig‘di — xatosiz.
+- `collectstatic` production sozlamalarida 188 faylni yig‘di — xatosiz.
 - `manage.py check --deploy` — xatosiz.
 - Favicon `/favicon.ico` → `/static/img/favicon.svg` (301).
 - Sitemap faqat ommaviy sahifalarni beradi; dashboard, admin va o‘chirilgan

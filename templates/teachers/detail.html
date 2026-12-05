@@ -10,7 +10,7 @@
       <div class="card overflow-hidden p-0">
         <div class="relative aspect-[4/5] bg-gradient-to-br from-sand-200 via-white/50 to-jade-100 dark:from-sand-900 dark:via-ink-800 dark:to-jade-950">
           {% if teacher.image and teacher.image.public and teacher.image.file %}
-          <img src="{{ teacher.image.file.url }}" alt="{{ teacher.image.alt_text }}" class="h-full w-full object-cover">
+          <img src="{% image_url teacher.image 1280 %}" alt="{{ teacher.image.alt_text }}" class="h-full w-full object-cover">
           {% else %}
           <div class="grid h-full place-items-center"><span class="font-display text-8xl font-semibold text-jade-900/35 dark:text-sand-200/25">{{ teacher.full_name|initials }}</span></div>
           {% endif %}
@@ -60,7 +60,7 @@
     <div class="flex items-end justify-between gap-6"><div><p class="eyebrow">{% tr "Yana" %}</p><h2 class="display-md mt-4">{% tr "Boshqa ustozlar." %}</h2></div><a href="{% url 'teachers:index' %}" class="btn-glass">{% tr "Arxiv" %}</a></div>
     <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {% for person in others %}
-      <a href="{{ person.get_absolute_url }}" class="card card-hover p-5"><div class="avatar-initials h-14 w-14 text-xl">{% if person.image and person.image.public and person.image.file %}<img src="{{ person.image.file.url }}" alt="{{ person.image.alt_text }}" class="h-full w-full rounded-full object-cover">{% else %}{{ person.full_name|initials }}{% endif %}</div><p class="mt-4 text-sm font-bold">{{ person.full_name }}</p><p class="mt-1 text-xs text-ink-500 dark:text-ink-400">{% if person.position %}{{ person.position }}{% else %}{% tr person.get_teacher_status_display %}{% endif %}</p></a>
+      <a href="{{ person.get_absolute_url }}" class="card card-hover p-5"><div class="avatar-initials h-14 w-14 text-xl">{% if person.image and person.image.public and person.image.file %}<img src="{% image_url person.image 1280 %}" alt="{{ person.image.alt_text }}" class="h-full w-full rounded-full object-cover">{% else %}{{ person.full_name|initials }}{% endif %}</div><p class="mt-4 text-sm font-bold">{{ person.full_name }}</p><p class="mt-1 text-xs text-ink-500 dark:text-ink-400">{% if person.position %}{{ person.position }}{% else %}{% tr person.get_teacher_status_display %}{% endif %}</p></a>
       {% endfor %}
     </div>
   </div>

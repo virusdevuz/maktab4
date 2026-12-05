@@ -5,15 +5,18 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView
+from django.contrib.sessions.models import Session
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
+from django.views.decorators.http import require_POST
 from django.views.generic import FormView
 
 from apps.core.models import AuditLog, SiteSettings
+from apps.core.utils import ip_hash
 
 from .forms import ProfileForm, RegistrationForm, SchoolAuthenticationForm
-from .models import UserProfile
+from .models import UserProfile, UserSession
 
 
 class SchoolLoginView(LoginView):
@@ -76,6 +79,11 @@ class RegisterView(FormView):
 class SchoolLogoutView(LogoutView):
     next_page = reverse_lazy("core:home")
 
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated and request.session.session_key:
+            UserSession.objects.filter(session_key=request.session.session_key).delete()
+        return super().dispatch(request, *args, **kwargs)
+
 
 class SchoolPasswordChangeView(PasswordChangeView):
     template_name = "accounts/password_change.html"
@@ -114,14 +122,53 @@ def profile(request):
             return redirect("accounts:profile")
     else:
         form = ProfileForm(instance=profile_obj, user=request.user)
+    current_key = request.session.session_key
+    if current_key:
+        UserSession.objects.update_or_create(
+            session_key=current_key,
+            defaults={
+                "user": request.user,
+                "user_agent": request.META.get("HTTP_USER_AGENT", "")[:300],
+                "ip_hash": ip_hash(request),
+            },
+        )
+    active_sessions = [
+        {
+            "session": session,
+            "is_current": session.session_key == current_key,
+        }
+        for session in UserSession.objects.filter(user=request.user).order_by("-last_seen")[:20]
+    ]
     context = {
         "form": form,
         "profile": profile_obj,
+        "active_sessions": active_sessions,
         "meta_title": "Mening profilim",
         "meta_description": "Shaxsiy profil, avatar va aloqa ma’lumotlari.",
         "canonical_path": request.path,
     }
     return render(request, "accounts/profile.html", context)
+
+
+@login_required
+@require_POST
+def revoke_other_sessions(request):
+    current_key = request.session.session_key
+    others = UserSession.objects.filter(user=request.user).exclude(
+        session_key=current_key
+    )
+    keys = list(others.values_list("session_key", flat=True))
+    if keys:
+        Session.objects.filter(session_key__in=keys).delete()
+    others.delete()
+    AuditLog.log(
+        request.user,
+        "session_revoke",
+        request.user,
+        f"Boshqa qurilmalardan chiqildi: {len(keys)} ta sessiya",
+    )
+    messages.success(request, "Boshqa qurilmalardan chiqildi.")
+    return redirect("accounts:profile")
 
 
 @login_required

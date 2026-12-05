@@ -1,6 +1,24 @@
 """Security headers and simple middleware for the public site."""
 from django.conf import settings
+from django.utils import translation
 from django.utils.deprecation import MiddlewareMixin
+
+
+class QueryLanguageMiddleware:
+    """Allow crawlers to request a language with ?lang=xx for hreflang URLs."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        lang = request.GET.get("lang", "")
+        if lang in dict(settings.LANGUAGES):
+            translation.activate(lang)
+            request.LANGUAGE_CODE = lang
+        response = self.get_response(request)
+        if lang in dict(settings.LANGUAGES):
+            response["Content-Language"] = lang
+        return response
 
 
 class SecurityHeadersMiddleware(MiddlewareMixin):
@@ -21,6 +39,8 @@ class SecurityHeadersMiddleware(MiddlewareMixin):
             "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; "
             "font-src 'self' data:; "
             "connect-src 'self'; "
+            "worker-src 'self'; "
+            "manifest-src 'self'; "
             "frame-ancestors 'none'; "
             "base-uri 'self'; "
             f"form-action {form_action}"

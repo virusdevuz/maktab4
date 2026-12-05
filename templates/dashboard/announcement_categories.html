@@ -1,0 +1,49 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}{% tr "E'lon toifalari" %}{% endblock %}
+{% block page_title %}{% tr "E'lon toifalari" %}{% endblock %}
+
+{% block dashboard_content %}
+<div class="flex flex-wrap items-center justify-between gap-3">
+  <a href="{% url 'dashboard:content' %}?model=announcements" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-ink-500 transition hover:text-jade-700 dark:text-ink-400 dark:hover:text-jade-300">
+    <i data-lucide="arrow-left" class="h-4 w-4"></i>{% tr "E'lonlarga qaytish" %}
+  </a>
+  <a href="{% url 'dashboard:announcement_category_create' %}" class="btn-gold !min-h-9 !px-3 !text-xs">
+    <i data-lucide="plus" class="h-3.5 w-3.5"></i>{% tr "Yangi toifa" %}
+  </a>
+</div>
+
+<div class="card mt-4 overflow-hidden p-0">
+  <div class="overflow-x-auto">
+    <table class="dash-table">
+      <thead><tr><th>{% tr "Nomi" %}</th><th>{% tr "Slug" %}</th><th>{% tr "Tartib" %}</th><th>{% tr "E'lonlar" %}</th><th class="text-right">{% tr "Amallar" %}</th></tr></thead>
+      <tbody>
+        {% for category in categories %}
+        <tr>
+          <td class="font-semibold">{{ category.name }}</td>
+          <td class="font-mono text-xs text-ink-400">{{ category.slug }}</td>
+          <td class="text-xs">{{ category.order }}</td>
+          <td><span class="chip !px-2 !py-0.5 !text-[0.6rem]">{{ category.announcement_count }}</span></td>
+          <td>
+            <div class="flex flex-wrap justify-end gap-1">
+              <a href="{% url 'dashboard:announcement_category_edit' category.pk %}" class="dash-action" title="{% tr 'Tahrirlash' %}"><i data-lucide="pencil" class="h-3 w-3"></i></a>
+              <form method="post" action="{% url 'dashboard:announcement_category_delete' category.pk %}" data-confirm="{{ category.name }} {% tr 'toifasini o‘chirishni tasdiqlaysizmi? E’lonlar toifasiz qoladi.' %}">
+                {% csrf_token %}
+                <button type="submit" class="dash-action !px-2 !text-red-600 dark:!text-red-300" title="{% tr 'O‘chirish' %}"><i data-lucide="trash-2" class="h-3 w-3"></i></button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="!py-12 text-center"><i data-lucide="tags" class="mx-auto h-8 w-8 text-ink-300"></i><p class="mt-3 text-sm font-semibold">{% tr "Toifalar yo‘q" %}</p><p class="mt-1 text-xs text-ink-400">{% tr "Birinchi toifani qo‘shing." %}</p></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="mt-4 card p-4 text-xs leading-6 text-ink-500 dark:text-ink-400">
+  <strong class="text-ink-800 dark:text-ink-200">{% tr "Eslatma:" %}</strong>
+  {% tr "Toifa o‘chirilganda unga bog‘langan e’lonlar o‘chmaydi; ular toifasiz qoladi va keyin boshqa toifaga o‘tkazilishi mumkin." %}
+</div>
+{% endblock %}

@@ -1,7 +1,9 @@
 from django.db.models import Q
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 
+from .calendar_utils import event_ics_lines, month_context, parse_month_params
 from .models import Event, EventCategory
 
 
@@ -48,3 +50,39 @@ def archive(request):
         "canonical_path": request.path,
     }
     return render(request, "events/archive.html", context)
+
+
+def calendar_view(request):
+    year, month = parse_month_params(request)
+    context = {
+        **month_context(year, month),
+        "meta_title": "Tadbirlar kalendari",
+        "meta_description": "Maktab tadbirlari va uchrashuvlari kalendari.",
+        "canonical_path": request.path,
+    }
+    return render(request, "events/calendar.html", context)
+
+
+def ics(request):
+    events = (
+        Event.objects.public()
+        .exclude(start_date__isnull=True)
+        .order_by("start_date", "title")
+    )
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//4-maktab//Tadbirlar//UZ",
+        "CALSCALE:GREGORIAN",
+        "X-WR-CALNAME:4-maktab tadbirlari",
+    ]
+    for event in events:
+        lines.extend(event_ics_lines(event, request))
+    lines.append("END:VCALENDAR")
+    response = HttpResponse(
+        "\r\n".join(lines) + "\r\n",
+        content_type="text/calendar; charset=utf-8",
+    )
+    response["Content-Disposition"] = 'inline; filename="4-maktab-tadbirlar.ics"'
+    response["Cache-Control"] = "public, max-age=3600"
+    return response

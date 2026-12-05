@@ -44,7 +44,7 @@
     {% for asset in assets %}
     <article class="card overflow-hidden p-0">
       <div class="relative aspect-[4/3] bg-ink-900/10 dark:bg-white/5">
-        {% if asset.file %}<img src="{{ asset.file.url }}" alt="{{ asset.alt_text }}" class="h-full w-full object-cover" loading="lazy">{% endif %}
+        {% if asset.file %}<img src="{% image_url asset 800 %}" alt="{{ asset.alt_text }}" class="h-full w-full object-cover" loading="lazy">{% endif %}
         <span class="absolute left-3 top-3 chip !border-white/25 !bg-ink-950/55 !text-white">{% tr asset.get_review_status_display %}</span>
         {% if asset.is_public %}<span class="absolute right-3 top-3 chip chip-jade">{% tr "Ommaviy" %}</span>{% endif %}
       </div>

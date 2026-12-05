@@ -11,6 +11,7 @@ urlpatterns = [
     path("royxatdan-otish/", views.RegisterView.as_view(), name="register"),
     path("chiqish/", views.SchoolLogoutView.as_view(), name="logout"),
     path("profil/", views.profile, name="profile"),
+    path("profil/sessiyalar/chiqish/", views.revoke_other_sessions, name="revoke_other_sessions"),
     path("avatar/<int:pk>/", views.avatar, name="avatar"),
     path("parol-esdan-chiqdi/", views.password_help, name="password_help"),
     path(

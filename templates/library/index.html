@@ -21,7 +21,7 @@
       {% for document in documents %}
       <a href="{{ document.get_absolute_url }}" class="card card-hover group flex flex-col overflow-hidden p-0" data-reveal>
         <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-sand-200 via-white/50 to-jade-100 dark:from-sand-900 dark:via-ink-800 dark:to-jade-950">
-          {% if document.cover and document.cover.public and document.cover.file %}<img src="{{ document.cover.file.url }}" alt="{{ document.cover.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">{% else %}<div class="grid h-full place-items-center"><i data-lucide="book-open" class="h-12 w-12 text-jade-900/30 dark:text-sand-200/25"></i></div>{% endif %}
+          {% if document.cover and document.cover.public and document.cover.file %}<img src="{% image_url document.cover 800 %}" alt="{{ document.cover.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">{% else %}<div class="grid h-full place-items-center"><i data-lucide="book-open" class="h-12 w-12 text-jade-900/30 dark:text-sand-200/25"></i></div>{% endif %}
           <span class="absolute left-4 top-4 chip !border-white/25 !bg-ink-950/45 !text-white">{{ document.get_category_display }}</span>
           {% if document.allow_download and document.file %}<span class="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-ink-950/45 text-white" title="{% tr 'Yuklab olish mumkin' %}"><i data-lucide="download" class="h-4 w-4"></i></span>{% endif %}
         </div>

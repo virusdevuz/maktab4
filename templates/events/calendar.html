@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}{% tr "Tadbirlar kalendari" %}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container-page">
+    <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'events:index' %}">{% tr "Tadbirlar" %}</a><span>/</span><span>{% tr "Kalendar" %}</span></nav>
+    <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="eyebrow">{% tr "Rejalashtirish" %}</p>
+        <h1 class="display-xl mt-5">{{ first_day|date:"F Y" }}</h1>
+        <p class="lead mt-5 max-w-2xl">{% tr "Maktab tadbirlari, uchrashuvlari va tashriflari kalendari. Sana ko‘rsatilmagan tadbirlar quyida alohida beriladi." %}</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="?y={{ previous_month.year }}&m={{ previous_month.month }}" class="btn-glass" aria-label="{% tr 'Oldingi oy' %}"><i data-lucide="arrow-left" class="h-4 w-4"></i>{% tr "Oldingi oy" %}</a>
+        <a href="{% url 'events:calendar' %}" class="btn-ghost">{% tr "Bugun" %}</a>
+        <a href="?y={{ next_month.year }}&m={{ next_month.month }}" class="btn-glass" aria-label="{% tr 'Keyingi oy' %}">{% tr "Keyingi oy" %}<i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-4">
+  <div class="container-page">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <a href="{% url 'events:index' %}" class="text-xs font-bold uppercase tracking-[0.12em] text-ink-500 hover:text-jade-700 dark:text-ink-400 dark:hover:text-jade-300"><i data-lucide="arrow-left" class="mr-1 inline h-3.5 w-3.5"></i>{% tr "Tadbirlar ro‘yxati" %}</a>
+      <a href="{% url 'events:ics' %}" class="btn-glass !min-h-9 !px-3 !text-xs"><i data-lucide="calendar-plus" class="h-3.5 w-3.5"></i>{% tr "Kalendarga qo‘shish (.ics)" %}</a>
+    </div>
+    <div class="card overflow-hidden p-0">
+      <div class="grid grid-cols-7 border-b border-ink-900/10 bg-white/40 text-center text-[0.6rem] font-bold uppercase tracking-[0.12em] text-ink-400 dark:border-white/10 dark:bg-white/5">
+        <div class="border-r border-ink-900/5 px-1 py-3 dark:border-white/5">{% tr "Du" %}</div>
+        <div class="border-r border-ink-900/5 px-1 py-3 dark:border-white/5">{% tr "Se" %}</div>
+        <div class="border-r border-ink-900/5 px-1 py-3 dark:border-white/5">{% tr "Ch" %}</div>
+        <div class="border-r border-ink-900/5 px-1 py-3 dark:border-white/5">{% tr "Pa" %}</div>
+        <div class="border-r border-ink-900/5 px-1 py-3 dark:border-white/5">{% tr "Ju" %}</div>
+        <div class="border-r border-ink-900/5 px-1 py-3 dark:border-white/5">{% tr "Sh" %}</div>
+        <div class="px-1 py-3">{% tr "Ya" %}</div>
+      </div>
+      <div class="grid grid-cols-7">
+        {% for week in weeks %}
+          {% for day in week %}
+          <div class="min-h-[7.5rem] border-b border-r border-ink-900/5 p-1.5 last:border-r-0 dark:border-white/5 sm:min-h-[9rem] sm:p-2 {% if not day.in_month %}bg-ink-900/[0.02] text-ink-300 dark:bg-white/[0.02] dark:text-ink-600{% endif %}">
+            <div class="flex items-center justify-between">
+              <span class="grid h-7 w-7 place-items-center rounded-full text-xs font-bold {% if day.is_today %}bg-jade-700 text-white dark:bg-jade-500 dark:text-ink-950{% endif %}">{{ day.date.day }}</span>
+              {% if day.events %}<span class="h-1.5 w-1.5 rounded-full bg-sand-500" aria-hidden="true"></span>{% endif %}
+            </div>
+            <div class="mt-1 grid gap-1">
+              {% for event in day.events|slice:":3" %}
+              <a href="{{ event.get_absolute_url }}" class="block truncate rounded-md bg-jade-700/10 px-1.5 py-1 text-[0.62rem] font-semibold leading-4 text-jade-800 hover:bg-jade-700/20 dark:bg-jade-400/10 dark:text-jade-200">{{ event.title }}</a>
+              {% endfor %}
+              {% if day.events|length > 3 %}<span class="px-1 text-[0.6rem] text-ink-400">+{{ day.events|length|add:"-3" }}</span>{% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if undated %}
+    <div class="mt-8">
+      <p class="eyebrow">{% tr "Sanasi ko‘rsatilmagan" %}</p>
+      <div class="mt-4 grid gap-3 md:grid-cols-2">
+        {% for event in undated %}
+        <a href="{{ event.get_absolute_url }}" class="card card-hover flex items-center justify-between gap-4 p-4">
+          <span class="min-w-0"><span class="block truncate text-sm font-bold">{{ event.title }}</span><span class="mt-1 block text-xs text-ink-400">{{ event.date_text }}</span></span>
+          <i data-lucide="arrow-up-right" class="h-4 w-4 shrink-0 text-ink-300"></i>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -16,7 +16,7 @@
       <div class="card overflow-hidden p-0">
         <div class="relative aspect-[4/3] bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900">
           {% if period.image and period.image.public and period.image.file %}
-          <img src="{{ period.image.file.url }}" alt="{{ period.image.alt_text }}" class="h-full w-full object-cover">
+          <img src="{% image_url period.image 800 %}" alt="{{ period.image.alt_text }}" class="h-full w-full object-cover">
           {% else %}
           <div class="grid h-full place-items-center"><span class="font-display text-7xl text-sand-300/70">{{ period.start_year|default:"4" }}</span></div>
           {% endif %}

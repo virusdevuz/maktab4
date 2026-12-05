@@ -1,10 +1,14 @@
 """Global search over public, verified and approved content only."""
 from __future__ import annotations
 
+from difflib import SequenceMatcher
+
 from django.db.models import Q
 from django.shortcuts import render
+from django.utils.translation import get_language
 
 from apps.achievements.models import Achievement
+from apps.analytics.models import SearchQueryLog
 from apps.announcements.models import Announcement
 from apps.events.models import Event
 from apps.gallery.models import GalleryAlbum
@@ -25,12 +29,68 @@ TYPE_LABELS = {
     "achievements": "Yutuqlar",
     "international": "Xalqaro",
     "life": "Hayot",
+    "announcements": "E'lonlar",
     "resources": "Resurslar",
 }
 
+def _score(title, query):
+    title_value = (title or "").lower()
+    query_value = query.lower()
+    if title_value == query_value:
+        return 4
+    if title_value.startswith(query_value):
+        return 3
+    if query_value in title_value:
+        return 2
+    return 1
 
-def _hit(kind, title, url, summary="", meta=""):
-    return {"kind": kind, "title": title, "url": url, "summary": plain_excerpt(summary, 220), "meta": meta}
+
+def _hit(kind, title, url, summary="", meta="", score=0):
+    return {
+        "kind": kind,
+        "title": title,
+        "url": url,
+        "summary": plain_excerpt(summary, 220),
+        "meta": meta,
+        "score": score,
+    }
+
+
+def _fuzzy_results(query):
+    """A small offline fallback for common typos; only runs when nothing matched."""
+    candidates = []
+    for model, field in (
+        (HistoricalEvent, "title"),
+        (HistoricalPeriod, "title"),
+        (NewsArticle, "title"),
+        (Announcement, "title"),
+        (Event, "title"),
+        (TeacherProfile, "full_name"),
+        (LeadershipProfile, "full_name"),
+        (Achievement, "title"),
+    ):
+        try:
+            objects = model.objects.public()[:200]
+        except Exception:
+            continue
+        for obj in objects:
+            title = getattr(obj, field, "")
+            if title:
+                candidates.append((SequenceMatcher(None, query.lower(), title.lower()).ratio(), obj, title))
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    results = []
+    for ratio, obj, title in candidates:
+        if ratio < 0.72:
+            break
+        url = getattr(obj, "get_absolute_url", lambda: "")()
+        if not url:
+            continue
+        results.append(
+            _hit("Yaqin natija", title, url, "", "", score=0)
+        )
+        if len(results) >= 5:
+            break
+    return results
 
 
 def search(request):
@@ -82,17 +142,31 @@ def search(request):
         if kind in ("all", "life"):
             for obj in NewsArticle.objects.public().filter(Q(title__icontains=q) | Q(excerpt__icontains=q) | Q(body__icontains=q))[:8]:
                 results.append(_hit("Yangilik", obj.title, obj.get_absolute_url(), obj.excerpt, ""))
-            for obj in Announcement.objects.public().filter(
-                Q(title__icontains=q) | Q(excerpt__icontains=q) | Q(body__icontains=q)
-            )[:8]:
-                results.append(_hit("E'lon", obj.title, obj.get_absolute_url(), obj.excerpt, ""))
             for obj in Event.objects.public().filter(Q(title__icontains=q) | Q(description__icontains=q) | Q(location__icontains=q))[:8]:
                 results.append(_hit("Tadbir", obj.title, obj.get_absolute_url(), obj.excerpt or obj.description, obj.date_text))
             for obj in GalleryAlbum.objects.public().filter(Q(title__icontains=q) | Q(description__icontains=q))[:6]:
                 results.append(_hit("Albom", obj.title, obj.get_absolute_url(), obj.description, obj.year_text))
+        if kind in ("all", "life", "announcements"):
+            for obj in Announcement.objects.public().filter(
+                Q(title__icontains=q) | Q(excerpt__icontains=q) | Q(body__icontains=q)
+            )[:8]:
+                results.append(_hit("E'lon xabari", obj.title, obj.get_absolute_url(), obj.excerpt, ""))
         if kind in ("all", "resources"):
             for obj in ArchiveDocument.objects.public().filter(Q(title__icontains=q) | Q(author__icontains=q) | Q(summary__icontains=q))[:8]:
                 results.append(_hit("Kutubxona", obj.title, obj.get_absolute_url(), obj.summary, obj.author))
+        for hit in results:
+            hit["score"] = _score(hit["title"], q)
+        results.sort(key=lambda item: item["score"], reverse=True)
+        if not results and len(q) >= 4:
+            results = _fuzzy_results(q)
+        try:
+            SearchQueryLog.objects.create(
+                query=q[:300],
+                language=get_language() or "uz",
+                results_count=len(results),
+            )
+        except Exception:
+            pass
     context = {
         "q": q,
         "results": results,

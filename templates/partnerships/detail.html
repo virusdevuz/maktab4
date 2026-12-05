@@ -16,7 +16,7 @@
       <div class="card overflow-hidden p-0">
         <div class="relative aspect-[4/3] bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900">
           {% if partner.image and partner.image.public and partner.image.file %}
-          <img src="{{ partner.image.file.url }}" alt="{{ partner.image.alt_text }}" class="h-full w-full object-cover">
+          <img src="{% image_url partner.image 1280 %}" alt="{{ partner.image.alt_text }}" class="h-full w-full object-cover">
           {% else %}
           <div class="grid h-full place-items-center"><i data-lucide="globe-2" class="h-16 w-16 text-sand-300/70"></i></div>
           {% endif %}

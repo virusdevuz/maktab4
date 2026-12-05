@@ -16,7 +16,7 @@
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {% for article in articles %}
       <a href="{{ article.get_absolute_url }}" class="card card-hover group flex flex-col overflow-hidden p-0">
-        <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900">{% if article.cover and article.cover.public and article.cover.file %}<img src="{{ article.cover.file.url }}" alt="{{ article.cover.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">{% else %}<div class="grid h-full place-items-center"><i data-lucide="newspaper" class="h-10 w-10 text-sand-300/60"></i></div>{% endif %}</div>
+        <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900">{% if article.cover and article.cover.public and article.cover.file %}<img src="{% image_url article.cover 800 %}" alt="{{ article.cover.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">{% else %}<div class="grid h-full place-items-center"><i data-lucide="newspaper" class="h-10 w-10 text-sand-300/60"></i></div>{% endif %}</div>
         <div class="flex flex-1 flex-col p-6"><span class="text-[0.62rem] text-ink-400">{{ article.published_at|date:"d.m.Y" }}</span><h2 class="display-sm mt-2">{{ article.title }}</h2><p class="mt-2 line-clamp-3 text-sm leading-6 text-ink-500 dark:text-ink-400">{{ article.excerpt }}</p></div>
       </a>
       {% empty %}

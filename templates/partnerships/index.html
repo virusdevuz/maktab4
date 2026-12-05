@@ -34,7 +34,7 @@
         <div class="grid sm:grid-cols-[0.9fr_1.1fr]">
           <div class="relative min-h-[13rem] overflow-hidden bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900">
             {% if partner.image and partner.image.public and partner.image.file %}
-            <img src="{{ partner.image.file.url }}" alt="{{ partner.image.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+            <img src="{% image_url partner.image 800 %}" alt="{{ partner.image.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
             {% else %}
             <div class="grid h-full place-items-center"><i data-lucide="globe-2" class="h-12 w-12 text-sand-300/70"></i></div>
             {% endif %}

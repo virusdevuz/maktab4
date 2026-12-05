@@ -8,7 +8,7 @@
     <nav class="breadcrumbs" aria-label="{% tr 'Yo‘l' %}"><a href="{% url 'core:home' %}">{% tr "Bosh sahifa" %}</a><span>/</span><a href="{% url 'gallery:index' %}">{% tr "Galereya" %}</a><span>/</span><span>{% tr album.title %}</span></nav>
     <div class="mt-8 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
       <div><div class="flex flex-wrap gap-2"><span class="chip chip-gold">{{ album.get_category_display }}</span>{% if album.year_text %}<span class="chip">{{ album.year_text }}</span>{% elif album.year %}<span class="chip">{{ album.year }}</span>{% endif %}<span class="chip">{{ images|length }} surat</span></div><h1 class="display-xl mt-6 max-w-4xl text-balance">{% tr album.title %}</h1><p class="lead mt-5 max-w-2xl">{{ album.description }}</p></div>
-      {% if album.cover and album.cover.public and album.cover.file %}<div class="card overflow-hidden p-0"><img src="{{ album.cover.file.url }}" alt="{{ album.cover.alt_text }}" class="aspect-[4/3] w-full object-cover"></div>{% endif %}
+      {% if album.cover and album.cover.public and album.cover.file %}<div class="card overflow-hidden p-0"><img src="{% image_url album.cover 800 %}" alt="{{ album.cover.alt_text }}" class="aspect-[4/3] w-full object-cover"></div>{% endif %}
     </div>
   </div>
 </section>
@@ -20,7 +20,7 @@
       <figure class="card group overflow-hidden p-0" data-reveal>
         <button type="button" class="block w-full text-left" data-lightbox-src="{{ image.asset.file.url }}" data-lightbox-alt="{{ image.asset.alt_text }}" data-lightbox-caption="{{ image.caption|default:image.asset.caption }}" aria-label="{% tr 'Suratni kattalashtirish' %}: {{ image.asset.alt_text }}">
           <span class="relative block aspect-[4/3] overflow-hidden bg-ink-900/5 dark:bg-white/5">
-            <img src="{{ image.asset.file.url }}" alt="{{ image.asset.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" loading="lazy">
+            <img src="{% image_url image.asset 800 %}" alt="{{ image.asset.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" loading="lazy">
             <span class="absolute inset-0 bg-gradient-to-t from-ink-950/50 via-transparent to-transparent opacity-0 transition group-hover:opacity-100"></span>
             <span class="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-ink-950/50 text-white opacity-0 backdrop-blur transition group-hover:opacity-100"><i data-lucide="maximize-2" class="h-4 w-4"></i></span>
           </span>
@@ -34,7 +34,7 @@
 
     {% if others %}
     <div class="mt-16 border-t border-ink-900/10 pt-12 dark:border-white/10"><div class="flex items-end justify-between gap-6"><div><p class="eyebrow">{% tr "Yana" %}</p><h2 class="display-md mt-4">{% tr "Boshqa albomlar." %}</h2></div><a href="{% url 'gallery:index' %}" class="btn-glass">{% tr "Barchasi" %}</a></div>
-      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{% for item in others %}<a href="{{ item.get_absolute_url }}" class="card card-hover p-5">{% if item.cover and item.cover.public and item.cover.file %}<img src="{{ item.cover.file.url }}" alt="{{ item.cover.alt_text }}" class="aspect-[4/3] w-full rounded-xl object-cover" loading="lazy">{% endif %}<p class="mt-3 text-sm font-bold">{{ item.title }}</p><p class="mt-1 text-xs text-ink-500 dark:text-ink-400">{{ item.get_category_display }}</p></a>{% endfor %}</div>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{% for item in others %}<a href="{{ item.get_absolute_url }}" class="card card-hover p-5">{% if item.cover and item.cover.public and item.cover.file %}<img src="{% image_url item.cover 800 %}" alt="{{ item.cover.alt_text }}" class="aspect-[4/3] w-full rounded-xl object-cover" loading="lazy">{% endif %}<p class="mt-3 text-sm font-bold">{{ item.title }}</p><p class="mt-1 text-xs text-ink-500 dark:text-ink-400">{{ item.get_category_display }}</p></a>{% endfor %}</div>
     </div>
     {% endif %}
   </div>

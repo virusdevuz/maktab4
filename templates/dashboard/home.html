@@ -14,6 +14,41 @@
   <div class="dash-kpi"><div class="flex items-start justify-between"><div><p class="dash-kpi__value">{{ counts|length }}</p><p class="dash-kpi__label">{% tr "Kontent modeli" %}</p></div><span class="grid h-11 w-11 place-items-center rounded-2xl bg-jade-700/10 text-jade-700 dark:bg-jade-400/10 dark:text-jade-300"><i data-lucide="boxes" class="h-5 w-5"></i></span></div><a href="{% url 'dashboard:content' %}" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-jade-700 dark:text-jade-300">{% tr "Kontent boshqaruvi" %} <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a></div>
 </div>
 
+{% if expiring_announcements or recently_expired_announcements %}
+<section class="card mt-6 p-5">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div><h2 class="text-sm font-bold">{% tr "E'lonlar muddati" %}</h2><p class="mt-0.5 text-xs text-ink-400">{% tr "Yaqin 7 kun ichida tugaydigan va yaqinda arxivlangan e'lonlar." %}</p></div>
+    <a href="{% url 'dashboard:content' %}?model=announcements" class="text-xs font-bold uppercase tracking-[0.12em] text-jade-700 dark:text-jade-300">{% tr "E'lonlar" %}</a>
+  </div>
+  <div class="mt-4 grid gap-4 lg:grid-cols-2">
+    {% if expiring_announcements %}
+    <div>
+      <p class="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-sand-700 dark:text-sand-300">{% tr "Muddati yaqin" %}</p>
+      <div class="mt-2 grid gap-2">
+        {% for announcement in expiring_announcements %}
+        <a href="{% url 'dashboard:content_edit' 'announcements' announcement.pk %}" class="flex items-center justify-between gap-3 rounded-2xl border border-sand-500/20 bg-sand-500/5 px-3 py-2 text-xs transition hover:bg-sand-500/10">
+          <span class="truncate font-semibold">{{ announcement.title }}</span><span class="shrink-0 font-mono text-[0.62rem] text-ink-500 dark:text-ink-400">{{ announcement.expires_at|date:"d.m.Y H:i" }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% if recently_expired_announcements %}
+    <div>
+      <p class="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-ink-400">{% tr "Yaqinda arxivlangan" %}</p>
+      <div class="mt-2 grid gap-2">
+        {% for announcement in recently_expired_announcements %}
+        <a href="{% url 'dashboard:content_edit' 'announcements' announcement.pk %}" class="flex items-center justify-between gap-3 rounded-2xl border border-ink-900/10 px-3 py-2 text-xs transition hover:bg-white/50 dark:border-white/10 dark:hover:bg-white/5">
+          <span class="truncate font-semibold">{{ announcement.title }}</span><span class="shrink-0 font-mono text-[0.62rem] text-ink-400">{{ announcement.expires_at|date:"d.m.Y H:i" }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
 <div class="mt-6 grid gap-6 xl:grid-cols-[1.35fr_0.65fr]">
   <section class="card overflow-hidden p-0">
     <div class="flex items-center justify-between gap-4 border-b border-ink-900/10 px-5 py-4 dark:border-white/10"><div><h2 class="text-sm font-bold">{% tr "Kontent holati" %}</h2><p class="mt-0.5 text-xs text-ink-400">{% tr "Model bo‘yicha jami / ommaviy / jarayonda" %}</p></div><a href="{% url 'dashboard:content' %}" class="text-xs font-bold uppercase tracking-[0.12em] text-jade-700 dark:text-jade-300">{% tr "Barchasi" %}</a></div>

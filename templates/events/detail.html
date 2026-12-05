@@ -1,6 +1,35 @@
 {% extends "base.html" %}
 
 {% block title %}{{ event.title }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "{{ event.title|escapejs }}",
+  "description": "{{ event.excerpt|default:event.description|escapejs }}",
+  {% if event.start_date %}"startDate": "{{ event.start_date|date:'c' }}",{% endif %}
+  {% if event.end_date %}"endDate": "{{ event.end_date|date:'c' }}",{% endif %}
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  {% if event.location %}"location": {"@type": "Place", "name": "{{ event.location|escapejs }}", "address": "{{ event.location|escapejs }}"},{% endif %}
+  "url": "{{ request.build_absolute_uri }}",
+  "organizer": {"@type": "Organization", "name": "Buxoro shahridagi 4-son umumta'lim maktabi"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Bosh sahifa", "item": "{{ request.scheme }}://{{ request.get_host }}/"},
+    {"@type": "ListItem", "position": 2, "name": "Tadbirlar", "item": "{{ request.scheme }}://{{ request.get_host }}/tadbirlar/"},
+    {"@type": "ListItem", "position": 3, "name": "{{ event.title|escapejs }}", "item": "{{ request.build_absolute_uri }}"}
+  ]
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <section class="page-hero pb-8">
@@ -14,7 +43,7 @@
       </div>
       <div class="card overflow-hidden p-0">
         <div class="relative aspect-[4/3] bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900">
-          {% if event.image and event.image.public and event.image.file %}<img src="{{ event.image.file.url }}" alt="{{ event.image.alt_text }}" class="h-full w-full object-cover">{% else %}<div class="grid h-full place-items-center"><i data-lucide="calendar-days" class="h-16 w-16 text-sand-300/70"></i></div>{% endif %}
+          {% if event.image and event.image.public and event.image.file %}<img src="{% image_url event.image 1280 %}" srcset="{% image_srcset event.image %}" sizes="100vw" alt="{{ event.image.alt_text }}" class="h-full w-full object-cover">{% else %}<div class="grid h-full place-items-center"><i data-lucide="calendar-days" class="h-16 w-16 text-sand-300/70"></i></div>{% endif %}
           <div class="absolute inset-0 bg-gradient-to-t from-ink-950/60 to-transparent"></div>
           <p class="absolute inset-x-5 bottom-5 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-sand-300">{% tr "Tadbir" %}</p>
         </div>

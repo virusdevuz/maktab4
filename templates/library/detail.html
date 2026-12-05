@@ -15,7 +15,7 @@
       </div>
       <div class="card overflow-hidden p-0">
         <div class="relative aspect-[4/3] bg-gradient-to-br from-sand-200 via-white/50 to-jade-100 dark:from-sand-900 dark:via-ink-800 dark:to-jade-950">
-          {% if document.cover and document.cover.public and document.cover.file %}<img src="{{ document.cover.file.url }}" alt="{{ document.cover.alt_text }}" class="h-full w-full object-cover">{% else %}<div class="grid h-full place-items-center"><i data-lucide="book-open" class="h-16 w-16 text-jade-900/30 dark:text-sand-200/25"></i></div>{% endif %}
+          {% if document.cover and document.cover.public and document.cover.file %}<img src="{% image_url document.cover 1280 %}" alt="{{ document.cover.alt_text }}" class="h-full w-full object-cover">{% else %}<div class="grid h-full place-items-center"><i data-lucide="book-open" class="h-16 w-16 text-jade-900/30 dark:text-sand-200/25"></i></div>{% endif %}
           <div class="absolute inset-0 bg-gradient-to-t from-ink-950/45 to-transparent"></div>
         </div>
       </div>

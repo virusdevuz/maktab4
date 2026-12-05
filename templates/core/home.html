@@ -45,7 +45,7 @@
         <div class="absolute -right-5 bottom-20 hidden h-40 w-40 rounded-full bg-jade-500/10 blur-2xl sm:block"></div>
         <div class="relative overflow-hidden rounded-[2.4rem] rounded-tr-[7rem] border border-white/50 bg-ink-900 shadow-glass dark:border-white/10">
           {% if hero and hero.file %}
-          <img src="{{ hero.file.url }}" alt="{{ hero.alt_text|default:'Maktabning tarixiy binosi' }}" class="aspect-[4/5] w-full object-cover opacity-95 sm:aspect-[5/6]" loading="eager">
+          <img src="{% image_url hero 960 %}" srcset="{% image_srcset hero %}" sizes="(min-width: 1024px) 45vw, 100vw" alt="{{ hero.alt_text|default:'Maktabning tarixiy binosi' }}" class="aspect-[4/5] w-full object-cover opacity-95 sm:aspect-[5/6]" loading="eager">
           {% else %}
           <div class="grid aspect-[4/5] place-items-center bg-gradient-to-br from-jade-900 via-ink-900 to-sand-900 p-10 text-center sm:aspect-[5/6]">
             <span class="font-display text-7xl text-sand-300">4</span>
@@ -122,7 +122,7 @@
             <div class="relative min-h-[13rem] overflow-hidden bg-gradient-to-br from-sand-200 to-jade-100 dark:from-sand-900 dark:to-jade-950">
               {% with image=gallery_images.0 %}
               {% if image and image.file %}
-              <img src="{{ image.file.url }}" alt="{{ image.alt_text }}" class="h-full w-full object-cover" loading="lazy">
+              <img src="{% image_url image 960 %}" alt="{{ image.alt_text }}" class="h-full w-full object-cover" loading="lazy">
               {% else %}
               <div class="grid h-full place-items-center"><span class="font-display text-6xl text-jade-900/30 dark:text-sand-200/20">4</span></div>
               {% endif %}
@@ -242,7 +242,7 @@
       {% for album in albums %}
       <a href="{{ album.get_absolute_url }}" class="group relative overflow-hidden rounded-[1.6rem] {% if forloop.first %}col-span-2 row-span-2{% endif %}">
         {% if album.cover and album.cover.file %}
-        <img src="{{ album.cover.file.url }}" alt="{{ album.cover.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+        <img src="{% image_url album.cover 960 %}" alt="{{ album.cover.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
         {% else %}
         <div class="grid h-full place-items-center bg-gradient-to-br from-jade-900 to-sand-900 text-sand-200"><i data-lucide="images" class="h-10 w-10"></i></div>
         {% endif %}
@@ -274,7 +274,7 @@
         <a href="{{ director.get_absolute_url }}" class="card card-hover group flex items-center gap-4 p-4" data-reveal>
           <div class="h-16 w-16 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-sand-200 to-jade-100 dark:from-sand-800 dark:to-jade-900">
             {% if director.image and director.image.file %}
-            <img src="{{ director.image.file.url }}" alt="{{ director.full_name }}" class="h-full w-full object-cover object-top" loading="lazy">
+            <img src="{% image_url director.image 960 %}" alt="{{ director.full_name }}" class="h-full w-full object-cover object-top" loading="lazy">
             {% else %}
             <div class="avatar-initials h-full w-full !text-xl">{{ director.full_name|initials }}</div>
             {% endif %}

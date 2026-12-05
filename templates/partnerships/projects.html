@@ -19,7 +19,7 @@
       {% for project in projects %}
       <a href="{{ project.get_absolute_url }}" class="card card-hover group flex flex-col overflow-hidden p-0" data-reveal>
         {% if project.image and project.image.public and project.image.file %}
-        <div class="relative aspect-[16/8] overflow-hidden"><img src="{{ project.image.file.url }}" alt="{{ project.image.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy"><span class="absolute left-4 top-4 chip !border-white/25 !bg-ink-950/45 !text-white">{{ project.period_text|default:project.start_year|default:"Loyiha" }}</span></div>
+        <div class="relative aspect-[16/8] overflow-hidden"><img src="{% image_url project.image 800 %}" alt="{{ project.image.alt_text }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy"><span class="absolute left-4 top-4 chip !border-white/25 !bg-ink-950/45 !text-white">{{ project.period_text|default:project.start_year|default:"Loyiha" }}</span></div>
         {% else %}
         <div class="flex items-center justify-between px-6 pt-6"><span class="chip chip-gold">{{ project.period_text|default:project.start_year|default:"Loyiha" }}</span><i data-lucide="arrow-up-right" class="h-4 w-4 text-ink-300"></i></div>
         {% endif %}

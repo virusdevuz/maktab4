@@ -98,9 +98,32 @@ Bog'lanish. Qidiruv butun sayt bo'ylab ishlaydi.
 **E'lonlar** bo'limi `/elonlar/` manzilida. E'lonlar bazada `Announcement`
 modelida saqlanadi; Django admin va boshqaruv panelining **Kontent** bo'limida
 qo'shiladi, tahrirlanadi va o'chiriladi. Har bir e'lon toifasi, muhimlik
-belgisi, amal qilish muddati va ixtiyoriy tashqi havolaga ega. Nashr qilingan,
-tekshirilgan va ruxsat berilgan e'lonlargina ommaviy sahifada ko'rinadi;
-muddati o'tgan e'lonlar avtomatik yashiriladi.
+belgisi, aniq vaqtgacha amal qilish muddati va ixtiyoriy tashqi havolaga ega.
+Nashr qilingan, tekshirilgan va ruxsat berilgan e'lonlargina ommaviy sahifada
+ko'rinadi; muddati o'tgan e'lonlar avtomatik yashiriladi. Toifalarni dashboard
+orqali boshqarish mumkin: `/dashboard/elon-toifalari/`.
+
+Muddati o'tgan e'lonlarni kunlik arxivlash uchun cron:
+
+```cron
+0 0 * * * cd /srv/bukhara-school-4 && .venv/bin/python manage.py archive_expired_announcements
+```
+
+Qo'shimcha yaxshilangan imkoniyatlar:
+
+- `/tadbirlar/kalendar/` — oylik tadbirlar kalendari; `/tadbirlar/eksport.ics` —
+  Google/Apple Calendar uchun ICS eksport.
+- Qidiruvda turlar bo'yicha filtr, moslik tartibi, oddiy imlo xatolariga
+  chidamli zaxira qidiruv va qidiruv statistikasi.
+- Statistikada haftalik o'sish, tashqi manbalar, qidiruv so'rovlari va CSV
+  eksport.
+- `NewsArticle`, `Announcement` va `Event` sahifalarida schema.org JSON-LD,
+  breadcrumb va Open Graph; `hreflang` uchun `?lang=xx` qo'llab-quvvatlanadi.
+- Ommaviy rasmlar WebP variantlari, `srcset`, lazy-load va uzoq muddatli kesh
+  bilan beriladi.
+- `/offline/` va `/sw.js` orqali PWA/offline rejim; telefon ekraniga o'rnatish
+  mumkin.
+- Profilda **Faol qurilmalar** ro'yxati va boshqa qurilmalardan chiqish.
 
 Bitiruvchilar, ommaviy hujjatlar va manbalar auditi ommaviy menyudan olib
 tashlangan; ular faqat boshqaruv paneli va admin orqali yuritiladi. Bu
@@ -193,9 +216,9 @@ qo‘shing; `.env` dagi `SITE_URL` ham shu manzilga mos bo‘lsin.
 
 ## Testlar
 
-Joriy natija: **88 test OK**. Testlar nashr workflow'i, ustoz holati, seed
+Joriy natija: **104 test OK**. Testlar nashr workflow'i, ustoz holati, seed
 natijalari, manba havolalari, o'quvchi ismlarining ommaviy sahifalarda yo'qligi,
-qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, Google’ni tasdiqlangan email bo‘yicha avtomatik ulash, email to‘qnashuvi xavfsizligi, ochiq maxfiylik va foydalanish shartlari sahifalari, E'lonlar sahifasi va uning boshqaruvi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
+qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, Google’ni tasdiqlangan email bo‘yicha avtomatik ulash, email to‘qnashuvi xavfsizligi, ochiq maxfiylik va foydalanish shartlari sahifalari, E'lonlar sahifasi, toifalari va muddati, tadbirlar kalendari/ICS, statistik eksport, WebP rasmlar, PWA/offline, sessiyalar boshqaruvi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
 tiklash, brendlangan HTML email va inline logotip, parol kuchi indikatori, email havolasi, profil va avatar, admin belgisi,
 sitemap/robots/favicon, bazadagi media saqlash, bog'lanish formasi
 autentifikatsiyasi, maxfiy fayl yo'lidan chiqishning bloklanishi, ro'yxatdan

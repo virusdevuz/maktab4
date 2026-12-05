@@ -132,7 +132,7 @@ def site_map(request):
 
 
 def db_media(request, name):
-    """Serve admin-uploaded files stored in the database."""
+    """Serve admin-uploaded files and cached, resized public image variants."""
     name = name.replace("\\", "/")
     if name.startswith("avatars/"):
         if not (request.user.is_authenticated and request.user.is_staff):
@@ -143,12 +143,68 @@ def db_media(request, name):
     else:
         raise Http404
     obj = get_object_or_404(DatabaseFile, name=name)
+
+    width = request.GET.get("w", "")
+    image_format = request.GET.get("fmt", "webp").lower()
+    if (
+        name.startswith("public/")
+        and width.isdigit()
+        and int(width) in (320, 480, 640, 800, 960, 1280, 1600)
+        and image_format in ("webp", "jpeg", "jpg")
+        and (obj.content_type or "").startswith("image/")
+    ):
+        width_value = int(width)
+        normalized_format = "jpeg" if image_format == "jpg" else image_format
+        base, _extension = name.rsplit(".", 1) if "." in name else (name, "")
+        variant_name = f"{base[:430]}.w{width_value}.{normalized_format}"
+        variant = DatabaseFile.objects.filter(name=variant_name).first()
+        if variant is None:
+            try:
+                from PIL import Image
+
+                image = Image.open(BytesIO(bytes(obj.content)))
+                save_format = "WEBP" if normalized_format == "webp" else "JPEG"
+                if image.mode not in ("RGB", "RGBA") or save_format == "JPEG":
+                    image = image.convert("RGB")
+                image.thumbnail((width_value, width_value * 4), Image.Resampling.LANCZOS)
+                output = BytesIO()
+                image.save(output, format=save_format, quality=82, optimize=True)
+                data = output.getvalue()
+                variant, _created = DatabaseFile.objects.update_or_create(
+                    name=variant_name,
+                    defaults={
+                        "content": data,
+                        "content_type": f"image/{normalized_format}",
+                        "size": len(data),
+                    },
+                )
+            except Exception:
+                variant = None
+        if variant is not None:
+            response = FileResponse(
+                BytesIO(bytes(variant.content)),
+                content_type=variant.content_type or "application/octet-stream",
+            )
+            response["Cache-Control"] = "public, max-age=31536000, immutable"
+            return response
+
     response = FileResponse(
         BytesIO(bytes(obj.content)),
         content_type=obj.content_type or "application/octet-stream",
     )
     response["Cache-Control"] = cache
     return response
+
+
+def service_worker(request):
+    response = render(request, "sw.js", content_type="application/javascript")
+    response["Cache-Control"] = "no-cache"
+    response["Service-Worker-Allowed"] = "/"
+    return response
+
+
+def offline(request):
+    return render(request, "core/offline.html")
 
 
 def robots_txt(request):

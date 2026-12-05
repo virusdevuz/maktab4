@@ -1,3 +1,6 @@
+from io import BytesIO
+
+from PIL import Image
 from django.core.files.base import ContentFile
 from django.test import TestCase
 from django.urls import reverse
@@ -32,6 +35,30 @@ class DatabaseStorageTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(b"".join(response.streaming_content), b"public-content")
+
+    def test_db_media_resizes_public_images_to_webp(self):
+        buffer = BytesIO()
+        Image.new("RGB", (1600, 900), "teal").save(buffer, format="PNG")
+        DatabaseFile.objects.create(
+            name="public/test/photo.png",
+            content=buffer.getvalue(),
+            content_type="image/png",
+            size=len(buffer.getvalue()),
+        )
+
+        response = self.client.get(
+            reverse("core:db_media", args=["public/test/photo.png"]),
+            {"w": "320", "fmt": "webp"},
+        )
+        content = b"".join(response.streaming_content)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "image/webp")
+        self.assertIn("immutable", response["Cache-Control"])
+        self.assertEqual(Image.open(BytesIO(content)).size, (320, 180))
+        self.assertTrue(
+            DatabaseFile.objects.filter(name="public/test/photo.w320.webp").exists()
+        )
 
     def test_db_media_hides_private_paths(self):
         DatabaseFile.objects.create(

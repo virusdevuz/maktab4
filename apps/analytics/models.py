@@ -17,6 +17,23 @@ class PageViewCounter(models.Model):
         return f"{self.path} {self.day}: {self.count}"
 
 
+class PageViewReferrer(models.Model):
+    """Aggregate external referrer host only. No URL, IP or user identity."""
+
+    host = models.CharField(max_length=255)
+    day = models.DateField(db_index=True)
+    count = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        unique_together = [("host", "day")]
+        ordering = ["-day", "-count"]
+        verbose_name = "Tashqi manba"
+        verbose_name_plural = "Tashqi manbalar"
+
+    def __str__(self):
+        return f"{self.host} {self.day}: {self.count}"
+
+
 class SearchQueryLog(models.Model):
     query = models.CharField(max_length=300)
     language = models.CharField(max_length=8, default="uz")

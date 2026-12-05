@@ -12,6 +12,7 @@ from .translations_aria import ARIA_LABELS_EXTRA
 from .translations_auth import AUTH_LABELS_EXTRA
 from .translations_dashboard import DASHBOARD_LABELS_EXTRA
 from .translations_empty import EMPTY_LABELS_EXTRA
+from .translations_events import EVENT_LABELS_EXTRA
 from .translations_extra import PAGE_LABELS_EXTRA
 from .translations_forms import FORM_LABELS_EXTRA
 from .translations_fragments import FRAGMENT_LABELS_EXTRA
@@ -19,6 +20,7 @@ from .translations_legal import LEGAL_LABELS_EXTRA
 from .translations_policy import POLICY_LABELS_EXTRA
 from .translations_public import PUBLIC_LABELS_EXTRA
 from .translations_public_long import PUBLIC_LONG_LABELS_EXTRA
+from .translations_sessions import SESSION_LABELS_EXTRA
 from .translations_social import SOCIAL_LABELS_EXTRA
 
 register = template.Library()
@@ -1541,6 +1543,10 @@ for _lang, _legal_labels in LEGAL_LABELS_EXTRA.items():
     PAGE_LABELS.setdefault(_lang, {}).update(_legal_labels)
 for _lang, _announcement_labels in ANNOUNCEMENT_LABELS_EXTRA.items():
     PAGE_LABELS.setdefault(_lang, {}).update(_announcement_labels)
+for _lang, _event_labels in EVENT_LABELS_EXTRA.items():
+    PAGE_LABELS.setdefault(_lang, {}).update(_event_labels)
+for _lang, _session_labels in SESSION_LABELS_EXTRA.items():
+    PAGE_LABELS.setdefault(_lang, {}).update(_session_labels)
 
 
 def _normalize_label(value):
@@ -1580,6 +1586,42 @@ def translate_label(text):
 @register.simple_tag(takes_context=True)
 def tr(context, text):
     return translate_label(text)
+
+
+@register.simple_tag(takes_context=True)
+def language_url(context, code):
+    request = context.get("request")
+    if request is None:
+        return ""
+    params = request.GET.copy()
+    params["lang"] = code
+    return request.build_absolute_uri(f"{request.path}?{params.urlencode()}")
+
+
+@register.simple_tag
+def image_url(asset, width=800, image_format="webp"):
+    """Public URL for a resized WebP/JPEG variant, with a safe fallback."""
+    if not asset or not getattr(asset, "file", None):
+        return ""
+    try:
+        url = asset.file.url
+    except Exception:
+        return ""
+    return f"{url}?w={width}&fmt={image_format}"
+
+
+@register.simple_tag
+def image_srcset(asset):
+    if not asset or not getattr(asset, "file", None):
+        return ""
+    try:
+        url = asset.file.url
+    except Exception:
+        return ""
+    return ", ".join(
+        f"{url}?w={width}&fmt=webp {width}w"
+        for width in (320, 480, 640, 800, 960, 1280)
+    )
 
 
 @register.filter

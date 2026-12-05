@@ -29,7 +29,7 @@ class AnnouncementQuerySet(WorkflowQuerySet):
     def public(self):
         """Published announcements, excluding expired notices."""
         return super().public().filter(
-            models.Q(expires_at__isnull=True) | models.Q(expires_at__gte=timezone.localdate())
+            models.Q(expires_at__isnull=True) | models.Q(expires_at__gt=timezone.now())
         )
 
 
@@ -57,7 +57,7 @@ class Announcement(WorkflowModel):
         related_name="+",
     )
     is_pinned = models.BooleanField(default=False)
-    expires_at = models.DateField(null=True, blank=True, db_index=True)
+    expires_at = models.DateTimeField(null=True, blank=True, db_index=True)
     link_url = models.URLField(blank=True)
     link_label = models.CharField(max_length=120, blank=True)
 
@@ -79,7 +79,7 @@ class Announcement(WorkflowModel):
 
     @property
     def is_expired(self):
-        return bool(self.expires_at and self.expires_at < timezone.localdate())
+        return bool(self.expires_at and self.expires_at <= timezone.now())
 
     @property
     def is_public(self):

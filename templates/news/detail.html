@@ -1,6 +1,34 @@
 {% extends "base.html" %}
 
 {% block title %}{{ article.title }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "{{ article.title|escapejs }}",
+  "description": "{{ article.excerpt|escapejs }}",
+  "datePublished": "{{ article.published_at|date:'c' }}",
+  "dateModified": "{{ article.published_at|date:'c' }}",
+  {% if article.cover and article.cover.public and article.cover.file %}"image": "{{ request.scheme }}://{{ request.get_host }}{{ article.cover.file.url }}",{% endif %}
+  "mainEntityOfPage": "{{ request.build_absolute_uri }}",
+  "author": {"@type": "Organization", "name": "4-maktab"},
+  "publisher": {"@type": "Organization", "name": "Buxoro shahridagi 4-son umumta'lim maktabi"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Bosh sahifa", "item": "{{ request.scheme }}://{{ request.get_host }}/"},
+    {"@type": "ListItem", "position": 2, "name": "Yangiliklar", "item": "{{ request.scheme }}://{{ request.get_host }}/yangiliklar/"},
+    {"@type": "ListItem", "position": 3, "name": "{{ article.title|escapejs }}", "item": "{{ request.build_absolute_uri }}"}
+  ]
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <section class="page-hero pb-8">
@@ -17,7 +45,7 @@
 {% if article.cover and article.cover.public and article.cover.file %}
 <section class="container-page">
   <figure class="overflow-hidden rounded-[2rem] border border-ink-900/10 dark:border-white/10">
-    <img src="{{ article.cover.file.url }}" alt="{{ article.cover.alt_text }}" class="max-h-[32rem] w-full object-cover">
+    <img src="{% image_url article.cover 1280 %}" srcset="{% image_srcset article.cover %}" sizes="100vw" alt="{{ article.cover.alt_text }}" class="max-h-[32rem] w-full object-cover">
     {% if article.cover.caption %}<figcaption class="bg-white/40 px-5 py-3 text-xs text-ink-500 dark:bg-white/5 dark:text-ink-400">{{ article.cover.caption }}{% if article.cover.credit %} · {{ article.cover.credit }}{% endif %}</figcaption>{% endif %}
   </figure>
 </section>

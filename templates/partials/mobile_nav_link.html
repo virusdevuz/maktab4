@@ -1,5 +1,5 @@
 {% url url_name as target_url %}
-<a href="{{ target_url }}" class="flex items-center justify-between rounded-2xl px-3 py-3 text-[0.95rem] font-semibold transition hover:bg-white/50 dark:hover:bg-white/5 {% if request.path == target_url %}bg-jade-700/10 text-jade-800 dark:text-jade-300{% endif %}">
+<a href="{{ target_url }}" {% if request.path == target_url %}aria-current="page"{% endif %} class="flex items-center justify-between rounded-2xl px-3 py-3 text-[0.95rem] font-semibold transition hover:bg-white/50 dark:hover:bg-white/5 {% if request.path == target_url %}bg-jade-700/10 text-jade-800 dark:text-jade-300{% endif %}">
   <span class="flex items-center gap-3"><i data-lucide="{{ icon }}" class="h-[1.1rem] w-[1.1rem] text-jade-700 dark:text-jade-300"></i>{% tr label %}</span>
   <i data-lucide="chevron-right" class="h-4 w-4 text-ink-400"></i>
 </a>
