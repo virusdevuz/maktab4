@@ -113,7 +113,7 @@ Qo'shimcha yaxshilangan imkoniyatlar:
 
 - `/tadbirlar/kalendar/` — oylik tadbirlar kalendari; `/tadbirlar/eksport.ics` —
   Google/Apple Calendar uchun ICS eksport.
-- Qidiruvda turlar bo'yicha filtr, moslik tartibi, oddiy imlo xatolariga
+- Qidiruvda tur va yil bo'yicha filtr, moslik tartibi, oddiy imlo xatolariga
   chidamli zaxira qidiruv va qidiruv statistikasi.
 - Statistikada haftalik o'sish, tashqi manbalar, qidiruv so'rovlari va CSV
   eksport.
@@ -216,7 +216,7 @@ qo‘shing; `.env` dagi `SITE_URL` ham shu manzilga mos bo‘lsin.
 
 ## Testlar
 
-Joriy natija: **104 test OK**. Testlar nashr workflow'i, ustoz holati, seed
+Joriy natija: **105 test OK**. Testlar nashr workflow'i, ustoz holati, seed
 natijalari, manba havolalari, o'quvchi ismlarining ommaviy sahifalarda yo'qligi,
 qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, Google’ni tasdiqlangan email bo‘yicha avtomatik ulash, email to‘qnashuvi xavfsizligi, ochiq maxfiylik va foydalanish shartlari sahifalari, E'lonlar sahifasi, toifalari va muddati, tadbirlar kalendari/ICS, statistik eksport, WebP rasmlar, PWA/offline, sessiyalar boshqaruvi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
 tiklash, brendlangan HTML email va inline logotip, parol kuchi indikatori, email havolasi, profil va avatar, admin belgisi,

@@ -21,6 +21,7 @@ from apps.school.models import EducationalDirection, SchoolFact
 from apps.teachers.models import TeacherProfile
 from apps.core.utils import plain_excerpt
 
+
 TYPE_LABELS = {
     "all": "Barchasi",
     "history": "Tarix",
@@ -32,6 +33,7 @@ TYPE_LABELS = {
     "announcements": "E'lonlar",
     "resources": "Resurslar",
 }
+
 
 def _score(title, query):
     title_value = (title or "").lower()
@@ -45,7 +47,24 @@ def _score(title, query):
     return 1
 
 
-def _hit(kind, title, url, summary="", meta="", score=0):
+def _object_year(obj):
+    for field in ("year", "start_year", "publication_year", "graduation_year"):
+        value = getattr(obj, field, None)
+        if value:
+            try:
+                return int(value)
+            except (TypeError, ValueError):
+                pass
+    published_at = getattr(obj, "published_at", None)
+    if published_at:
+        return published_at.year
+    start_date = getattr(obj, "start_date", None)
+    if start_date:
+        return start_date.year
+    return None
+
+
+def _hit(kind, title, url, summary="", meta="", score=0, year=None):
     return {
         "kind": kind,
         "title": title,
@@ -53,7 +72,21 @@ def _hit(kind, title, url, summary="", meta="", score=0):
         "summary": plain_excerpt(summary, 220),
         "meta": meta,
         "score": score,
+        "year": year,
     }
+
+
+def _add(results, kind, obj, title, summary="", meta="", url=None):
+    results.append(
+        _hit(
+            kind,
+            title,
+            url or obj.get_absolute_url(),
+            summary,
+            meta,
+            year=_object_year(obj),
+        )
+    )
 
 
 def _fuzzy_results(query):
@@ -76,7 +109,15 @@ def _fuzzy_results(query):
         for obj in objects:
             title = getattr(obj, field, "")
             if title:
-                candidates.append((SequenceMatcher(None, query.lower(), title.lower()).ratio(), obj, title))
+                candidates.append(
+                    (
+                        SequenceMatcher(
+                            None, query.lower(), title.lower()
+                        ).ratio(),
+                        obj,
+                        title,
+                    )
+                )
     candidates.sort(key=lambda item: item[0], reverse=True)
     results = []
     for ratio, obj, title in candidates:
@@ -86,7 +127,13 @@ def _fuzzy_results(query):
         if not url:
             continue
         results.append(
-            _hit("Yaqin natija", title, url, "", "", score=0)
+            _hit(
+                "Yaqin natija",
+                title,
+                url,
+                score=0,
+                year=_object_year(obj),
+            )
         )
         if len(results) >= 5:
             break
@@ -98,67 +145,205 @@ def search(request):
     kind = request.GET.get("turi", "all")
     if kind not in TYPE_LABELS:
         kind = "all"
+    year_value = request.GET.get("yil", "").strip()
+    try:
+        year_filter = int(year_value) if year_value else None
+    except ValueError:
+        year_filter = None
     results = []
     if q:
         if kind in ("all", "history"):
             for obj in HistoricalEvent.objects.public().filter(
-                Q(title__icontains=q) | Q(summary__icontains=q) | Q(body__icontains=q) | Q(date_text__icontains=q)
+                Q(title__icontains=q)
+                | Q(summary__icontains=q)
+                | Q(body__icontains=q)
+                | Q(date_text__icontains=q)
             )[:12]:
-                results.append(_hit("Tarix", obj.title, obj.get_absolute_url(), obj.summary, obj.date_text or (f"{obj.year}-yil" if obj.year else "")))
+                _add(
+                    results,
+                    "Tarix",
+                    obj,
+                    obj.title,
+                    obj.summary,
+                    obj.date_text or (f"{obj.year}-yil" if obj.year else ""),
+                )
             for obj in HistoricalPeriod.objects.public().filter(
-                Q(title__icontains=q) | Q(subtitle__icontains=q) | Q(summary__icontains=q)
+                Q(title__icontains=q)
+                | Q(subtitle__icontains=q)
+                | Q(summary__icontains=q)
             )[:6]:
-                results.append(_hit("Davr", obj.title, obj.get_absolute_url(), obj.summary, ""))
+                _add(results, "Davr", obj, obj.title, obj.summary)
         if kind in ("all", "people"):
             for obj in LeadershipProfile.objects.public().filter(
-                Q(full_name__icontains=q) | Q(original_name__icontains=q) | Q(biography__icontains=q)
+                Q(full_name__icontains=q)
+                | Q(original_name__icontains=q)
+                | Q(biography__icontains=q)
             )[:8]:
-                results.append(_hit("Rahbar", obj.full_name, obj.get_absolute_url(), obj.biography, obj.period_text))
+                _add(
+                    results,
+                    "Rahbar",
+                    obj,
+                    obj.full_name,
+                    obj.biography,
+                    obj.period_text,
+                )
             for obj in TeacherProfile.objects.public().filter(
-                Q(full_name__icontains=q) | Q(original_name__icontains=q) | Q(biography__icontains=q)
+                Q(full_name__icontains=q)
+                | Q(original_name__icontains=q)
+                | Q(biography__icontains=q)
             )[:10]:
-                results.append(_hit("Ustoz", obj.full_name, obj.get_absolute_url(), obj.biography, obj.years_text))
+                _add(
+                    results,
+                    "Ustoz",
+                    obj,
+                    obj.full_name,
+                    obj.biography,
+                    obj.years_text,
+                )
         if kind in ("all", "education"):
             for obj in EducationalDirection.objects.public().filter(
-                Q(title__icontains=q) | Q(summary__icontains=q) | Q(description__icontains=q)
+                Q(title__icontains=q)
+                | Q(summary__icontains=q)
+                | Q(description__icontains=q)
             )[:6]:
-                results.append(_hit("Ta'lim", obj.title, obj.get_absolute_url(), obj.summary, obj.grades))
-            for obj in SchoolFact.objects.public().filter(Q(label__icontains=q) | Q(note__icontains=q))[:6]:
-                results.append(_hit("Fakt", obj.label, "/maktab/faktlar/", obj.note, f"{obj.value} {obj.unit}".strip()))
+                _add(
+                    results,
+                    "Ta'lim",
+                    obj,
+                    obj.title,
+                    obj.summary,
+                    obj.grades,
+                )
+            for obj in SchoolFact.objects.public().filter(
+                Q(label__icontains=q) | Q(note__icontains=q)
+            )[:6]:
+                _add(
+                    results,
+                    "Fakt",
+                    obj,
+                    obj.label,
+                    obj.note,
+                    f"{obj.value} {obj.unit}".strip(),
+                    url="/maktab/faktlar/",
+                )
         if kind in ("all", "achievements"):
             for obj in Achievement.objects.public().filter(
-                Q(title__icontains=q) | Q(description__icontains=q) | Q(result__icontains=q)
+                Q(title__icontains=q)
+                | Q(description__icontains=q)
+                | Q(result__icontains=q)
             )[:10]:
-                results.append(_hit("Yutuq", obj.title, obj.get_absolute_url(), obj.description, obj.date_text or (f"{obj.year}-yil" if obj.year else "")))
+                _add(
+                    results,
+                    "Yutuq",
+                    obj,
+                    obj.title,
+                    obj.description,
+                    obj.date_text or (f"{obj.year}-yil" if obj.year else ""),
+                )
         if kind in ("all", "international"):
             for obj in Partnership.objects.public().filter(
-                Q(name__icontains=q) | Q(original_name__icontains=q) | Q(summary__icontains=q) | Q(city__icontains=q)
+                Q(name__icontains=q)
+                | Q(original_name__icontains=q)
+                | Q(summary__icontains=q)
+                | Q(city__icontains=q)
             )[:8]:
-                results.append(_hit("Hamkor", obj.name, obj.get_absolute_url(), obj.summary, obj.city))
+                _add(
+                    results,
+                    "Hamkor",
+                    obj,
+                    obj.name,
+                    obj.summary,
+                    obj.city,
+                )
             for obj in InternationalProject.objects.public().filter(
-                Q(title__icontains=q) | Q(summary__icontains=q) | Q(description__icontains=q)
+                Q(title__icontains=q)
+                | Q(summary__icontains=q)
+                | Q(description__icontains=q)
             )[:8]:
-                results.append(_hit("Loyiha", obj.title, obj.get_absolute_url(), obj.summary, obj.period_text))
+                _add(
+                    results,
+                    "Loyiha",
+                    obj,
+                    obj.title,
+                    obj.summary,
+                    obj.period_text,
+                )
         if kind in ("all", "life"):
-            for obj in NewsArticle.objects.public().filter(Q(title__icontains=q) | Q(excerpt__icontains=q) | Q(body__icontains=q))[:8]:
-                results.append(_hit("Yangilik", obj.title, obj.get_absolute_url(), obj.excerpt, ""))
-            for obj in Event.objects.public().filter(Q(title__icontains=q) | Q(description__icontains=q) | Q(location__icontains=q))[:8]:
-                results.append(_hit("Tadbir", obj.title, obj.get_absolute_url(), obj.excerpt or obj.description, obj.date_text))
-            for obj in GalleryAlbum.objects.public().filter(Q(title__icontains=q) | Q(description__icontains=q))[:6]:
-                results.append(_hit("Albom", obj.title, obj.get_absolute_url(), obj.description, obj.year_text))
+            for obj in NewsArticle.objects.public().filter(
+                Q(title__icontains=q)
+                | Q(excerpt__icontains=q)
+                | Q(body__icontains=q)
+            )[:8]:
+                _add(
+                    results,
+                    "Yangilik",
+                    obj,
+                    obj.title,
+                    obj.excerpt,
+                )
+            for obj in Event.objects.public().filter(
+                Q(title__icontains=q)
+                | Q(description__icontains=q)
+                | Q(location__icontains=q)
+            )[:8]:
+                _add(
+                    results,
+                    "Tadbir",
+                    obj,
+                    obj.title,
+                    obj.excerpt or obj.description,
+                    obj.date_text,
+                )
+            for obj in GalleryAlbum.objects.public().filter(
+                Q(title__icontains=q) | Q(description__icontains=q)
+            )[:6]:
+                _add(
+                    results,
+                    "Albom",
+                    obj,
+                    obj.title,
+                    obj.description,
+                    obj.year_text,
+                )
         if kind in ("all", "life", "announcements"):
             for obj in Announcement.objects.public().filter(
-                Q(title__icontains=q) | Q(excerpt__icontains=q) | Q(body__icontains=q)
+                Q(title__icontains=q)
+                | Q(excerpt__icontains=q)
+                | Q(body__icontains=q)
             )[:8]:
-                results.append(_hit("E'lon xabari", obj.title, obj.get_absolute_url(), obj.excerpt, ""))
+                _add(
+                    results,
+                    "E'lon xabari",
+                    obj,
+                    obj.title,
+                    obj.excerpt,
+                )
         if kind in ("all", "resources"):
-            for obj in ArchiveDocument.objects.public().filter(Q(title__icontains=q) | Q(author__icontains=q) | Q(summary__icontains=q))[:8]:
-                results.append(_hit("Kutubxona", obj.title, obj.get_absolute_url(), obj.summary, obj.author))
+            for obj in ArchiveDocument.objects.public().filter(
+                Q(title__icontains=q)
+                | Q(author__icontains=q)
+                | Q(summary__icontains=q)
+            )[:8]:
+                _add(
+                    results,
+                    "Kutubxona",
+                    obj,
+                    obj.title,
+                    obj.summary,
+                    obj.author,
+                )
+
+        if year_filter:
+            results = [hit for hit in results if hit["year"] == year_filter]
         for hit in results:
             hit["score"] = _score(hit["title"], q)
         results.sort(key=lambda item: item["score"], reverse=True)
         if not results and len(q) >= 4:
             results = _fuzzy_results(q)
+            if year_filter:
+                results = [
+                    hit for hit in results if hit["year"] == year_filter
+                ]
         try:
             SearchQueryLog.objects.create(
                 query=q[:300],
@@ -167,11 +352,13 @@ def search(request):
             )
         except Exception:
             pass
+
     context = {
         "q": q,
         "results": results,
         "result_count": len(results),
         "active_type": kind,
+        "year": year_value,
         "type_labels": TYPE_LABELS,
         "meta_title": "Qidiruv" if not q else f"Qidiruv: {q}",
         "meta_description": "Maktab sayti bo'ylab qidiruv.",

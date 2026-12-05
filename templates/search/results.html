@@ -13,6 +13,7 @@
     <form method="get" class="mt-8 flex max-w-2xl gap-2">
       <label class="sr-only" for="page-search">{% tr "Qidiruv so‘zi" %}</label>
       <input id="page-search" type="search" name="q" value="{{ q }}" placeholder="{% tr "Tarix, ustoz, loyiha…" %}" class="field" autofocus>
+      <input type="number" name="yil" value="{{ year }}" min="1954" max="2100" placeholder="{% tr 'Yil' %}" class="field max-w-[8rem]" aria-label="{% tr 'Yil bo‘yicha filtr' %}">
       <input type="hidden" name="turi" value="{{ active_type }}">
       <button type="submit" class="btn-gold shrink-0"><i data-lucide="search" class="h-4 w-4"></i>{% tr "Izlash" %}</button>
     </form>

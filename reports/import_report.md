@@ -178,7 +178,7 @@ python manage.py check
 System check identified no issues (0 silenced).
 
 python manage.py test tests
-Ran 104 tests - OK
+Ran 105 tests - OK
 ```
 
 Testlar workflow, ustoz holati, seed natijalari, manba havolalari, maxfiylik,
@@ -196,6 +196,8 @@ Qo‘shimcha tekshiruvlar:
   mavjud yozuvlar o‘chirilmadi.
 - 180 ta ommaviy URL crawler orqali tekshirildi — 0 ta kutilmagan 404/500.
 - `collectstatic` production sozlamalarida 188 faylni yig‘di — xatosiz.
+- Lighthouse: 12 ta ommaviy sahifada Accessibility **1.00**, Best Practices
+  **1.00**, SEO **1.00**.
 - `manage.py check --deploy` — xatosiz.
 - Favicon `/favicon.ico` → `/static/img/favicon.svg` (301).
 - Sitemap faqat ommaviy sahifalarni beradi; dashboard, admin va o‘chirilgan

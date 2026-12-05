@@ -34,6 +34,29 @@ class SearchImprovementTests(TestCase):
         self.assertEqual(log.query, "yigilishi")
         self.assertGreater(log.results_count, 0)
 
+    def test_year_filter_limits_results(self):
+        NewsArticle.objects.create(
+            title="Yil filtri testi",
+            excerpt="Yil filtri.",
+            body="Yil filtri matni.",
+            status=PublicationStatus.PUBLISHED,
+            verification_status=VerificationStatus.VERIFIED,
+            approval_status=ApprovalStatus.APPROVED,
+            published_at=timezone.now(),
+        )
+
+        current = self.client.get(
+            reverse("search:results"),
+            {"q": "Yil filtri", "yil": timezone.now().year},
+        )
+        old = self.client.get(
+            reverse("search:results"),
+            {"q": "Yil filtri", "yil": 1999},
+        )
+
+        self.assertContains(current, "Yil filtri testi")
+        self.assertNotContains(old, "Yil filtri testi")
+
     def test_typo_fallback_finds_close_title(self):
         NewsArticle.objects.create(
             title="Bitiruvchilar uchrashuvi",
