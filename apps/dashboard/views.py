@@ -36,6 +36,8 @@ from apps.core.models import (
 from apps.documents.models import PublicDocument
 from apps.events.models import Event
 from apps.gallery.models import GalleryAlbum
+from apps.library.models import ArchiveDocument
+from apps.gallery.models import GalleryAlbum
 from apps.graduates.models import GraduateProfile
 from apps.history.models import HistoricalEvent, HistoricalPeriod
 from apps.leadership.models import LeadershipProfile
@@ -46,6 +48,7 @@ from apps.school.models import EducationalDirection, SchoolFact
 from apps.source_import.models import DataConflict, ImageReview, ImportBatch
 from apps.teachers.models import TeacherProfile
 
+from .categories import CATEGORY_TYPES, category_form_class
 from .forms import (
     AchievementForm,
     AnnouncementCategoryForm,
@@ -642,6 +645,169 @@ def content_delete(request, model_key, pk):
     obj.delete()
     messages.success(request, f"{label} yozuvi o'chirildi.")
     return redirect(f"{reverse('dashboard:content')}?model={model_key}")
+
+
+@staff_required
+def categories_hub(request):
+    categories = []
+    for kind, config in CATEGORY_TYPES.items():
+        model = config["model"]
+        categories.append(
+            {
+                "kind": kind,
+                "label": config["label"],
+                "short_label": config["short_label"],
+                "icon": config["icon"],
+                "total": model.objects.count(),
+                "used": model.objects.aggregate(
+                    total=Count(config["related_name"])
+                )["total"]
+                or 0,
+            }
+        )
+    fixed_categories = [
+        {
+            "label": "Galereya toifalari",
+            "choices": GalleryAlbum.Category.choices,
+        },
+        {
+            "label": "Kutubxona toifalari",
+            "choices": ArchiveDocument.Category.choices,
+        },
+        {
+            "label": "Hujjat toifalari",
+            "choices": PublicDocument.Category.choices,
+        },
+    ]
+    return render(
+        request,
+        "dashboard/categories.html",
+        {
+            "categories": categories,
+            "fixed_categories": fixed_categories,
+            "meta_title": "Toifalar",
+            "is_dashboard": True,
+        },
+    )
+
+
+def _category_config(kind):
+    config = CATEGORY_TYPES.get(kind)
+    if config is None:
+        raise Http404
+    return config
+
+
+@staff_required
+def category_list(request, kind):
+    config = _category_config(kind)
+    rows = list(
+        config["model"].objects.annotate(
+            related_count=Count(config["related_name"])
+        )
+    )
+    return render(
+        request,
+        "dashboard/category_list.html",
+        {
+            "kind": kind,
+            "label": config["label"],
+            "short_label": config["short_label"],
+            "icon": config["icon"],
+            "fields": config["fields"],
+            "rows": rows,
+            "total": len(rows),
+            "meta_title": config["label"],
+            "is_dashboard": True,
+        },
+    )
+
+
+@staff_required
+def category_create(request, kind):
+    config = _category_config(kind)
+    form_class = category_form_class(kind)
+    if request.method == "POST":
+        form = form_class(request.POST)
+        if form.is_valid():
+            obj = form.save()
+            AuditLog.log(
+                request.user,
+                "category_create",
+                obj,
+                f"{config['label']}: {obj.name} yaratildi",
+            )
+            messages.success(request, f"{config['label']} yozuvi qo'shildi.")
+            return redirect("dashboard:category_list", kind=kind)
+    else:
+        form = form_class()
+    for field in form.fields.values():
+        field.widget.attrs.setdefault("class", "field")
+    return render(
+        request,
+        "dashboard/category_form.html",
+        {
+            "kind": kind,
+            "label": config["label"],
+            "form": form,
+            "is_create": True,
+            "meta_title": f"{config['label']} qo'shish",
+            "is_dashboard": True,
+        },
+    )
+
+
+@staff_required
+def category_edit(request, kind, pk):
+    config = _category_config(kind)
+    obj = get_object_or_404(config["model"], pk=pk)
+    form_class = category_form_class(kind)
+    if request.method == "POST":
+        form = form_class(request.POST, instance=obj)
+        if form.is_valid():
+            obj = form.save()
+            AuditLog.log(
+                request.user,
+                "category_edit",
+                obj,
+                f"{config['label']}: {obj.name} tahrirlandi",
+            )
+            messages.success(request, f"{config['label']} yozuvi yangilandi.")
+            return redirect("dashboard:category_list", kind=kind)
+    else:
+        form = form_class(instance=obj)
+    for field in form.fields.values():
+        field.widget.attrs.setdefault("class", "field")
+    return render(
+        request,
+        "dashboard/category_form.html",
+        {
+            "kind": kind,
+            "label": config["label"],
+            "form": form,
+            "object": obj,
+            "is_create": False,
+            "meta_title": f"{config['label']} tahriri",
+            "is_dashboard": True,
+        },
+    )
+
+
+@staff_required
+@require_POST
+def category_delete(request, kind, pk):
+    config = _category_config(kind)
+    obj = get_object_or_404(config["model"], pk=pk)
+    name = obj.name
+    obj.delete()
+    AuditLog.log(
+        request.user,
+        "category_delete",
+        None,
+        f"{config['label']}: {name} o'chirildi",
+    )
+    messages.success(request, f"{config['label']} yozuvi o'chirildi.")
+    return redirect("dashboard:category_list", kind=kind)
 
 
 @staff_required

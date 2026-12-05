@@ -90,7 +90,10 @@ arxivlanadi.
 
 Qo'shimcha ravishda tadbirlar kalendari va ICS eksporti, qidiruv statistikasi,
 statistika eksporti, JSON-LD/Open Graph/hreflang, WebP rasm variantlari,
-PWA/offline rejim va faol qurilmalar boshqaruvi qo'shildi.
+PWA/offline rejim va faol qurilmalar boshqaruvi qo'shildi. Barcha asosiy
+kontent toifalari uchun yagona markaz `/dashboard/toifalar/` qo'shildi:
+e'lon, yangilik, tadbir, yutuq va teglarni bir joydan ko'rish, tahrirlash va
+yangi toifa qo'shish mumkin.
 
 ## Baza va foydalanuvchilar
 
@@ -178,11 +181,11 @@ python manage.py check
 System check identified no issues (0 silenced).
 
 python manage.py test tests
-Ran 105 tests - OK
+Ran 108 tests - OK
 ```
 
 Testlar workflow, ustoz holati, seed natijalari, manba havolalari, maxfiylik,
-qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, Google’ni tasdiqlangan email bo‘yicha avtomatik ulash, email to‘qnashuvi xavfsizligi, ochiq maxfiylik va foydalanish shartlari sahifalari, E'lonlar sahifasi, toifalari va muddati, tadbirlar kalendari/ICS, statistik eksport, WebP rasmlar, PWA/offline, sessiyalar boshqaruvi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
+qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, Google’ni tasdiqlangan email bo‘yicha avtomatik ulash, email to‘qnashuvi xavfsizligi, ochiq maxfiylik va foydalanish shartlari sahifalari, E'lonlar sahifasi, toifalari va muddati, yagona toifalar markazi, tadbirlar kalendari/ICS, statistik eksport, WebP rasmlar, PWA/offline, sessiyalar boshqaruvi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, profil va
 avatar, admin belgisi, sitemap/robots/favicon, bazadagi media saqlash,
 parol tiklash, brendlangan HTML email va inline logotip, parol kuchi indikatori, bog'lanish formasi
 autentifikatsiyasi, fayl traversal, ro‘yxatdan o‘tish va email/nikname bilan

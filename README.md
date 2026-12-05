@@ -101,7 +101,11 @@ qo'shiladi, tahrirlanadi va o'chiriladi. Har bir e'lon toifasi, muhimlik
 belgisi, aniq vaqtgacha amal qilish muddati va ixtiyoriy tashqi havolaga ega.
 Nashr qilingan, tekshirilgan va ruxsat berilgan e'lonlargina ommaviy sahifada
 ko'rinadi; muddati o'tgan e'lonlar avtomatik yashiriladi. Toifalarni dashboard
-orqali boshqarish mumkin: `/dashboard/elon-toifalari/`.
+orqali boshqarish mumkin: `/dashboard/elon-toifalari/`. Barcha asosiy kontent
+toifalari uchun yagona markaz: `/dashboard/toifalar/` — e’lon, yangilik,
+tadbir, yutuq va teglarni bir joydan ko‘rish, tahrirlash yoki yangi toifa
+qo‘shish mumkin. Galereya, kutubxona va hujjat toifalari tizim toifalari
+sifatida shu sahifada ko‘rsatiladi.
 
 Muddati o'tgan e'lonlarni kunlik arxivlash uchun cron:
 
@@ -216,9 +220,9 @@ qo‘shing; `.env` dagi `SITE_URL` ham shu manzilga mos bo‘lsin.
 
 ## Testlar
 
-Joriy natija: **105 test OK**. Testlar nashr workflow'i, ustoz holati, seed
+Joriy natija: **108 test OK**. Testlar nashr workflow'i, ustoz holati, seed
 natijalari, manba havolalari, o'quvchi ismlarining ommaviy sahifalarda yo'qligi,
-qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, Google’ni tasdiqlangan email bo‘yicha avtomatik ulash, email to‘qnashuvi xavfsizligi, ochiq maxfiylik va foydalanish shartlari sahifalari, E'lonlar sahifasi, toifalari va muddati, tadbirlar kalendari/ICS, statistik eksport, WebP rasmlar, PWA/offline, sessiyalar boshqaruvi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
+qidiruv, til almashtirgichi va dashboard tarjimasi, Google OAuth tugmasi va callback manzili, Google’ni tasdiqlangan email bo‘yicha avtomatik ulash, email to‘qnashuvi xavfsizligi, ochiq maxfiylik va foydalanish shartlari sahifalari, E'lonlar sahifasi, toifalari va muddati, yagona toifalar markazi, tadbirlar kalendari/ICS, statistik eksport, WebP rasmlar, PWA/offline, sessiyalar boshqaruvi, dashboard ruxsati, admin CRUD, foydalanuvchi huquqlari, parol
 tiklash, brendlangan HTML email va inline logotip, parol kuchi indikatori, email havolasi, profil va avatar, admin belgisi,
 sitemap/robots/favicon, bazadagi media saqlash, bog'lanish formasi
 autentifikatsiyasi, maxfiy fayl yo'lidan chiqishning bloklanishi, ro'yxatdan

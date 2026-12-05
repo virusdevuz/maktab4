@@ -29,7 +29,7 @@
   <p class="text-xs text-ink-500 dark:text-ink-400"><strong class="text-ink-800 dark:text-ink-200">{% tr label %}</strong> · {{ total }} {% tr "yozuv topildi" %}{% if q %} · “{{ q }}”{% endif %}</p>
   <div class="flex flex-wrap gap-2">
     {% if can_crud %}<a href="{{ create_url }}" class="btn-gold !min-h-9 !px-3 !text-xs"><i data-lucide="plus" class="h-3.5 w-3.5"></i>{% tr "Yangi qo‘shish" %}</a>{% endif %}
-    {% if model_key == 'announcements' %}<a href="{% url 'dashboard:announcement_categories' %}" class="btn-glass !min-h-9 !px-3 !text-xs"><i data-lucide="tags" class="h-3.5 w-3.5"></i>{% tr "Toifalarni boshqarish" %}</a>{% endif %}
+    {% if model_key == 'announcements' %}<a href="{% url 'dashboard:categories' %}" class="btn-glass !min-h-9 !px-3 !text-xs"><i data-lucide="tags" class="h-3.5 w-3.5"></i>{% tr "Toifalarni boshqarish" %}</a>{% endif %}
     <a href="{% url 'dashboard:review' %}" class="btn-glass !min-h-9 !px-3 !text-xs"><i data-lucide="clipboard-check" class="h-3.5 w-3.5"></i>{% tr "Tekshiruv navbati" %}</a>
   </div>
 </div>
